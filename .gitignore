@@ -3,6 +3,13 @@ videolar/
 *.docx
 ~$*.docx
 
+# Gizli anahtarlar ve ortam dosyaları
+.env
+.env.*
+*.key
+*.pem
+secrets.*
+
 # Çift çıktı olan yerel kopya ve Python önbelleği
 saha_el_kitabi.html
 __pycache__/

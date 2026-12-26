@@ -7,8 +7,24 @@ python build_handbook.py
 echo.
 if errorlevel 1 (
     echo [HATA] Derleme sirasinda bir sorun olustu.
+    pause
+    exit /b 1
+)
+echo [BASARILI] saha_el_kitabi.html ve index.html guncellendi.
+echo.
+echo GitHub Pages'e gonderiliyor...
+git add .
+git diff --cached --quiet
+if errorlevel 1 (
+    git commit -m "Saha el kitabi guncellendi"
+    git push
+    if errorlevel 1 (
+        echo [HATA] GitHub'a gonderirken bir sorun olustu.
+    ) else (
+        echo [BASARILI] GitHub Pages guncellendi.
+    )
 ) else (
-    echo [BASARILI] saha_el_kitabi.html guncellendi.
+    echo [BILGI] Gonderilecek yeni degisiklik yok.
 )
 echo.
 pause
