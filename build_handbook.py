@@ -1,0 +1,2305 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Saha El Kitabı derleyicisi.
+Bu klasördeki tüm .docx dosyalarını (gömülü görseller ve tablolar dahil),
+videolar/ klasöründeki yerel video bağlantılarını, SRT altyazılarını ve
+gömülü video transkriptlerini tek dosyalık (single-file) çevrimdışı bir
+HTML dosyasına (saha_el_kitabi.html) dönüştürür.
+
+Hiçbir harici Python kütüphanesi gerektirmez (yalnızca standart kütüphane).
+Kullanım:
+    python build_handbook.py
+"""
+
+from __future__ import annotations
+
+import base64
+import html
+import json
+import mimetypes
+import os
+import re
+import sys
+import urllib.parse
+import zipfile
+import xml.etree.ElementTree as ET
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+# Windows konsollarında Türkçe karakter sorunu yaşanmaması için
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
+ROOT = Path(__file__).resolve().parent
+VIDEOS_DIR = ROOT / "videolar"
+TRANSCRIPTS_DIR = VIDEOS_DIR / "video transkriptleri"
+SRT_DIR = VIDEOS_DIR / "video srt dosyaları"
+OUTPUT_HTML = ROOT / "saha_el_kitabi.html"
+OUTPUT_INDEX = ROOT / "index.html"
+
+# XML ad alanları
+NS = {
+    "w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+    "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
+    "a": "http://schemas.openxmlformats.org/drawingml/2006/main",
+    "wp": "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing",
+    "pic": "http://schemas.openxmlformats.org/drawingml/2006/picture",
+    "v": "urn:schemas-microsoft-com:vml",
+}
+
+CATEGORIES = [
+    {
+        "id": "ates-barinak",
+        "name": "Ateş & Barınak",
+        "icon": "🔥",
+        "desc": "Isı yönetimi, ateş geometrisi ve hayatta kalma barınakları",
+    },
+    {
+        "id": "su-hijyen",
+        "name": "Su & Hijyen",
+        "icon": "💧",
+        "desc": "Su filtreleme, odun külünden küllü su ve sabun üretimi",
+    },
+    {
+        "id": "yapistirici-kimya",
+        "name": "Yapıştırıcı & Kimya",
+        "icon": "⚗️",
+        "desc": "Çam reçinesi, huş katranı ve hayvansal tutkal üretimi",
+    },
+    {
+        "id": "deri-ip",
+        "name": "Deri & İp",
+        "icon": "🪢",
+        "desc": "Bitkisel lif/ip yapımı, doğal tanen ve deri tabaklama",
+    },
+    {
+        "id": "seramik-cam",
+        "name": "Seramik & Cam",
+        "icon": "🏺",
+        "desc": "Kil arıtma, ateş kili, kireç, çimento/beton ve kül sırrı",
+    },
+    {
+        "id": "metal-alet",
+        "name": "Metal & Alet",
+        "icon": "⚒️",
+        "desc": "İzabe ocağı, körük/tüyer ve bıçak ağız geometrileri",
+    },
+    {
+        "id": "genel-yeni",
+        "name": "Genel / Yeni",
+        "icon": "📄",
+        "desc": "Yeni eklenen ve henüz özel kategoriye atanmamış rehberler",
+    },
+]
+
+# Bilinen dosyalar için kesin kategori, etiket ve video eşleştirmeleri
+DOC_META: dict[str, dict[str, Any]] = {
+    "Hayatta kalma barınakları.docx": {
+        "title": "Hayatta Kalma Barınakları",
+        "category": "ates-barinak",
+        "tags": ["barınak", "ısı yalıtımı", "kış", "quinzee", "debris hut", "super shelter"],
+        "videos": [
+            "How To Build A Quinzee or Snow Cave - All You Need To Know!.mp4",
+            "How to Build a Debris Hut _ The Survival Summit.mp4",
+            "Mors Kochanski Super Shelter Build - Winter SURVIVAL Overnight Camping Challenge (NO SLEEPING BAG).mp4",
+        ],
+    },
+    "Kamp Termodinamiği ve Ateş Geometrisi.docx": {
+        "title": "Kamp Termodinamiği ve Ateş Geometrisi",
+        "category": "ates-barinak",
+        "tags": ["ateş", "termodinamik", "ısı", "yansıtıcı", "yakıt"],
+        "videos": [
+            "Mors Kochanski Super Shelter Build - Winter SURVIVAL Overnight Camping Challenge (NO SLEEPING BAG).mp4",
+        ],
+    },
+    "Çok Katmanlı Su Filtresi Mantığı.docx": {
+        "title": "Çok Katmanlı Su Filtresi Mantığı",
+        "category": "su-hijyen",
+        "tags": ["su", "filtre", "kömür", "kum", "çakıl", "arıtma"],
+        "videos": [],
+    },
+    "odun külünden küllü su.docx": {
+        "title": "Odun Külünden Küllü Su (Potas / Lye)",
+        "category": "su-hijyen",
+        "tags": ["odun külü", "küllü su", "potas", "alkali", "sabun"],
+        "videos": [
+            "Soapmaking from Scratch_ Woodash Lye.mp4",
+            "how to make soap from wood ashes (lye water and tallow_lard).mp4",
+        ],
+    },
+    "Sabun Üretimi (Saponifikasyon).docx": {
+        "title": "Sabun Üretimi (Saponifikasyon)",
+        "category": "su-hijyen",
+        "tags": ["sabun", "odun külü", "küllü su", "yağ", "kimya"],
+        "videos": [
+            "Soapmaking from Scratch_ Woodash Lye.mp4",
+            "how to make soap from wood ashes (lye water and tallow_lard).mp4",
+        ],
+    },
+    "çam reçinesi yapıştırıcı.docx": {
+        "title": "Çam Reçinesi Yapıştırıcı",
+        "category": "yapistirici-kimya",
+        "tags": ["reçine", "yapıştırıcı", "çam", "kömür tozu", "balmumu"],
+        "videos": [
+            "çam reçinesi yapıştırıcı.mp4",
+        ],
+    },
+    "Huş ağacından katran.docx": {
+        "title": "Huş Ağacından Katran Üretimi",
+        "category": "yapistirici-kimya",
+        "tags": ["huş", "katran", "piroliz", "yapıştırıcı", "su yalıtımı"],
+        "videos": [
+            "huş ağacından katran.mp4",
+            "huşdan katran 2.mp4",
+        ],
+    },
+    "Hayvan Derisi ve TendonundanTutkal (Hide Glue) Üretimi.docx": {
+        "title": "Hayvan Derisi ve Tendonundan Tutkal (Hide Glue)",
+        "category": "yapistirici-kimya",
+        "tags": ["deri", "tendon", "tutkal", "kolajen", "yapıştırıcı"],
+        "videos": [
+            "deri tutkalı.mp4",
+        ],
+    },
+    "Söğüt ağacı ve ip üretim kimyası.docx": {
+        "title": "Söğüt Ağacı ve İp Üretim Kimyası",
+        "category": "deri-ip",
+        "tags": ["söğüt", "ip", "lif", "ters burulma", "havuzlama"],
+        "videos": [
+            "ters burulma ve ekleme ile ip yapım süreci.mp4",
+        ],
+    },
+    "Doğal Tanen Ekstraksiyonu (Meşe Palamudu  Ağaç Kabuğu).docx": {
+        "title": "Doğal Tanen Ekstraksiyonu (Meşe Palamudu & Ağaç Kabuğu)",
+        "category": "deri-ip",
+        "tags": ["tanen", "meşe palamudu", "kabuk", "ekstraksiyon", "deri"],
+        "videos": [
+            "Leather Tanning with Fat, Smoke & Bark.mp4",
+        ],
+    },
+    "Bitkisel Deri Tabaklama (Meşe Palamudu Taneni ile Sepileme).docx": {
+        "title": "Bitkisel Deri Tabaklama (Meşe Palamudu Taneni ile Sepileme)",
+        "category": "deri-ip",
+        "tags": ["deri", "tabaklama", "tanen", "sepileme", "meşe palamudu"],
+        "videos": [
+            "Leather Tanning with Fat, Smoke & Bark.mp4",
+            "Hide Tanning 101 - How to make Leather from Animal Skins, NATURALY.mp4",
+        ],
+    },
+    "İlkel seramik, beton ve ateş kili.docx": {
+        "title": "İlkel Seramik, Beton ve Ateş Kili",
+        "category": "seramik-cam",
+        "tags": ["kil", "seramik", "ateş kili", "çömlek", "beton"],
+        "videos": [
+            "Kili Tortulaştırma ve Çömlek Yapımı ile Arıtma.mp4",
+            "kilden kase.mp4",
+        ],
+    },
+    "Çimento ve Beton Üretimi.docx": {
+        "title": "Çimento ve Beton Üretimi",
+        "category": "seramik-cam",
+        "tags": ["çimento", "beton", "kireç", "kalsinasyon", "harç"],
+        "videos": [
+            "kireç yapımı.mp4",
+        ],
+    },
+    "İlkel Cam ve Seramik Sırrı (Ash Glaze).docx": {
+        "title": "İlkel Cam ve Seramik Sırrı (Ash Glaze)",
+        "category": "seramik-cam",
+        "tags": ["cam", "sır", "ash glaze", "odun külü", "silika", "kum"],
+        "videos": [
+            "Primitive Glassmaking (Creating Glass from Sand).mp4",
+        ],
+    },
+    "İzabe körük tüyer maden ocağı.docx": {
+        "title": "İzabe, Körük, Tüyer ve Maden Ocağı",
+        "category": "metal-alet",
+        "tags": ["izabe", "körük", "tüyer", "maden", "metal", "fırın"],
+        "videos": [
+            "su körüğü .mp4",
+            "çifte su körüğü.mp4",
+        ],
+    },
+    "bıçağın kesit geometrilerini ağız açısı grind.docx": {
+        "title": "Bıçak Kesit Geometrileri ve Ağız Açısı (Grind)",
+        "category": "metal-alet",
+        "tags": ["bıçak", "grind", "ağız açısı", "scandi", "convex", "flat", "hollow"],
+        "videos": [
+            "You Might Have The Wrong Bushcraft Knife!.mp4",
+            "Knife Grind Basics Hollow Flat Scandi Convex and Chisel Grinds.mp4",
+        ],
+    },
+}
+
+VIDEO_CATEGORIES: dict[str, str] = {
+    "ters burulma ve ekleme ile ip yapım süreci.mp4": "deri-ip",
+    "çam reçinesi yapıştırıcı.mp4": "yapistirici-kimya",
+    "Kili Tortulaştırma ve Çömlek Yapımı ile Arıtma.mp4": "seramik-cam",
+    "kireç yapımı.mp4": "seramik-cam",
+    "huşdan katran 2.mp4": "yapistirici-kimya",
+    "huş ağacından katran.mp4": "yapistirici-kimya",
+    "kilden kase.mp4": "seramik-cam",
+    "deri tutkalı.mp4": "yapistirici-kimya",
+    "çifte su körüğü.mp4": "metal-alet",
+    "su körüğü .mp4": "metal-alet",
+    "You Might Have The Wrong Bushcraft Knife!.mp4": "metal-alet",
+    "Knife Grind Basics Hollow Flat Scandi Convex and Chisel Grinds.mp4": "metal-alet",
+    "Soapmaking from Scratch_ Woodash Lye.mp4": "su-hijyen",
+    "how to make soap from wood ashes (lye water and tallow_lard).mp4": "su-hijyen",
+    "Leather Tanning with Fat, Smoke & Bark.mp4": "deri-ip",
+    "Hide Tanning 101 - How to make Leather from Animal Skins, NATURALY.mp4": "deri-ip",
+    "Primitive Glassmaking (Creating Glass from Sand).mp4": "seramik-cam",
+    "How To Build A Quinzee or Snow Cave - All You Need To Know!.mp4": "ates-barinak",
+    "How to Build a Debris Hut _ The Survival Summit.mp4": "ates-barinak",
+    "Mors Kochanski Super Shelter Build - Winter SURVIVAL Overnight Camping Challenge (NO SLEEPING BAG).mp4": "ates-barinak",
+}
+
+
+def norm_tr(text: str) -> str:
+    """Türkçe karakterleri duyarsızlaştıran normalizasyon."""
+    if not text:
+        return ""
+    table = str.maketrans({
+        "İ": "i", "I": "i", "ı": "i",
+        "Ş": "s", "ş": "s",
+        "Ğ": "g", "ğ": "g",
+        "Ç": "c", "ç": "c",
+        "Ö": "o", "ö": "o",
+        "Ü": "u", "ü": "u",
+        "Â": "a", "â": "a",
+        "Î": "i", "î": "i",
+        "Û": "u", "û": "u",
+    })
+    return text.translate(table).lower()
+
+
+def norm_match_key(name: str) -> str:
+    """Video / transkript / SRT eşleştirmesi için sadeleştirilmiş anahtar."""
+    base = Path(name).stem
+    base = norm_tr(base)
+    base = re.sub(r"[^a-z0-9]+", " ", base).strip()
+    return base
+
+
+def slugify(text: str) -> str:
+    s = norm_tr(text)
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    return s or "bolum"
+
+
+def rel_url(path: Path) -> str:
+    """Klasör köküne göre URL-kodlanmış göreceli yol üretir."""
+    rel = path.relative_to(ROOT).as_posix()
+    return "/".join(urllib.parse.quote(part) for part in rel.split("/"))
+
+
+def read_text_auto(path: Path) -> str:
+    for enc in ("utf-8-sig", "utf-8", "cp1254", "latin-1"):
+        try:
+            return path.read_text(encoding=enc)
+        except UnicodeDecodeError:
+            continue
+    return path.read_text(encoding="utf-8", errors="replace")
+
+
+def human_size(num_bytes: int) -> str:
+    value = float(num_bytes)
+    for unit in ("B", "KB", "MB", "GB"):
+        if value < 1024 or unit == "GB":
+            return f"{value:.0f} {unit}" if unit == "B" else f"{value:.1f} {unit}"
+        value /= 1024
+    return f"{num_bytes} B"
+
+
+def guess_category_from_name(filename: str) -> str:
+    low = norm_tr(filename)
+    if any(k in low for k in ("barinak", "ates", "termodinamik", "kamp", "quinzee", "shelter", "hut")):
+        return "ates-barinak"
+    if any(k in low for k in ("su ", "filtre", "sabun", "kul", "lye", "soap")):
+        return "su-hijyen"
+    if any(k in low for k in ("recine", "katran", "tutkal", "glue", "yapistirici")):
+        return "yapistirici-kimya"
+    if any(k in low for k in ("deri", "tanen", "tabak", "ip ", "sogut", "leather", "tanning")):
+        return "deri-ip"
+    if any(k in low for k in ("seramik", "kil", "cam", "cimento", "beton", "kirec", "glass", "ash glaze")):
+        return "seramik-cam"
+    if any(k in low for k in ("izabe", "koruk", "tuyer", "maden", "metal", "demir", "bicak", "balta", "grind", "knife", "firin")):
+        return "metal-alet"
+    return "genel-yeni"
+
+
+def build_tag_pool() -> list[str]:
+    """DOC_META içindeki tüm benzersiz etiketlerden otomatik etiket havuzu oluşturur."""
+    pool: set[str] = set()
+    for meta in DOC_META.values():
+        for t in meta.get("tags", []):
+            pool.add(t)
+    return sorted(pool, key=norm_tr)
+
+
+def extract_auto_tags(title: str, text: str, tag_pool: list[str], limit: int = 5) -> list[str]:
+    """DOC_META'da olmayan dosyalar için içerikten mevcut etiket havuzundan ilk 3-5 etiketi seçer."""
+    n_title = norm_tr(title)
+    n_text = norm_tr(text)
+    scored: list[tuple[int, str]] = []
+
+    for tag in tag_pool:
+        n_tag = norm_tr(tag)
+        if not n_tag:
+            continue
+        pattern = r"(?<![a-z0-9])" + re.escape(n_tag) + r"(?![a-z0-9])"
+        title_hits = len(re.findall(pattern, n_title))
+        text_hits = len(re.findall(pattern, n_text))
+        # Türkçe ek alan kelimeler için alt dize yedeği (en az 4 harf)
+        if title_hits == 0 and text_hits == 0 and len(n_tag) >= 4:
+            title_hits = 1 if n_tag in n_title else 0
+            text_hits = n_text.count(n_tag)
+        score = title_hits * 10 + min(text_hits, 20)
+        if score > 0:
+            scored.append((score, tag))
+
+    scored.sort(key=lambda item: (-item[0], norm_tr(item[1])))
+    return [tag for _, tag in scored[:limit]]
+
+
+def parse_docx_rels(zf: zipfile.ZipFile) -> dict[str, dict[str, str]]:
+    rels: dict[str, dict[str, str]] = {}
+    rels_path = "word/_rels/document.xml.rels"
+    if rels_path not in zf.namelist():
+        return rels
+    root = ET.fromstring(zf.read(rels_path))
+    for rel in root:
+        rid = rel.attrib.get("Id")
+        target = rel.attrib.get("Target", "")
+        rtype = rel.attrib.get("Type", "")
+        tmode = rel.attrib.get("TargetMode", "")
+        if rid:
+            rels[rid] = {"target": target, "type": rtype, "mode": tmode}
+    return rels
+
+
+def parse_docx_styles(zf: zipfile.ZipFile) -> dict[str, str]:
+    """styleId -> style name eşleştirmesi döndürür."""
+    styles: dict[str, str] = {}
+    if "word/styles.xml" not in zf.namelist():
+        return styles
+    root = ET.fromstring(zf.read("word/styles.xml"))
+    for st in root.findall("w:style", NS):
+        sid = st.attrib.get(f"{{{NS['w']}}}styleId")
+        name_el = st.find("w:name", NS)
+        if sid and name_el is not None:
+            styles[sid] = name_el.attrib.get(f"{{{NS['w']}}}val", "")
+    return styles
+
+
+def load_embedded_image(zf: zipfile.ZipFile, target: str) -> str | None:
+    clean = target.lstrip("/")
+    if not clean.startswith("word/"):
+        clean = "word/" + clean
+    if clean not in zf.namelist():
+        return None
+    data = zf.read(clean)
+    mime, _ = mimetypes.guess_type(clean)
+    if not mime:
+        ext = Path(clean).suffix.lower()
+        mime = {
+            ".png": "image/png",
+            ".jpg": "image/jpeg",
+            ".jpeg": "image/jpeg",
+            ".gif": "image/gif",
+            ".webp": "image/webp",
+            ".bmp": "image/bmp",
+            ".svg": "image/svg+xml",
+        }.get(ext, "image/png")
+    b64 = base64.b64encode(data).decode("ascii")
+    return f"data:{mime};base64,{b64}"
+
+
+def extract_paragraph_content(
+    p_el: ET.Element,
+    zf: zipfile.ZipFile,
+    rels: dict[str, dict[str, str]],
+    image_cache: dict[str, str],
+) -> tuple[str, str, list[str]]:
+    """
+    Paragraftan (html_içeriği, düz_metin, görsel_html_listesi) döndürür.
+    """
+    html_parts: list[str] = []
+    text_parts: list[str] = []
+    images: list[str] = []
+
+    def handle_run(r_el: ET.Element) -> str:
+        rpr = r_el.find("w:rPr", NS)
+        is_bold = False
+        is_italic = False
+        is_under = False
+        is_strike = False
+        if rpr is not None:
+            b = rpr.find("w:b", NS)
+            if b is not None and b.attrib.get(f"{{{NS['w']}}}val", "1") not in ("0", "false"):
+                is_bold = True
+            i = rpr.find("w:i", NS)
+            if i is not None and i.attrib.get(f"{{{NS['w']}}}val", "1") not in ("0", "false"):
+                is_italic = True
+            u = rpr.find("w:u", NS)
+            if u is not None and u.attrib.get(f"{{{NS['w']}}}val", "single") != "none":
+                is_under = True
+            s = rpr.find("w:strike", NS)
+            if s is not None and s.attrib.get(f"{{{NS['w']}}}val", "1") not in ("0", "false"):
+                is_strike = True
+
+        run_html: list[str] = []
+        for child in r_el:
+            tag = child.tag
+            if tag == f"{{{NS['w']}}}t":
+                txt = child.text or ""
+                if txt:
+                    text_parts.append(txt)
+                    run_html.append(html.escape(txt))
+            elif tag == f"{{{NS['w']}}}tab":
+                text_parts.append(" ")
+                run_html.append("&emsp;")
+            elif tag == f"{{{NS['w']}}}br":
+                text_parts.append("\n")
+                run_html.append("<br>")
+            elif tag in (f"{{{NS['w']}}}drawing", f"{{{NS['w']}}}pict"):
+                # DrawingML blips
+                for blip in child.findall(".//a:blip", NS):
+                    rid = blip.attrib.get(f"{{{NS['r']}}}embed")
+                    if rid and rid in rels:
+                        target = rels[rid]["target"]
+                        if target not in image_cache:
+                            uri = load_embedded_image(zf, target)
+                            if uri:
+                                image_cache[target] = uri
+                        if target in image_cache:
+                            images.append(
+                                f'<figure class="doc-fig"><img src="{image_cache[target]}" alt="Belge görseli" loading="lazy" onclick="openLightbox(this.src)"></figure>'
+                            )
+                # Legacy VML imagedata
+                for imd in child.findall(".//v:imagedata", NS):
+                    rid = imd.attrib.get(f"{{{NS['r']}}}id")
+                    if rid and rid in rels:
+                        target = rels[rid]["target"]
+                        if target not in image_cache:
+                            uri = load_embedded_image(zf, target)
+                            if uri:
+                                image_cache[target] = uri
+                        if target in image_cache:
+                            images.append(
+                                f'<figure class="doc-fig"><img src="{image_cache[target]}" alt="Belge görseli" loading="lazy" onclick="openLightbox(this.src)"></figure>'
+                            )
+
+        out = "".join(run_html)
+        if not out:
+            return ""
+        if is_strike:
+            out = f"<s>{out}</s>"
+        if is_under:
+            out = f"<u>{out}</u>"
+        if is_italic:
+            out = f"<em>{out}</em>"
+        if is_bold:
+            out = f"<strong>{out}</strong>"
+        return out
+
+    for child in p_el:
+        if child.tag == f"{{{NS['w']}}}r":
+            html_parts.append(handle_run(child))
+        elif child.tag == f"{{{NS['w']}}}hyperlink":
+            rid = child.attrib.get(f"{{{NS['r']}}}id")
+            inner = "".join(handle_run(r) for r in child.findall("w:r", NS))
+            if inner:
+                if rid and rid in rels and rels[rid].get("mode") == "External":
+                    href = html.escape(rels[rid]["target"], quote=True)
+                    html_parts.append(f'<a href="{href}" target="_blank" rel="noopener">{inner}</a>')
+                else:
+                    html_parts.append(inner)
+
+    return "".join(html_parts).strip(), "".join(text_parts).strip(), images
+
+
+def detect_heading_level(p_el: ET.Element, styles: dict[str, str], plain: str) -> int:
+    if not plain:
+        return 0
+    ppr = p_el.find("w:pPr", NS)
+    if ppr is not None:
+        pst = ppr.find("w:pStyle", NS)
+        if pst is not None:
+            sid = pst.attrib.get(f"{{{NS['w']}}}val", "")
+            sname = (styles.get(sid, "") + " " + sid).lower()
+            if "title" in sname and "sub" not in sname:
+                return 1
+            for lvl in (1, 2, 3, 4):
+                if f"heading {lvl}" in sname or f"heading{lvl}" in sname or f"baslik {lvl}" in norm_tr(sname):
+                    return lvl
+            if "subtitle" in sname:
+                return 2
+        outline = ppr.find("w:outlineLvl", NS)
+        if outline is not None:
+            val = outline.attrib.get(f"{{{NS['w']}}}val")
+            if val and val.isdigit():
+                lv = int(val) + 1
+                if 1 <= lv <= 4:
+                    return lv
+    return 0
+
+
+def is_list_item(p_el: ET.Element, styles: dict[str, str]) -> bool:
+    ppr = p_el.find("w:pPr", NS)
+    if ppr is None:
+        return False
+    if ppr.find("w:numPr", NS) is not None:
+        return True
+    pst = ppr.find("w:pStyle", NS)
+    if pst is not None:
+        sid = pst.attrib.get(f"{{{NS['w']}}}val", "")
+        sname = (styles.get(sid, "") + " " + sid).lower()
+        if "list" in sname:
+            return True
+    return False
+
+
+def parse_docx(path: Path) -> dict[str, Any]:
+    with zipfile.ZipFile(path, "r") as zf:
+        rels = parse_docx_rels(zf)
+        styles = parse_docx_styles(zf)
+        doc_xml = zf.read("word/document.xml")
+        root = ET.fromstring(doc_xml)
+        body = root.find("w:body", NS)
+        if body is None:
+            return {"html": "", "text": "", "toc": [], "image_count": 0}
+
+        blocks: list[str] = []
+        plain_chunks: list[str] = []
+        toc: list[dict[str, Any]] = []
+        image_cache: dict[str, str] = {}
+        in_list = False
+        used_ids: dict[str, int] = {}
+        doc_slug = slugify(path.stem)
+
+        def close_list() -> None:
+            nonlocal in_list
+            if in_list:
+                blocks.append("</ul>")
+                in_list = False
+
+        for child in body:
+            if child.tag == f"{{{NS['w']}}}p":
+                p_html, p_text, p_imgs = extract_paragraph_content(child, zf, rels, image_cache)
+                if p_text:
+                    lvl = detect_heading_level(child, styles, p_text)
+                    list_flag = is_list_item(child, styles)
+
+                    # Numaralı başlık benzeri kısa ve tamamen kalın satırları destekle
+                    if lvl == 0 and not list_flag and len(p_text) <= 95:
+                        stripped_html = re.sub(r"</?(strong|b|span)[^>]*>", "", p_html).strip()
+                        if p_html.startswith("<strong>") and p_html.endswith("</strong>") and "</strong>" not in p_html[:-9]:
+                            if stripped_html and not p_text.endswith("."):
+                                lvl = 2 if re.match(r"^\d+[\.\)]\s", p_text) else 3
+
+                    if lvl > 0:
+                        close_list()
+                        base_id = f"{doc_slug}-{slugify(p_text)[:48]}"
+                        cnt = used_ids.get(base_id, 0) + 1
+                        used_ids[base_id] = cnt
+                        hid = base_id if cnt == 1 else f"{base_id}-{cnt}"
+                        tag = f"h{min(lvl + 1, 4)}"  # Belge başlığı h1 olduğu için
+                        blocks.append(f'<{tag} id="{hid}">{p_html}</{tag}>')
+                        if lvl <= 2:
+                            toc.append({"id": hid, "level": lvl, "text": p_text})
+                    elif list_flag:
+                        if not in_list:
+                            blocks.append('<ul class="doc-list">')
+                            in_list = True
+                        blocks.append(f"<li>{p_html}</li>")
+                    else:
+                        close_list()
+                        blocks.append(f"<p>{p_html}</p>")
+                    plain_chunks.append(p_text)
+
+                if p_imgs:
+                    close_list()
+                    blocks.extend(p_imgs)
+
+            elif child.tag == f"{{{NS['w']}}}tbl":
+                close_list()
+                rows_html: list[str] = []
+                for r_idx, tr in enumerate(child.findall("w:tr", NS)):
+                    cells_html: list[str] = []
+                    cell_tag = "th" if r_idx == 0 else "td"
+                    for tc in tr.findall("w:tc", NS):
+                        c_parts: list[str] = []
+                        c_imgs: list[str] = []
+                        for p_el in tc.findall("w:p", NS):
+                            ch, ct, ci = extract_paragraph_content(p_el, zf, rels, image_cache)
+                            if ch:
+                                c_parts.append(ch)
+                            if ct:
+                                plain_chunks.append(ct)
+                            if ci:
+                                c_imgs.extend(ci)
+                        cell_inner = "<br>".join(c_parts) + "".join(c_imgs)
+                        cells_html.append(f"<{cell_tag}>{cell_inner}</{cell_tag}>")
+                    rows_html.append("<tr>" + "".join(cells_html) + "</tr>")
+                if rows_html:
+                    blocks.append('<div class="table-wrap"><table class="doc-table">' + "".join(rows_html) + "</table></div>")
+
+        close_list()
+
+        return {
+            "html": "\n".join(blocks),
+            "text": "\n".join(plain_chunks),
+            "toc": toc,
+            "image_count": len(image_cache),
+        }
+
+
+def collect_videos() -> list[dict[str, Any]]:
+    videos: list[dict[str, Any]] = []
+    if not VIDEOS_DIR.exists():
+        return videos
+
+    transcript_files: list[Path] = []
+    if TRANSCRIPTS_DIR.exists():
+        transcript_files.extend(sorted(TRANSCRIPTS_DIR.glob("*.txt")))
+    srt_txt_files: list[Path] = []
+    srt_files: list[Path] = []
+    if SRT_DIR.exists():
+        srt_txt_files.extend(sorted(SRT_DIR.glob("*.txt")))
+        srt_files.extend(sorted(SRT_DIR.glob("*.srt")))
+
+    def match_files(video_stem_key: str, candidates: list[Path]) -> list[Path]:
+        matched: list[Path] = []
+        v_tokens = set(video_stem_key.split())
+        for c in candidates:
+            ckey = norm_match_key(c.name)
+            # Dosya sonundaki dil/ek kelimelerini esnek karşılaştır
+            if ckey == video_stem_key or video_stem_key in ckey or ckey.startswith(video_stem_key[:24]):
+                matched.append(c)
+            else:
+                c_clean = re.sub(r"\b(turkce|en|tr|2)\b", "", ckey).strip()
+                if c_clean and (c_clean == video_stem_key or video_stem_key in c_clean or c_clean in video_stem_key):
+                    matched.append(c)
+                else:
+                    c_tokens = set(c_clean.split())
+                    if len(v_tokens) >= 4 and len(c_tokens & v_tokens) / max(len(v_tokens), 1) >= 0.78:
+                        matched.append(c)
+        return matched
+
+    video_exts = {".mp4", ".webm", ".mkv", ".mov"}
+    for vp in sorted(VIDEOS_DIR.iterdir()):
+        if not vp.is_file() or vp.suffix.lower() not in video_exts:
+            continue
+        vkey = norm_match_key(vp.name)
+
+        # Önce video transkriptleri/, yoksa video srt dosyaları/*.txt içinden al
+        t_matches = match_files(vkey, transcript_files)
+        if not t_matches:
+            t_matches = match_files(vkey, srt_txt_files)
+
+        transcripts_data: list[dict[str, str]] = []
+        for tf in t_matches:
+            txt = read_text_auto(tf).strip()
+            if txt:
+                transcripts_data.append({
+                    "name": tf.name,
+                    "url": rel_url(tf),
+                    "text": txt,
+                })
+
+        s_matches = match_files(vkey, srt_files)
+        subtitles_data = [{"name": sf.name, "url": rel_url(sf)} for sf in s_matches]
+
+        cat = VIDEO_CATEGORIES.get(vp.name, guess_category_from_name(vp.name))
+        videos.append({
+            "id": "vid-" + slugify(vp.stem)[:48],
+            "filename": vp.name,
+            "title": vp.stem.strip(),
+            "url": rel_url(vp),
+            "size": human_size(vp.stat().st_size),
+            "category": cat,
+            "transcripts": transcripts_data,
+            "subtitles": subtitles_data,
+        })
+
+    return videos
+
+
+def build_handbook() -> None:
+    videos = collect_videos()
+    video_by_name = {v["filename"]: v for v in videos}
+
+    docx_files = sorted(
+        f for f in ROOT.iterdir()
+        if f.is_file() and f.suffix.lower() == ".docx" and not f.name.startswith("~$")
+    )
+
+    docs: list[dict[str, Any]] = []
+    tag_pool = build_tag_pool()
+    all_tags: set[str] = set()
+    total_images = 0
+
+    for fp in docx_files:
+        print(f"İşleniyor: {fp.name}")
+        parsed = parse_docx(fp)
+        meta = DOC_META.get(fp.name, {})
+        title = meta.get("title") or fp.stem
+        category = meta.get("category") or guess_category_from_name(fp.name)
+        tags = meta.get("tags") or extract_auto_tags(title, parsed["text"], tag_pool, limit=5)
+        for t in tags:
+            all_tags.add(t)
+
+        linked_video_ids: list[str] = []
+        for vname in meta.get("videos", []):
+            vobj = video_by_name.get(vname)
+            if vobj:
+                linked_video_ids.append(vobj["id"])
+
+        total_images += parsed["image_count"]
+        words = len(parsed["text"].split())
+        read_min = max(1, round(words / 180))
+
+        docs.append({
+            "id": "doc-" + slugify(fp.stem)[:48],
+            "filename": fp.name,
+            "title": title,
+            "category": category,
+            "tags": tags,
+            "words": words,
+            "readMin": read_min,
+            "imageCount": parsed["image_count"],
+            "toc": parsed["toc"],
+            "html": parsed["html"],
+            "plainText": parsed["text"],
+            "videoIds": linked_video_ids,
+            "sourceUrl": rel_url(fp),
+        })
+
+    cat_order = {c["id"]: i for i, c in enumerate(CATEGORIES)}
+    docs.sort(key=lambda d: (cat_order.get(d["category"], 99), norm_tr(d["title"])))
+
+    payload = {
+        "generatedAt": datetime.now().strftime("%d.%m.%Y %H:%M"),
+        "categories": CATEGORIES,
+        "tags": sorted(all_tags, key=norm_tr),
+        "docs": docs,
+        "videos": videos,
+    }
+
+    # </script> güvenliği
+    data_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+    html_out = HTML_TEMPLATE.replace("__DATA_JSON__", data_json)
+    html_out = html_out.replace("__DOC_COUNT__", str(len(docs)))
+    html_out = html_out.replace("__VIDEO_COUNT__", str(len(videos)))
+    html_out = html_out.replace("__GEN_DATE__", payload["generatedAt"])
+
+    OUTPUT_HTML.write_text(html_out, encoding="utf-8")
+    OUTPUT_INDEX.write_text(html_out, encoding="utf-8")
+    size_str = human_size(OUTPUT_HTML.stat().st_size)
+    print(
+        f"\nTamamlandı! -> {OUTPUT_HTML.name} & {OUTPUT_INDEX.name} ({size_str})\n"
+        f"Rehber sayısı: {len(docs)} | Gömülü görsel: {total_images} | "
+        f"Video bağlantısı: {len(videos)} | "
+        f"Gömülü transkriptli video: {sum(1 for v in videos if v['transcripts'])}"
+    )
+
+
+HTML_TEMPLATE = r"""<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#171411">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Saha El Kitabı — Çevrimdışı Rehber</title>
+<style>
+:root {
+  --bg: #14120f;
+  --bg-elev: #1d1915;
+  --bg-card: #231e19;
+  --bg-hover: #2c251f;
+  --border: #383028;
+  --text: #efe9de;
+  --text-muted: #b5a998;
+  --text-soft: #8e8272;
+  --accent: #e09f3e;
+  --accent-dim: rgba(224, 159, 62, 0.16);
+  --sage: #7ea87e;
+  --sage-dim: rgba(126, 168, 126, 0.16);
+  --mark-bg: #e09f3e;
+  --mark-fg: #14120f;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --sidebar-w: 300px;
+  --topbar-h: 62px;
+  --font-size: 16.5px;
+}
+
+[data-theme="light"] {
+  --bg: #f5f1e8;
+  --bg-elev: #ece6d8;
+  --bg-card: #fbf8f2;
+  --bg-hover: #e6decb;
+  --border: #d4cab4;
+  --text: #1f1b16;
+  --text-muted: #564c3e;
+  --text-soft: #756856;
+  --accent: #a66512;
+  --accent-dim: rgba(166, 101, 18, 0.12);
+  --sage: #3d6b41;
+  --sage-dim: rgba(61, 107, 65, 0.12);
+  --mark-bg: #f6c453;
+  --mark-fg: #1f1b16;
+  --shadow: 0 6px 20px rgba(31, 27, 22, 0.08);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input { font-family: inherit; }
+
+/* Üst çubuk */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--topbar-h);
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  z-index: 60;
+}
+
+.icon-btn {
+  width: 40px; height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 17px;
+  flex-shrink: 0;
+  transition: background .15s, border-color .15s;
+}
+.icon-btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+.icon-btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--text);
+}
+.brand-badge {
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent);
+  display: grid; place-items: center;
+  font-size: 18px;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  max-width: 680px;
+  margin: 0 auto;
+}
+.search-box input {
+  width: 100%;
+  height: 40px;
+  padding: 0 38px 0 38px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.search-box input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+.search-box .search-ico {
+  position: absolute;
+  left: 13px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-soft);
+  pointer-events: none;
+  font-size: 15px;
+}
+.search-box .clear-btn {
+  position: absolute;
+  right: 8px; top: 50%;
+  transform: translateY(-50%);
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-hover);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+.search-box .clear-btn.show { display: inline-flex; }
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.read-progress {
+  position: fixed;
+  top: var(--topbar-h);
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: var(--accent);
+  z-index: 61;
+  transition: width 0.1s linear;
+}
+
+/* İskelet */
+.shell {
+  display: flex;
+  padding-top: var(--topbar-h);
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: fixed;
+  top: var(--topbar-h);
+  left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--bg-elev);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 14px 12px 32px;
+  z-index: 50;
+  transition: transform .22s ease;
+}
+
+.backdrop {
+  position: fixed;
+  inset: var(--topbar-h) 0 0 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 45;
+  display: none;
+}
+.backdrop.show { display: block; }
+
+.main {
+  flex: 1;
+  margin-left: var(--sidebar-w);
+  padding: 20px 24px 80px;
+  max-width: 1080px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Sidebar öğeleri */
+.nav-quick {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.nav-pill {
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background .15s, border-color .15s;
+}
+.nav-pill:hover { background: var(--bg-hover); }
+.nav-pill.active { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); }
+
+.side-group { margin-bottom: 14px; }
+.side-cat-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.side-cat-btn:hover { background: var(--bg-hover); color: var(--text); }
+.side-doc-btn {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 1px solid transparent;
+  color: var(--text);
+  padding: 7px 10px;
+  margin: 2px 0;
+  border-radius: 8px;
+  font-size: 13.5px;
+  line-height: 1.3;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+.side-doc-btn:hover { background: var(--bg-hover); }
+.side-doc-btn.active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.side-doc-btn .fav-dot { color: var(--accent); font-size: 12px; flex-shrink: 0; }
+
+/* Ana sayfa */
+.hero {
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-elev) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.hero h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.02em; }
+.hero p { margin: 0 0 14px; color: var(--text-muted); max-width: 68ch; }
+.stat-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.stat-chip strong { color: var(--accent); }
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 22px 0 10px;
+  gap: 10px;
+}
+.section-title h2 { margin: 0; font-size: 17px; }
+
+.tag-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.tag-chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.tag-chip:hover { border-color: var(--accent); color: var(--text); }
+.tag-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #14120f;
+  font-weight: 700;
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.cat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px;
+  cursor: pointer;
+  transition: transform .12s, border-color .15s, background .15s;
+}
+.cat-card:hover { border-color: var(--accent); background: var(--bg-hover); transform: translateY(-1px); }
+.cat-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.cat-head .cat-ico { font-size: 22px; }
+.cat-count {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-weight: 700;
+}
+.cat-card h3 { margin: 0 0 4px; font-size: 16px; }
+.cat-card p { margin: 0; font-size: 13px; color: var(--text-muted); }
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 12px;
+}
+.doc-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color .15s, background .15s;
+}
+.doc-card:hover { border-color: var(--accent); background: var(--bg-hover); }
+.doc-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.doc-card h3 { margin: 0; font-size: 15.5px; line-height: 1.32; }
+.doc-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--text-soft); }
+.doc-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.mini-tag {
+  font-size: 11.5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+/* Okuma görünümü */
+.doc-header {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.doc-crumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.doc-header h1 {
+  margin: 0 0 10px;
+  font-size: 25px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.doc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.btn {
+  padding: 8px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.btn:hover { border-color: var(--accent); background: var(--bg-hover); text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #14120f; }
+.btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+
+.toc-box {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 18px;
+}
+.toc-box summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--accent);
+}
+.toc-list {
+  list-style: none;
+  padding: 8px 0 0;
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+.toc-list a {
+  color: var(--text-muted);
+  font-size: 13.5px;
+  display: block;
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+.toc-list a:hover { background: var(--bg-hover); color: var(--text); text-decoration: none; }
+.toc-list .lvl-2 { padding-left: 18px; font-size: 13px; }
+
+.doc-body {
+  font-size: var(--font-size);
+  line-height: 1.72;
+  color: var(--text);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 20px;
+}
+.doc-body h2 {
+  margin: 1.5em 0 0.6em;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.32em;
+  color: var(--accent);
+  scroll-margin-top: calc(var(--topbar-h) + 16px);
+}
+.doc-body h3 {
+  margin: 1.25em 0 0.45em;
+  font-size: 1.12em;
+  scroll-margin-top: calc(var(--topbar-h) + 16px);
+}
+.doc-body h4 { margin: 1.1em 0 0.35em; font-size: 1em; color: var(--text-muted); }
+.doc-body p { margin: 0 0 0.9em; }
+.doc-body .doc-list { margin: 0.4em 0 1em; padding-left: 1.4em; }
+.doc-body .doc-list li { margin-bottom: 0.35em; }
+.doc-body > :first-child { margin-top: 0; }
+
+.doc-fig {
+  margin: 16px 0;
+  text-align: center;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+}
+.doc-fig img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  cursor: zoom-in;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 14px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92em;
+  min-width: 420px;
+}
+.doc-table th, .doc-table td {
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  padding: 9px 11px;
+  text-align: left;
+  vertical-align: top;
+}
+.doc-table th:last-child, .doc-table td:last-child { border-right: none; }
+.doc-table tr:last-child td { border-bottom: none; }
+.doc-table th { background: var(--bg-elev); color: var(--accent); font-weight: 700; }
+
+/* Video & transkript kartları */
+.video-panel {
+  display: grid;
+  gap: 14px;
+  margin-top: 10px;
+}
+.video-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px;
+}
+.video-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.video-head h3 { margin: 0; font-size: 15px; line-height: 1.35; }
+.video-player-wrap {
+  margin-top: 10px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #000;
+}
+.video-player-wrap video {
+  width: 100%;
+  max-height: 440px;
+  display: block;
+}
+.transcript-box {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+.transcript-box summary {
+  padding: 9px 12px;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--sage);
+}
+.transcript-text {
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  max-height: 360px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+/* Arama sonuçları */
+.search-summary {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+.result-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.result-card:hover { border-color: var(--accent); background: var(--bg-hover); }
+.result-kind {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+.kind-doc { background: var(--accent-dim); color: var(--accent); }
+.kind-vid { background: var(--sage-dim); color: var(--sage); }
+.result-snippet {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+mark {
+  background: var(--mark-bg);
+  color: var(--mark-fg);
+  padding: 0 3px;
+  border-radius: 3px;
+}
+
+.doc-nav-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+/* Yükari çık & Lightbox */
+.fab-top {
+  position: fixed;
+  right: 16px;
+  bottom: 18px;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  background: var(--bg-elev);
+  color: var(--accent);
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 40;
+}
+.fab-top.show { display: inline-flex; }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+  cursor: zoom-out;
+}
+.lightbox.show { display: flex; }
+.lightbox img { max-width: 100%; max-height: 92vh; border-radius: 8px; }
+
+.empty-state {
+  text-align: center;
+  padding: 36px 20px;
+  background: var(--bg-card);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+}
+
+/* Mobil */
+.menu-btn { display: none; }
+@media (max-width: 900px) {
+  .menu-btn { display: inline-flex; }
+  .brand-text { display: none; }
+  .sidebar {
+    transform: translateX(-100%);
+    box-shadow: var(--shadow);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; padding: 14px 12px 76px; }
+  .doc-body { padding: 16px 14px; }
+  .doc-header h1 { font-size: 21px; }
+  .hero h1 { font-size: 22px; }
+}
+
+@media (max-width: 480px) {
+  .font-btn { display: none; }
+  .topbar { gap: 6px; padding: 0 8px; }
+}
+
+/* Yazdırma */
+@media print {
+  .topbar, .sidebar, .backdrop, .fab-top, .doc-actions, .video-panel, .toc-box, .read-progress { display: none !important; }
+  .main { margin: 0; padding: 0; max-width: none; }
+  body { background: #fff; color: #000; }
+  .doc-body, .doc-header { border: none; background: #fff; padding: 0; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menü">☰</button>
+  <div class="brand" id="brandBtn" title="Ana sayfa">
+    <div class="brand-badge">🧭</div>
+    <span class="brand-text">Saha El Kitabı</span>
+  </div>
+  <div class="search-box">
+    <span class="search-ico">🔍</span>
+    <input type="search" id="searchInput" placeholder="Rehber, malzeme veya transkript ara (örn. reçine, kül, scandi)..." autocomplete="off">
+    <button class="clear-btn" id="clearSearchBtn" aria-label="Aramayı temizle">×</button>
+  </div>
+  <div class="topbar-actions">
+    <button class="icon-btn font-btn" id="fontDecBtn" title="Yazıyı küçült">A-</button>
+    <button class="icon-btn font-btn" id="fontIncBtn" title="Yazıyı büyüt">A+</button>
+    <button class="icon-btn" id="themeBtn" title="Tema değiştir">☀️</button>
+  </div>
+</header>
+<div class="read-progress" id="readProgress"></div>
+
+<div class="backdrop" id="backdrop"></div>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main" id="main"></main>
+</div>
+
+<button class="fab-top" id="fabTop" title="Yukarı çık">↑</button>
+<div class="lightbox" id="lightbox"><img id="lightboxImg" alt="Büyütülmüş görsel"></div>
+
+<script id="handbook-data" type="application/json">__DATA_JSON__</script>
+<script>
+(function () {
+  "use strict";
+
+  const DATA = JSON.parse(document.getElementById("handbook-data").textContent);
+  const catMap = Object.fromEntries(DATA.categories.map(c => [c.id, c]));
+  const docMap = Object.fromEntries(DATA.docs.map(d => [d.id, d]));
+  const vidMap = Object.fromEntries(DATA.videos.map(v => [v.id, v]));
+
+  // Durum
+  const state = {
+    view: "home", // home | doc | videos | favorites | search
+    activeDocId: null,
+    activeCategory: null,
+    activeTag: null,
+    searchQuery: "",
+    highlightQuery: "",
+    favs: new Set(JSON.parse(localStorage.getItem("saha_favs") || "[]")),
+    fontSize: parseFloat(localStorage.getItem("saha_font") || "16.5"),
+    theme: localStorage.getItem("saha_theme") || "dark",
+    lastDocId: localStorage.getItem("saha_last_doc") || null,
+  };
+
+  // Türkçe duyarsız arama normalizasyonu
+  const TR_MAP = {
+    "İ":"i","I":"i","ı":"i","Ş":"s","ş":"s","Ğ":"g","ğ":"g",
+    "Ç":"c","ç":"c","Ö":"o","ö":"o","Ü":"u","ü":"u",
+    "Â":"a","â":"a","Î":"i","î":"i","Û":"u","û":"u"
+  };
+  function normTR(str) {
+    if (!str) return "";
+    return str.replace(/[İIıŞşĞğÇçÖöÜüÂâÎîÛû]/g, ch => TR_MAP[ch] || ch).toLowerCase();
+  }
+  function escapeHtml(s) {
+    return (s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+  }
+  function escapeRegExp(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  // Ön-indeksleme (anlık arama için)
+  DATA.docs.forEach(d => {
+    d._nTitle = normTR(d.title);
+    d._nTags = normTR(d.tags.join(" "));
+    d._nCat = normTR(catMap[d.category]?.name || "");
+    d._nText = normTR(d.plainText);
+  });
+  DATA.videos.forEach(v => {
+    v._nTitle = normTR(v.title);
+    v._nCat = normTR(catMap[v.category]?.name || "");
+    v._transcriptAll = v.transcripts.map(t => t.text).join("\n\n");
+    v._nTrans = normTR(v._transcriptAll);
+  });
+
+  // Tema & font ayarları
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    const tb = document.getElementById("themeBtn");
+    tb.textContent = state.theme === "dark" ? "☀️" : "🌙";
+    tb.title = state.theme === "dark" ? "Aydınlık kâğıt teması" : "Saha koyu teması";
+    localStorage.setItem("saha_theme", state.theme);
+  }
+  function applyFont() {
+    state.fontSize = Math.max(13.5, Math.min(22, state.fontSize));
+    document.documentElement.style.setProperty("--font-size", state.fontSize + "px");
+    localStorage.setItem("saha_font", String(state.fontSize));
+  }
+  function saveFavs() {
+    localStorage.setItem("saha_favs", JSON.stringify([...state.favs]));
+  }
+
+  // Sidebar
+  const sidebarEl = document.getElementById("sidebar");
+  const mainEl = document.getElementById("main");
+  const backdropEl = document.getElementById("backdrop");
+
+  function closeDrawer() {
+    sidebarEl.classList.remove("open");
+    backdropEl.classList.remove("show");
+  }
+
+  function renderSidebar() {
+    let html = `
+      <div class="nav-quick">
+        <button class="nav-pill ${state.view === "home" && !state.activeCategory ? "active" : ""}" data-nav="home">🏠 Ana Sayfa</button>
+        <button class="nav-pill ${state.view === "videos" ? "active" : ""}" data-nav="videos">🎬 Videolar (${DATA.videos.length})</button>
+        <button class="nav-pill ${state.view === "favorites" ? "active" : ""}" data-nav="favorites">⭐ Kayıtlı (${state.favs.size})</button>
+        <button class="nav-pill" data-nav="last" ${state.lastDocId && docMap[state.lastDocId] ? "" : "disabled style='opacity:.45;cursor:default'"}>🕘 Son Okunan</button>
+      </div>
+    `;
+
+    DATA.categories.forEach(cat => {
+      const docsInCat = DATA.docs.filter(d => d.category === cat.id);
+      if (!docsInCat.length) return;
+      html += `<div class="side-group">
+        <button class="side-cat-btn" data-cat="${cat.id}">
+          <span>${cat.icon} ${escapeHtml(cat.name)}</span>
+          <span>${docsInCat.length}</span>
+        </button>`;
+      docsInCat.forEach(d => {
+        const isAct = state.view === "doc" && state.activeDocId === d.id;
+        const favDot = state.favs.has(d.id) ? `<span class="fav-dot">★</span>` : "";
+        html += `<button class="side-doc-btn ${isAct ? "active" : ""}" data-doc="${d.id}">
+          <span>${escapeHtml(d.title)}</span>${favDot}
+        </button>`;
+      });
+      html += `</div>`;
+    });
+
+    sidebarEl.innerHTML = html;
+
+    sidebarEl.querySelectorAll("[data-nav]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const nav = btn.dataset.nav;
+        if (nav === "home") {
+          state.view = "home";
+          state.activeCategory = null;
+          state.activeTag = null;
+          state.highlightQuery = "";
+        } else if (nav === "videos") {
+          state.view = "videos";
+          state.activeCategory = null;
+        } else if (nav === "favorites") {
+          state.view = "favorites";
+        } else if (nav === "last" && state.lastDocId && docMap[state.lastDocId]) {
+          openDoc(state.lastDocId);
+          return;
+        }
+        closeDrawer();
+        render();
+        window.scrollTo({ top: 0 });
+      });
+    });
+
+    sidebarEl.querySelectorAll("[data-cat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.view = "home";
+        state.activeCategory = btn.dataset.cat;
+        state.activeTag = null;
+        closeDrawer();
+        render();
+        window.scrollTo({ top: 0 });
+      });
+    });
+
+    sidebarEl.querySelectorAll("[data-doc]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        openDoc(btn.dataset.doc, "");
+        closeDrawer();
+      });
+    });
+  }
+
+  // Vurgulama yardımcıları
+  function trCharRegex(normChar) {
+    const groups = {
+      a: "[aâAÂ]", c: "[cçCÇ]", g: "[gğGĞ]", i: "[iıİIîÎ]",
+      o: "[oöOÖ]", s: "[sşSŞ]", u: "[uüUÜûÛ]"
+    };
+    return groups[normChar] || escapeRegExp(normChar);
+  }
+  function buildTrRegex(tokens) {
+    const parts = tokens
+      .filter(t => t.length >= 2)
+      .map(t => Array.from(t).map(trCharRegex).join(""));
+    if (!parts.length) return null;
+    return new RegExp("(" + parts.join("|") + ")", "gi");
+  }
+
+  function highlightSnippet(text, query) {
+    const tokens = normTR(query).split(/\s+/).filter(Boolean);
+    if (!tokens.length) return escapeHtml(text.slice(0, 200));
+    const nText = normTR(text);
+    let idx = -1;
+    for (const tk of tokens) {
+      const i = nText.indexOf(tk);
+      if (i !== -1 && (idx === -1 || i < idx)) idx = i;
+    }
+    const start = Math.max(0, idx - 65);
+    const end = Math.min(text.length, (idx === -1 ? 0 : idx) + 165);
+    let chunk = text.slice(start, end).replace(/\s+/g, " ").trim();
+    if (start > 0) chunk = "…" + chunk;
+    if (end < text.length) chunk = chunk + "…";
+    let safe = escapeHtml(chunk);
+    const rx = buildTrRegex(tokens);
+    if (rx) safe = safe.replace(rx, "<mark>$1</mark>");
+    return safe;
+  }
+
+  function highlightInElement(container, query) {
+    const tokens = normTR(query).split(/\s+/).filter(t => t.length >= 2);
+    const rx = buildTrRegex(tokens);
+    if (!rx) return 0;
+    let count = 0;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const p = node.parentElement;
+        if (!p || ["SCRIPT", "STYLE", "MARK"].includes(p.tagName)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const node of nodes) {
+      const txt = node.nodeValue;
+      rx.lastIndex = 0;
+      if (!rx.test(txt)) continue;
+      rx.lastIndex = 0;
+      const frag = document.createDocumentFragment();
+      let lastIdx = 0;
+      let m;
+      while ((m = rx.exec(txt)) !== null) {
+        if (m.index > lastIdx) frag.appendChild(document.createTextNode(txt.slice(lastIdx, m.index)));
+        const mk = document.createElement("mark");
+        mk.textContent = m[0];
+        frag.appendChild(mk);
+        lastIdx = rx.lastIndex;
+        count++;
+      }
+      if (lastIdx < txt.length) frag.appendChild(document.createTextNode(txt.slice(lastIdx)));
+      node.parentNode.replaceChild(frag, node);
+    }
+    return count;
+  }
+
+  // Video kartı render
+  function renderVideoCard(v, openTranscriptQuery) {
+    const cat = catMap[v.category];
+    const subsHtml = v.subtitles.length
+      ? v.subtitles.map(s => `<a class="btn" href="${s.url}" target="_blank" rel="noopener">📝 ${escapeHtml(s.name)}</a>`).join("")
+      : "";
+    const transHtml = v.transcripts.map(t => {
+      const body = openTranscriptQuery
+        ? t.text.split(/\n+/).filter(Boolean).map(p => `<p style="margin:0 0 8px">${highlightSnippet(p, openTranscriptQuery)}</p>`).join("")
+        : escapeHtml(t.text);
+      return `<details class="transcript-box" ${openTranscriptQuery ? "open" : ""}>
+        <summary>📄 Transkript: ${escapeHtml(t.name)} (gömülü, aranabilir)</summary>
+        <div class="transcript-text">${body}</div>
+      </details>`;
+    }).join("");
+
+    return `<div class="video-card" id="${v.id}">
+      <div class="video-head">
+        <h3>🎬 ${escapeHtml(v.title)}</h3>
+        <span class="mini-tag">${cat ? cat.icon + " " + escapeHtml(cat.name) : ""} • ${v.size}</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;">
+        <button class="btn primary" data-toggle-player="${v.id}">▶ Sayfada Oynat</button>
+        <a class="btn" href="${v.url}" target="_blank" rel="noopener">↗ Dosya Olarak Aç</a>
+        ${subsHtml}
+      </div>
+      <div class="video-player-wrap" id="wrap-${v.id}" style="display:none">
+        <video controls preload="none" src="${v.url}"></video>
+      </div>
+      ${transHtml}
+    </div>`;
+  }
+
+  function bindVideoPlayers(root) {
+    root.querySelectorAll("[data-toggle-player]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const vid = btn.dataset.togglePlayer;
+        const wrap = document.getElementById("wrap-" + vid);
+        if (!wrap) return;
+        const isOpen = wrap.style.display !== "none";
+        wrap.style.display = isOpen ? "none" : "block";
+        btn.textContent = isOpen ? "▶ Sayfada Oynat" : "⏹ Oynatıcıyı Gizle";
+        if (isOpen) {
+          const videoEl = wrap.querySelector("video");
+          if (videoEl) videoEl.pause();
+        }
+      });
+    });
+  }
+
+  // Doküman kartı render
+  function renderDocCard(d) {
+    const cat = catMap[d.category];
+    const isFav = state.favs.has(d.id);
+    const vCount = d.videoIds.length;
+    return `<div class="doc-card" data-open-doc="${d.id}">
+      <div class="doc-card-top">
+        <h3>${escapeHtml(d.title)}</h3>
+        <span style="color:var(--accent);font-size:15px">${isFav ? "★" : ""}</span>
+      </div>
+      <div class="doc-meta">
+        <span>${cat ? cat.icon + " " + escapeHtml(cat.name) : ""}</span>
+        <span>⏱ ${d.readMin} dk</span>
+        ${d.imageCount ? `<span>🖼 ${d.imageCount}</span>` : ""}
+        ${vCount ? `<span>🎬 ${vCount} video</span>` : ""}
+      </div>
+      <div class="doc-tags">
+        ${d.tags.slice(0, 4).map(t => `<span class="mini-tag">#${escapeHtml(t)}</span>`).join("")}
+      </div>
+    </div>`;
+  }
+
+  // Görünümler
+  function renderHome() {
+    const activeCatObj = state.activeCategory ? catMap[state.activeCategory] : null;
+    let filtered = DATA.docs;
+    if (state.activeCategory) filtered = filtered.filter(d => d.category === state.activeCategory);
+    if (state.activeTag) filtered = filtered.filter(d => d.tags.includes(state.activeTag));
+
+    const totalTrans = DATA.videos.filter(v => v.transcripts.length > 0).length;
+    const activeCatCount = DATA.categories.filter(c => DATA.docs.some(d => d.category === c.id)).length;
+
+    let html = "";
+    if (!state.activeCategory && !state.activeTag) {
+      html += `<section class="hero">
+        <h1>Saha El Kitabı</h1>
+        <p>İnternet olmadan telefon ve bilgisayarda hızlıca açılıp aranabilen, tüm rehber görsellerini ve video transkriptlerini tek dosyada barındıran çevrimdışı başvuru kaynağı.</p>
+        <div class="stat-row">
+          <span class="stat-chip"><strong>${DATA.docs.length}</strong> rehber</span>
+          <span class="stat-chip"><strong>${activeCatCount}</strong> kategori</span>
+          <span class="stat-chip"><strong>${DATA.videos.length}</strong> yerel video</span>
+          <span class="stat-chip"><strong>${totalTrans}</strong> gömülü transkript</span>
+          <span class="stat-chip">Güncelleme: ${escapeHtml(DATA.generatedAt)}</span>
+        </div>
+      </section>`;
+
+      html += `<div class="section-title"><h2>Kategoriler</h2></div>
+      <div class="cat-grid">
+        ${DATA.categories.map(c => {
+          const cnt = DATA.docs.filter(d => d.category === c.id).length;
+          if (!cnt) return "";
+          return `<div class="cat-card" data-filter-cat="${c.id}">
+            <div class="cat-head"><span class="cat-ico">${c.icon}</span><span class="cat-count">${cnt} rehber</span></div>
+            <h3>${escapeHtml(c.name)}</h3>
+            <p>${escapeHtml(c.desc)}</p>
+          </div>`;
+        }).join("")}
+      </div>`;
+    } else {
+      html += `<div class="search-summary">
+        <span>
+          ${activeCatObj ? `${activeCatObj.icon} <strong>${escapeHtml(activeCatObj.name)}</strong>` : ""}
+          ${state.activeTag ? ` • Etiket: <strong>#${escapeHtml(state.activeTag)}</strong>` : ""}
+          (${filtered.length} rehber)
+        </span>
+        <button class="btn" id="resetFiltersBtn">Filtreleri Temizle</button>
+      </div>`;
+    }
+
+    html += `<div class="section-title"><h2>Etiketlerle Hızlı Filtre</h2></div>
+    <div class="tag-bar">
+      ${DATA.tags.map(t => `<button class="tag-chip ${state.activeTag === t ? "active" : ""}" data-filter-tag="${escapeHtml(t)}">#${escapeHtml(t)}</button>`).join("")}
+    </div>`;
+
+    html += `<div class="section-title"><h2>${activeCatObj ? escapeHtml(activeCatObj.name) + " Rehberleri" : "Tüm Rehberler"} (${filtered.length})</h2></div>
+    <div class="doc-grid">
+      ${filtered.length ? filtered.map(renderDocCard).join("") : `<div class="empty-state">Bu filtreyle eşleşen rehber bulunamadı.</div>`}
+    </div>`;
+
+    mainEl.innerHTML = html;
+
+    mainEl.querySelectorAll("[data-filter-cat]").forEach(el => {
+      el.addEventListener("click", () => {
+        state.activeCategory = el.dataset.filterCat;
+        state.activeTag = null;
+        render();
+        window.scrollTo({ top: 0 });
+      });
+    });
+    mainEl.querySelectorAll("[data-filter-tag]").forEach(el => {
+      el.addEventListener("click", () => {
+        const tag = el.dataset.filterTag;
+        state.activeTag = state.activeTag === tag ? null : tag;
+        render();
+      });
+    });
+    mainEl.querySelectorAll("[data-open-doc]").forEach(el => {
+      el.addEventListener("click", () => openDoc(el.dataset.openDoc, ""));
+    });
+    const rbtn = document.getElementById("resetFiltersBtn");
+    if (rbtn) rbtn.addEventListener("click", () => { state.activeCategory = null; state.activeTag = null; render(); });
+  }
+
+  function renderDoc(docId) {
+    const d = docMap[docId];
+    if (!d) { state.view = "home"; render(); return; }
+    const cat = catMap[d.category];
+    const isFav = state.favs.has(d.id);
+    const idx = DATA.docs.findIndex(x => x.id === d.id);
+    const prevDoc = idx > 0 ? DATA.docs[idx - 1] : null;
+    const nextDoc = idx < DATA.docs.length - 1 ? DATA.docs[idx + 1] : null;
+    const linkedVideos = d.videoIds.map(id => vidMap[id]).filter(Boolean);
+
+    const tocHtml = d.toc.length >= 2
+      ? `<details class="toc-box" open>
+          <summary>📑 İçindekiler (${d.toc.length} bölüm)</summary>
+          <ul class="toc-list">
+            ${d.toc.map(item => `<li class="lvl-${item.level}"><a href="#${item.id}">${escapeHtml(item.text)}</a></li>`).join("")}
+          </ul>
+        </details>`
+      : "";
+
+    const videosHtml = linkedVideos.length
+      ? `<div class="section-title"><h2>🎬 İlgili Videolar (${linkedVideos.length})</h2></div>
+         <div class="video-panel">${linkedVideos.map(v => renderVideoCard(v, "")).join("")}</div>`
+      : "";
+
+    const hlNotice = state.highlightQuery
+      ? `<div class="search-summary">
+          <span>Arama vurgusu: <strong>${escapeHtml(state.highlightQuery)}</strong> <span id="hlCount"></span></span>
+          <button class="btn" id="clearHlBtn">Vurguyu Temizle</button>
+         </div>`
+      : "";
+
+    mainEl.innerHTML = `
+      <div class="doc-header">
+        <div class="doc-crumb">
+          <a href="javascript:void(0)" id="crumbHome">Ana Sayfa</a>
+          <span>/</span>
+          <a href="javascript:void(0)" id="crumbCat">${cat ? cat.icon + " " + escapeHtml(cat.name) : ""}</a>
+        </div>
+        <h1>${escapeHtml(d.title)}</h1>
+        <div class="doc-meta">
+          <span>⏱ ~${d.readMin} dk okuma</span>
+          <span>📝 ${d.words.toLocaleString("tr-TR")} kelime</span>
+          ${d.imageCount ? `<span>🖼 ${d.imageCount} görsel</span>` : ""}
+          ${linkedVideos.length ? `<span>🎬 ${linkedVideos.length} video</span>` : ""}
+        </div>
+        <div class="doc-tags" style="margin-top:8px">
+          ${d.tags.map(t => `<button class="mini-tag" style="cursor:pointer" data-jump-tag="${escapeHtml(t)}">#${escapeHtml(t)}</button>`).join("")}
+        </div>
+        <div class="doc-actions">
+          <button class="btn ${isFav ? "active" : ""}" id="favToggleBtn">${isFav ? "★ Kayıtlı" : "☆ Kaydet"}</button>
+          <button class="btn" id="printBtn">🖨 Yazdır</button>
+          <a class="btn" href="${d.sourceUrl}" target="_blank" rel="noopener">📎 Orijinal .docx</a>
+        </div>
+      </div>
+
+      ${hlNotice}
+      ${tocHtml}
+
+      <article class="doc-body" id="docBody">${d.html}</article>
+
+      ${videosHtml}
+
+      <div class="doc-nav-footer">
+        ${prevDoc ? `<button class="btn" data-open-doc="${prevDoc.id}">← ${escapeHtml(prevDoc.title)}</button>` : `<span></span>`}
+        ${nextDoc ? `<button class="btn" data-open-doc="${nextDoc.id}">${escapeHtml(nextDoc.title)} →</button>` : `<span></span>`}
+      </div>
+    `;
+
+    document.getElementById("crumbHome").onclick = () => { state.view = "home"; state.activeCategory = null; state.activeTag = null; render(); };
+    document.getElementById("crumbCat").onclick = () => { state.view = "home"; state.activeCategory = d.category; state.activeTag = null; render(); };
+    document.getElementById("favToggleBtn").onclick = () => {
+      if (state.favs.has(d.id)) state.favs.delete(d.id);
+      else state.favs.add(d.id);
+      saveFavs();
+      renderSidebar();
+      renderDoc(d.id);
+    };
+    document.getElementById("printBtn").onclick = () => window.print();
+
+    mainEl.querySelectorAll("[data-jump-tag]").forEach(btn => {
+      btn.onclick = () => { state.view = "home"; state.activeCategory = null; state.activeTag = btn.dataset.jumpTag; render(); window.scrollTo({ top: 0 }); };
+    });
+    mainEl.querySelectorAll("[data-open-doc]").forEach(btn => {
+      btn.onclick = () => openDoc(btn.dataset.openDoc, "");
+    });
+    bindVideoPlayers(mainEl);
+
+    if (state.highlightQuery) {
+      const bodyEl = document.getElementById("docBody");
+      const cnt = highlightInElement(bodyEl, state.highlightQuery);
+      const cntEl = document.getElementById("hlCount");
+      if (cntEl) cntEl.textContent = `(${cnt} eşleşme)`;
+      const clrBtn = document.getElementById("clearHlBtn");
+      if (clrBtn) clrBtn.onclick = () => { state.highlightQuery = ""; renderDoc(d.id); };
+      const firstMark = bodyEl.querySelector("mark");
+      if (firstMark) setTimeout(() => firstMark.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
+    }
+  }
+
+  function renderVideos() {
+    let vids = DATA.videos;
+    if (state.activeCategory) vids = vids.filter(v => v.category === state.activeCategory);
+    mainEl.innerHTML = `
+      <div class="hero" style="padding:18px 20px">
+        <h1 style="font-size:22px">🎬 Videolar & Transkriptler</h1>
+        <p style="margin-bottom:10px">Videolar klasöründeki tüm yerel <code>.mp4</code> dosyaları göreceli bağlantılarla eklenmiştir. Klasörü telefon veya bilgisayara birlikte kopyaladığınızda çevrimdışı oynatılabilir.</p>
+        <div class="tag-bar" style="margin-bottom:0">
+          <button class="tag-chip ${!state.activeCategory ? "active" : ""}" data-vcat="">Tümü (${DATA.videos.length})</button>
+          ${DATA.categories.map(c => {
+            const cnt = DATA.videos.filter(v => v.category === c.id).length;
+            return cnt ? `<button class="tag-chip ${state.activeCategory === c.id ? "active" : ""}" data-vcat="${c.id}">${c.icon} ${escapeHtml(c.name)} (${cnt})</button>` : "";
+          }).join("")}
+        </div>
+      </div>
+      <div class="video-panel">${vids.map(v => renderVideoCard(v, "")).join("")}</div>
+    `;
+    mainEl.querySelectorAll("[data-vcat]").forEach(btn => {
+      btn.onclick = () => { state.activeCategory = btn.dataset.vcat || null; renderVideos(); };
+    });
+    bindVideoPlayers(mainEl);
+  }
+
+  function renderFavorites() {
+    const favDocs = DATA.docs.filter(d => state.favs.has(d.id));
+    mainEl.innerHTML = `
+      <div class="section-title" style="margin-top:0"><h2>⭐ Kayıtlı Rehberler (${favDocs.length})</h2></div>
+      ${favDocs.length
+        ? `<div class="doc-grid">${favDocs.map(renderDocCard).join("")}</div>`
+        : `<div class="empty-state">Henüz kayıtlı rehberiniz yok. Bir rehber açıp <strong>☆ Kaydet</strong> butonuna basarak sık kullandıklarınızı buraya sabitleyebilirsiniz.</div>`
+      }
+    `;
+    mainEl.querySelectorAll("[data-open-doc]").forEach(el => {
+      el.addEventListener("click", () => openDoc(el.dataset.openDoc, ""));
+    });
+  }
+
+  function renderSearch(query) {
+    const q = query.trim();
+    const tokens = normTR(q).split(/\s+/).filter(Boolean);
+    if (!tokens.length) { state.view = "home"; render(); return; }
+
+    const docResults = [];
+    for (const d of DATA.docs) {
+      const allMatch = tokens.every(tk =>
+        d._nTitle.includes(tk) || d._nTags.includes(tk) || d._nCat.includes(tk) || d._nText.includes(tk)
+      );
+      if (!allMatch) continue;
+      let score = 0;
+      for (const tk of tokens) {
+        if (d._nTitle.includes(tk)) score += 30;
+        if (d._nTags.includes(tk)) score += 15;
+        if (d._nCat.includes(tk)) score += 10;
+        if (d._nText.includes(tk)) score += 4;
+      }
+      docResults.push({ kind: "doc", item: d, score });
+    }
+
+    const vidResults = [];
+    for (const v of DATA.videos) {
+      const allMatch = tokens.every(tk =>
+        v._nTitle.includes(tk) || v._nCat.includes(tk) || v._nTrans.includes(tk)
+      );
+      if (!allMatch) continue;
+      let score = 0;
+      for (const tk of tokens) {
+        if (v._nTitle.includes(tk)) score += 22;
+        if (v._nCat.includes(tk)) score += 8;
+        if (v._nTrans.includes(tk)) score += 3;
+      }
+      vidResults.push({ kind: "vid", item: v, score });
+    }
+
+    docResults.sort((a, b) => b.score - a.score);
+    vidResults.sort((a, b) => b.score - a.score);
+    const total = docResults.length + vidResults.length;
+
+    let html = `<div class="search-summary">
+      <span>"<strong>${escapeHtml(q)}</strong>" için <strong>${total}</strong> sonuç (${docResults.length} rehber, ${vidResults.length} video/transkript)</span>
+      <button class="btn" id="clearSearchSummary">Temizle</button>
+    </div>`;
+
+    if (!total) {
+      html += `<div class="empty-state">Eşleşme bulunamadı. Daha kısa veya farklı bir anahtar kelime deneyin (Türkçe karakter fark etmez).</div>`;
+    } else {
+      for (const r of docResults) {
+        const d = r.item;
+        const cat = catMap[d.category];
+        html += `<div class="result-card" data-sdoc="${d.id}">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+            <span class="result-kind kind-doc">Rehber</span>
+            <strong>${escapeHtml(d.title)}</strong>
+            <span style="font-size:12px;color:var(--text-soft)">${cat ? cat.icon + " " + escapeHtml(cat.name) : ""}</span>
+          </div>
+          <div class="result-snippet">${highlightSnippet(d.plainText, q)}</div>
+        </div>`;
+      }
+      for (const r of vidResults) {
+        const v = r.item;
+        const cat = catMap[v.category];
+        html += `<div class="result-card" data-svid="${v.id}">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+            <span class="result-kind kind-vid">Video</span>
+            <strong>${escapeHtml(v.title)}</strong>
+            <span style="font-size:12px;color:var(--text-soft)">${cat ? cat.icon + " " + escapeHtml(cat.name) : ""}</span>
+          </div>
+          ${v._transcriptAll ? `<div class="result-snippet">${highlightSnippet(v._transcriptAll, q)}</div>` : `<div class="result-snippet">Yerel video dosyası (${v.size})</div>`}
+        </div>`;
+      }
+    }
+
+    mainEl.innerHTML = html;
+    document.getElementById("clearSearchSummary").onclick = clearSearch;
+    mainEl.querySelectorAll("[data-sdoc]").forEach(el => {
+      el.onclick = () => openDoc(el.dataset.sdoc, q);
+    });
+    mainEl.querySelectorAll("[data-svid]").forEach(el => {
+      el.onclick = () => {
+        state.view = "videos";
+        state.activeCategory = null;
+        renderVideos();
+        const card = document.getElementById(el.dataset.svid);
+        if (card) {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+          const det = card.querySelector("details");
+          if (det) det.open = true;
+        }
+      };
+    });
+  }
+
+  function openDoc(docId, highlightQ) {
+    state.view = "doc";
+    state.activeDocId = docId;
+    state.lastDocId = docId;
+    state.highlightQuery = highlightQ || "";
+    localStorage.setItem("saha_last_doc", docId);
+    render();
+    if (!highlightQ) window.scrollTo({ top: 0 });
+  }
+
+  function render() {
+    renderSidebar();
+    if (state.view === "home") renderHome();
+    else if (state.view === "doc") renderDoc(state.activeDocId);
+    else if (state.view === "videos") renderVideos();
+    else if (state.view === "favorites") renderFavorites();
+    else if (state.view === "search") renderSearch(state.searchQuery);
+  }
+
+  // Arama input olayları
+  const searchInput = document.getElementById("searchInput");
+  const clearSearchBtn = document.getElementById("clearSearchBtn");
+  let searchTimer = null;
+
+  function clearSearch() {
+    searchInput.value = "";
+    state.searchQuery = "";
+    state.highlightQuery = "";
+    clearSearchBtn.classList.remove("show");
+    state.view = "home";
+    render();
+  }
+
+  searchInput.addEventListener("input", () => {
+    const val = searchInput.value;
+    clearSearchBtn.classList.toggle("show", val.length > 0);
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      state.searchQuery = val.trim();
+      if (state.searchQuery) {
+        state.view = "search";
+        renderSearch(state.searchQuery);
+      } else {
+        state.view = "home";
+        render();
+      }
+    }, 110);
+  });
+  clearSearchBtn.addEventListener("click", clearSearch);
+
+  // Global kısayollar
+  document.addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      searchInput.focus();
+    } else if (e.key === "/" && document.activeElement !== searchInput) {
+      e.preventDefault();
+      searchInput.focus();
+    } else if (e.key === "Escape") {
+      document.getElementById("lightbox").classList.remove("show");
+      closeDrawer();
+    }
+  });
+
+  // UI butonları
+  document.getElementById("menuBtn").onclick = () => {
+    const willOpen = !sidebarEl.classList.contains("open");
+    sidebarEl.classList.toggle("open", willOpen);
+    backdropEl.classList.toggle("show", willOpen);
+  };
+  backdropEl.onclick = closeDrawer;
+  document.getElementById("brandBtn").onclick = () => {
+    state.view = "home"; state.activeCategory = null; state.activeTag = null; state.highlightQuery = "";
+    closeDrawer(); render(); window.scrollTo({ top: 0 });
+  };
+  document.getElementById("themeBtn").onclick = () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    applyTheme();
+  };
+  document.getElementById("fontIncBtn").onclick = () => { state.fontSize += 1.5; applyFont(); };
+  document.getElementById("fontDecBtn").onclick = () => { state.fontSize -= 1.5; applyFont(); };
+
+  // Lightbox
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lightboxImg");
+  window.openLightbox = function (src) { lbImg.src = src; lb.classList.add("show"); };
+  lb.onclick = () => lb.classList.remove("show");
+
+  // Scroll & okuma ilerlemesi
+  const fabTop = document.getElementById("fabTop");
+  const prog = document.getElementById("readProgress");
+  fabTop.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  window.addEventListener("scroll", () => {
+    const sc = window.scrollY;
+    fabTop.classList.toggle("show", sc > 360);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (max > 0 ? Math.min(100, (sc / max) * 100) : 0) + "%";
+  }, { passive: true });
+
+  // Başlat
+  applyTheme();
+  applyFont();
+  render();
+
+  // PWA Service Worker kaydı (yalnızca http/https üzerinde çalışır)
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+})();
+</script>
+</body>
+</html>
+"""
+
+if __name__ == "__main__":
+    build_handbook()

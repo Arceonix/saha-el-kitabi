@@ -1,0 +1,8 @@
+# Büyük medya dosyaları ve kaynak belgeler (GitHub Pages boyut sınırı için hariç tutulur)
+videolar/
+*.docx
+~$*.docx
+
+# Çift çıktı olan yerel kopya ve Python önbelleği
+saha_el_kitabi.html
+__pycache__/

@@ -1,0 +1,26 @@
+{
+  "name": "Saha El Kitabı",
+  "short_name": "Saha Kitabı",
+  "description": "İnternet olmadan telefon ve bilgisayarda hızlıca açılıp aranabilen çevrimdışı saha el kitabı.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#14120f",
+  "theme_color": "#171411",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
