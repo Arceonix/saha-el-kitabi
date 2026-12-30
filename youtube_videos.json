@@ -1,0 +1,311 @@
+{
+  "description": "Saha El Kitabı 32 video dosyası için doğrulanmış YouTube ID, tam başlık ve süre (saniye) eşleştirmesi (gemini notebook videoları/ alt klasörü hariç).",
+  "excluded_subfolders": [
+    "gemini notebook videoları"
+  ],
+  "videos": {
+    "Bushcraft Knife Techniques I The Chest Lever Grip.mp4": {
+      "id": "6REOxham8y4",
+      "youtubeId": "6REOxham8y4",
+      "title": "Bushcraft Knife Techniques I: The Chest Lever Grip",
+      "duration": 288,
+      "durationSec": 288,
+      "source": "indirilenler.json",
+      "category": "metal-alet"
+    },
+    "Bushcraft Knife Techniques II Kneecap Hold.mp4": {
+      "id": "bYGyZNAN7Sk",
+      "youtubeId": "bYGyZNAN7Sk",
+      "title": "Bushcraft Knife Techniques II: Kneecap Hold",
+      "duration": 252,
+      "durationSec": 252,
+      "source": "indirilenler.json",
+      "category": "metal-alet"
+    },
+    "Every Survival Shelter Explained.mp4": {
+      "id": "C6PxodKJCus",
+      "youtubeId": "C6PxodKJCus",
+      "title": "Every Survival Shelter Explained",
+      "duration": 364,
+      "durationSec": 364,
+      "source": "youtube_search_verified",
+      "method": "title+duration",
+      "category": "ates-barinak"
+    },
+    "Hide Tanning 101 - How to make Leather from Animal Skins, NATURALY.mp4": {
+      "id": "YqiZLnJ2GGU",
+      "youtubeId": "YqiZLnJ2GGU",
+      "title": "Hide Tanning 101 - How to make Leather from Animal Skins, NATURALY",
+      "duration": 871,
+      "durationSec": 871,
+      "source": "youtube_search_verified",
+      "method": "title+duration",
+      "category": "deri-ip"
+    },
+    "How To Build A Quinzee or Snow Cave - All You Need To Know!.mp4": {
+      "id": "R-LHL3HuhUQ",
+      "youtubeId": "R-LHL3HuhUQ",
+      "title": "How To Build A Quinzee or Snow Cave - All You Need To Know!",
+      "duration": 646,
+      "durationSec": 646,
+      "source": "youtube_search_verified",
+      "method": "title+duration",
+      "category": "ates-barinak"
+    },
+    "How To Make Natural Reverse Twist Cordage #survival #bushcrafters #outdoorsurvival.mp4": {
+      "id": "_BHKco3Bfas",
+      "youtubeId": "_BHKco3Bfas",
+      "title": "How To Make Natural Reverse Twist Cordage #survival #bushcrafters #outdoorsurvival",
+      "duration": 58,
+      "durationSec": 58,
+      "source": "indirilenler.json",
+      "category": "deri-ip"
+    },
+    "How to Build a Debris Hut _ The Survival Summit.mp4": {
+      "id": "4hbUYciSuL0",
+      "youtubeId": "4hbUYciSuL0",
+      "title": "How to Build a Debris Hut | The Survival Summit",
+      "duration": 719,
+      "durationSec": 719,
+      "source": "youtube_search_verified",
+      "method": "title+duration",
+      "category": "ates-barinak"
+    },
+    "How to Make Black Walnut Dye.mp4": {
+      "id": "Fm8M67w2Uvk",
+      "youtubeId": "Fm8M67w2Uvk",
+      "title": "How to Make Black Walnut Dye",
+      "duration": 170,
+      "durationSec": 170,
+      "source": "indirilenler.json",
+      "category": "deri-ip"
+    },
+    "How to make a pottery glaze from recycled wood ash with 3 simple ingredients + water.mp4": {
+      "id": "7p30IBt1POI",
+      "youtubeId": "7p30IBt1POI",
+      "title": "How to make a pottery glaze from recycled wood ash with 3 simple ingredients + water",
+      "duration": 47,
+      "durationSec": 47,
+      "source": "indirilenler.json",
+      "category": "seramik-cam"
+    },
+    "I Tried to Plant Dye with Walnut and Madder.mp4": {
+      "id": "jJcB6fe6EOA",
+      "youtubeId": "jJcB6fe6EOA",
+      "title": "I Tried to Plant Dye with Walnut and Madder",
+      "duration": 1174,
+      "durationSec": 1174,
+      "source": "indirilenler.json",
+      "category": "deri-ip"
+    },
+    "Kili Tortulaştırma ve Çömlek Yapımı ile Arıtma.mp4": {
+      "id": "k2RKtUh6m3Q",
+      "youtubeId": "k2RKtUh6m3Q",
+      "title": "Primitive Technology: Purifying Clay By Sedimentation and Making Pots",
+      "duration": 652,
+      "durationSec": 652,
+      "source": "youtube_search_verified",
+      "method": "duration+visual",
+      "category": "seramik-cam"
+    },
+    "Knife Grind Basics Hollow Flat Scandi Convex and Chisel Grinds.mp4": {
+      "id": "05X173IgeJY",
+      "youtubeId": "05X173IgeJY",
+      "title": "Knife Grind Basics!  Hollow, Flat, Scandi, Convex, and Chisel Grinds",
+      "duration": 1302,
+      "durationSec": 1302,
+      "source": "youtube_search_verified",
+      "method": "title+duration",
+      "category": "metal-alet"
+    },
+    "Leather Tanning with Fat, Smoke & Bark.mp4": {
+      "id": "RxnQXYPgqQo",
+      "youtubeId": "RxnQXYPgqQo",
+      "title": "Leather Tanning with Fat, Smoke & Bark",
+      "duration": 1061,
+      "durationSec": 1061,
+      "source": "youtube_search_verified",
+      "method": "title+duration",
+      "category": "deri-ip"
+    },
+    "Mors Kochanski Super Shelter Build - Winter SURVIVAL Overnight Camping Challenge (NO SLEEPING BAG).mp4": {
+      "id": "EJtIfkK-jfA",
+      "youtubeId": "EJtIfkK-jfA",
+      "title": "Mors Kochanski Super Shelter Build - Winter SURVIVAL Overnight Camping Challenge (NO SLEEPING BAG)",
+      "duration": 1079,
+      "durationSec": 1079,
+      "source": "youtube_search_verified",
+      "method": "title+duration",
+      "category": "ates-barinak"
+    },
+    "Natural Dye Basics Mordanting.mp4": {
+      "id": "GKuRnyD5q6k",
+      "youtubeId": "GKuRnyD5q6k",
+      "title": "Natural Dye Basics: Mordanting",
+      "duration": 469,
+      "durationSec": 469,
+      "source": "indirilenler.json",
+      "category": "yapistirici-kimya"
+    },
+    "Prehistoric copper smelting in a pit!.mp4": {
+      "id": "8uHc4Hirexc",
+      "youtubeId": "8uHc4Hirexc",
+      "title": "Prehistoric copper smelting in a pit!",
+      "duration": 344,
+      "durationSec": 344,
+      "source": "indirilenler.json",
+      "category": "metal-alet"
+    },
+    "Primitive Glassmaking (Creating Glass from Sand).mp4": {
+      "id": "Lg7kZpTVoms",
+      "youtubeId": "Lg7kZpTVoms",
+      "title": "Primitive Glassmaking (Creating Glass from Sand)",
+      "duration": 1155,
+      "durationSec": 1155,
+      "source": "indirilenler.json",
+      "category": "seramik-cam"
+    },
+    "Reverse Wrap - How to Reverse wrap cordage.mp4": {
+      "id": "azoSNAACyvM",
+      "youtubeId": "azoSNAACyvM",
+      "title": "Reverse Wrap - How to Reverse wrap cordage",
+      "duration": 457,
+      "durationSec": 457,
+      "source": "indirilenler.json",
+      "category": "deri-ip"
+    },
+    "Soapmaking from Scratch_ Woodash Lye.mp4": {
+      "id": "B5KLWPSMot8",
+      "youtubeId": "B5KLWPSMot8",
+      "title": "Soapmaking from Scratch: Woodash Lye",
+      "duration": 1385,
+      "durationSec": 1385,
+      "source": "youtube_search_verified",
+      "method": "title+duration",
+      "category": "su-hijyen"
+    },
+    "Storm Camping Shelters.mp4": {
+      "id": "SvYpzIoSzuk",
+      "youtubeId": "SvYpzIoSzuk",
+      "title": "Storm Camping: Shelters",
+      "duration": 654,
+      "durationSec": 654,
+      "source": "indirilenler.json",
+      "category": "ates-barinak"
+    },
+    "The Magic Ingredients That Turn Skin Into Leather, Barks, Roots and Leaves for Natural Hide Tan.mp4": {
+      "id": "gbD2h3g0_Nc",
+      "youtubeId": "gbD2h3g0_Nc",
+      "title": "The Magic Ingredients That Turn Skin Into Leather, Barks, Roots and Leaves for Natural Hide Tanning",
+      "duration": 732,
+      "durationSec": 732,
+      "source": "indirilenler.json",
+      "category": "deri-ip"
+    },
+    "You Might Have The Wrong Bushcraft Knife!.mp4": {
+      "id": "siC2wqh_2t0",
+      "youtubeId": "siC2wqh_2t0",
+      "title": "You Might Have The Wrong Bushcraft Knife!",
+      "duration": 711,
+      "durationSec": 711,
+      "source": "youtube_search_verified",
+      "method": "title+duration",
+      "category": "metal-alet"
+    },
+    "deri tutkalı.mp4": {
+      "id": "1iv4W9xacZo",
+      "youtubeId": "1iv4W9xacZo",
+      "title": "How to make Hide (sinew) Glue",
+      "duration": 568,
+      "durationSec": 568,
+      "source": "indirilenler.json",
+      "category": "yapistirici-kimya"
+    },
+    "how to make soap from wood ashes (lye water and tallow_lard).mp4": {
+      "id": "YHzAjgGYtDI",
+      "youtubeId": "YHzAjgGYtDI",
+      "title": "how to make soap from wood ashes (lye water and tallow/lard)",
+      "duration": 1383,
+      "durationSec": 1383,
+      "source": "indirilenler.json",
+      "category": "su-hijyen"
+    },
+    "huş ağacından katran.mp4": {
+      "id": "lGj6vaEEmBg",
+      "youtubeId": "lGj6vaEEmBg",
+      "title": "How to Extract Oil from Birch Bark - Bushcraft and Survival",
+      "duration": 195,
+      "durationSec": 195,
+      "source": "youtube_search_verified",
+      "method": "duration+visual",
+      "category": "yapistirici-kimya"
+    },
+    "huşdan katran 2.mp4": {
+      "id": "cXgI49FxnEk",
+      "youtubeId": "cXgI49FxnEk",
+      "title": "VIKING survival - Birch Tar and Pitch Glue - Viking Crafts (Ep. 5)",
+      "duration": 930,
+      "durationSec": 930,
+      "source": "youtube_search_verified",
+      "method": "duration+visual",
+      "category": "yapistirici-kimya"
+    },
+    "kilden kase.mp4": {
+      "id": "HbLdNKM9y68",
+      "youtubeId": "HbLdNKM9y68",
+      "title": "Enhancing clay with alchemy",
+      "duration": 733,
+      "durationSec": 733,
+      "source": "youtube_search_verified",
+      "method": "titlecard+duration+visual",
+      "category": "seramik-cam"
+    },
+    "kireç yapımı.mp4": {
+      "id": "Ek3aeUhHaFY",
+      "youtubeId": "Ek3aeUhHaFY",
+      "title": "Primitive Technology: Lime",
+      "duration": 428,
+      "durationSec": 428,
+      "source": "youtube_search_verified",
+      "method": "duration+visual",
+      "category": "seramik-cam"
+    },
+    "su körüğü .mp4": {
+      "id": "M6gYhD6_yLI",
+      "youtubeId": "M6gYhD6_yLI",
+      "title": "Primitive Technology: Water Bellows (uses water instead of leather)",
+      "duration": 639,
+      "durationSec": 639,
+      "source": "indirilenler.json",
+      "category": "metal-alet"
+    },
+    "ters burulma ve ekleme ile ip yapım süreci.mp4": {
+      "id": "v94Ztzv2jko",
+      "youtubeId": "v94Ztzv2jko",
+      "title": "Two Ply Reverse Wrap Cordage and Splicing with Yucca Fibers",
+      "duration": 417,
+      "durationSec": 417,
+      "source": "indirilenler.json",
+      "category": "deri-ip"
+    },
+    "çam reçinesi yapıştırıcı.mp4": {
+      "id": "dluRhobAaco",
+      "youtubeId": "dluRhobAaco",
+      "title": "How I make Pine Pitch Glue",
+      "duration": 1062,
+      "durationSec": 1062,
+      "source": "youtube_search_verified",
+      "method": "duration+visual",
+      "category": "yapistirici-kimya"
+    },
+    "çifte su körüğü.mp4": {
+      "id": "y8o7qkmiDso",
+      "youtubeId": "y8o7qkmiDso",
+      "title": "Primitive Technology: Double water bellows",
+      "duration": 1184,
+      "durationSec": 1184,
+      "source": "indirilenler.json",
+      "category": "metal-alet"
+    }
+  }
+}

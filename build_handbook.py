@@ -20,6 +20,7 @@ import json
 import mimetypes
 import os
 import re
+import struct
 import sys
 import urllib.parse
 import zipfile
@@ -102,9 +103,11 @@ DOC_META: dict[str, dict[str, Any]] = {
         "category": "ates-barinak",
         "tags": ["barınak", "ısı yalıtımı", "kış", "quinzee", "debris hut", "super shelter"],
         "videos": [
+            "Every Survival Shelter Explained.mp4",
             "How To Build A Quinzee or Snow Cave - All You Need To Know!.mp4",
             "How to Build a Debris Hut _ The Survival Summit.mp4",
             "Mors Kochanski Super Shelter Build - Winter SURVIVAL Overnight Camping Challenge (NO SLEEPING BAG).mp4",
+            "Storm Camping Shelters.mp4",
         ],
     },
     "Kamp Termodinamiği ve Ateş Geometrisi.docx": {
@@ -113,12 +116,19 @@ DOC_META: dict[str, dict[str, Any]] = {
         "tags": ["ateş", "termodinamik", "ısı", "yansıtıcı", "yakıt"],
         "videos": [
             "Mors Kochanski Super Shelter Build - Winter SURVIVAL Overnight Camping Challenge (NO SLEEPING BAG).mp4",
+            "Storm Camping Shelters.mp4",
         ],
     },
     "Çok Katmanlı Su Filtresi Mantığı.docx": {
         "title": "Çok Katmanlı Su Filtresi Mantığı",
         "category": "su-hijyen",
         "tags": ["su", "filtre", "kömür", "kum", "çakıl", "arıtma"],
+        "videos": [],
+    },
+    "Doğal Kömürden Aktif Karbon Üretimi.docx": {
+        "title": "Doğal Kömürden Aktif Karbon Üretimi",
+        "category": "su-hijyen",
+        "tags": ["kömür", "filtre", "su", "arıtma", "kimya"],
         "videos": [],
     },
     "odun külünden küllü su.docx": {
@@ -164,12 +174,31 @@ DOC_META: dict[str, dict[str, Any]] = {
             "deri tutkalı.mp4",
         ],
     },
+    "Doğal Boyarmadde ve Mordan Kimyası.docx": {
+        "title": "Doğal Boyarmadde ve Mordan Kimyası",
+        "category": "yapistirici-kimya",
+        "tags": ["kimya", "tanen", "alkali", "odun külü", "ekstraksiyon"],
+        "videos": [
+            "Natural Dye Basics Mordanting.mp4",
+        ],
+    },
     "Söğüt ağacı ve ip üretim kimyası.docx": {
         "title": "Söğüt Ağacı ve İp Üretim Kimyası",
         "category": "deri-ip",
         "tags": ["söğüt", "ip", "lif", "ters burulma", "havuzlama"],
         "videos": [
             "ters burulma ve ekleme ile ip yapım süreci.mp4",
+            "Reverse Wrap - How to Reverse wrap cordage.mp4",
+            "How To Make Natural Reverse Twist Cordage #survival #bushcrafters #outdoorsurvival.mp4",
+        ],
+    },
+    "Doğal Liflerin Bitkisel Boyanması ve Renk Sabitleme.docx": {
+        "title": "Doğal Liflerin Bitkisel Boyanması ve Renk Sabitleme",
+        "category": "deri-ip",
+        "tags": ["lif", "ip", "tanen", "kabuk", "kimya"],
+        "videos": [
+            "How to Make Black Walnut Dye.mp4",
+            "I Tried to Plant Dye with Walnut and Madder.mp4",
         ],
     },
     "Doğal Tanen Ekstraksiyonu (Meşe Palamudu  Ağaç Kabuğu).docx": {
@@ -178,6 +207,9 @@ DOC_META: dict[str, dict[str, Any]] = {
         "tags": ["tanen", "meşe palamudu", "kabuk", "ekstraksiyon", "deri"],
         "videos": [
             "Leather Tanning with Fat, Smoke & Bark.mp4",
+            "The Magic Ingredients That Turn Skin Into Leather, Barks, Roots and Leaves for Natural Hide Tan.mp4",
+            "Bushcraft Knife Techniques I The Chest Lever Grip.mp4",
+            "Bushcraft Knife Techniques II Kneecap Hold.mp4",
         ],
     },
     "Bitkisel Deri Tabaklama (Meşe Palamudu Taneni ile Sepileme).docx": {
@@ -187,10 +219,11 @@ DOC_META: dict[str, dict[str, Any]] = {
         "videos": [
             "Leather Tanning with Fat, Smoke & Bark.mp4",
             "Hide Tanning 101 - How to make Leather from Animal Skins, NATURALY.mp4",
+            "The Magic Ingredients That Turn Skin Into Leather, Barks, Roots and Leaves for Natural Hide Tan.mp4",
         ],
     },
-    "İlkel seramik, beton ve ateş kili.docx": {
-        "title": "İlkel Seramik, Beton ve Ateş Kili",
+    "İlkel Seramik, Kap Kacak ve Tava Üretimi.docx": {
+        "title": "İlkel Seramik, Kap Kacak ve Tava Üretimi",
         "category": "seramik-cam",
         "tags": ["kil", "seramik", "ateş kili", "çömlek", "beton"],
         "videos": [
@@ -198,8 +231,8 @@ DOC_META: dict[str, dict[str, Any]] = {
             "kilden kase.mp4",
         ],
     },
-    "Çimento ve Beton Üretimi.docx": {
-        "title": "Çimento ve Beton Üretimi",
+    "İlkel Çimento ve Beton Üretimi.docx": {
+        "title": "İlkel Çimento ve Beton Üretimi",
         "category": "seramik-cam",
         "tags": ["çimento", "beton", "kireç", "kalsinasyon", "harç"],
         "videos": [
@@ -212,6 +245,7 @@ DOC_META: dict[str, dict[str, Any]] = {
         "tags": ["cam", "sır", "ash glaze", "odun külü", "silika", "kum"],
         "videos": [
             "Primitive Glassmaking (Creating Glass from Sand).mp4",
+            "How to make a pottery glaze from recycled wood ash with 3 simple ingredients + water.mp4",
         ],
     },
     "İzabe körük tüyer maden ocağı.docx": {
@@ -221,6 +255,7 @@ DOC_META: dict[str, dict[str, Any]] = {
         "videos": [
             "su körüğü .mp4",
             "çifte su körüğü.mp4",
+            "Prehistoric copper smelting in a pit!.mp4",
         ],
     },
     "bıçağın kesit geometrilerini ağız açısı grind.docx": {
@@ -230,6 +265,8 @@ DOC_META: dict[str, dict[str, Any]] = {
         "videos": [
             "You Might Have The Wrong Bushcraft Knife!.mp4",
             "Knife Grind Basics Hollow Flat Scandi Convex and Chisel Grinds.mp4",
+            "Bushcraft Knife Techniques I The Chest Lever Grip.mp4",
+            "Bushcraft Knife Techniques II Kneecap Hold.mp4",
         ],
     },
 }
@@ -395,7 +432,54 @@ def parse_docx_styles(zf: zipfile.ZipFile) -> dict[str, str]:
     return styles
 
 
-def load_embedded_image(zf: zipfile.ZipFile, target: str) -> str | None:
+def get_image_dimensions(data: bytes) -> tuple[int, int] | None:
+    """Gömülü görselin doğal (width, height) piksel boyutlarını standart kütüphane ile okur (CLS / TOC kaymasını önler)."""
+    if data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) >= 24:
+        w, h = struct.unpack(">II", data[16:24])
+        return (w, h) if w > 0 and h > 0 else None
+    if data[:3] == b"GIF" and len(data) >= 10:
+        w, h = struct.unpack("<HH", data[6:10])
+        return (w, h) if w > 0 and h > 0 else None
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        chunk = data[12:16]
+        if chunk == b"VP8 " and len(data) >= 30:
+            w, h = struct.unpack("<HH", data[26:30])
+            return (w & 0x3FFF, h & 0x3FFF)
+        if chunk == b"VP8L" and len(data) >= 25:
+            b0, b1, b2, b3 = data[21:25]
+            w = 1 + (((b1 & 0x3F) << 8) | b0)
+            h = 1 + (((b3 & 0x0F) << 10) | (b2 << 2) | ((b1 & 0xC0) >> 6))
+            return (w, h)
+        if chunk == b"VP8X" and len(data) >= 30:
+            w = 1 + int.from_bytes(data[24:27], "little")
+            h = 1 + int.from_bytes(data[27:30], "little")
+            return (w, h)
+    if data[:2] == b"\xff\xd8":
+        i = 2
+        n = len(data)
+        while i + 4 <= n:
+            if data[i] != 0xFF:
+                i += 1
+                continue
+            marker = data[i + 1]
+            while marker == 0xFF and i + 2 < n:
+                i += 1
+                marker = data[i + 1]
+            if marker in (0xD8, 0xD9) or (0xD0 <= marker <= 0xD7):
+                i += 2
+                continue
+            if i + 4 > n:
+                break
+            seg_len = struct.unpack(">H", data[i + 2 : i + 4])[0]
+            if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                if i + 9 <= n:
+                    h, w = struct.unpack(">HH", data[i + 5 : i + 9])
+                    return (w, h) if w > 0 and h > 0 else None
+            i += 2 + seg_len
+    return None
+
+
+def load_embedded_image(zf: zipfile.ZipFile, target: str) -> dict[str, Any] | None:
     clean = target.lstrip("/")
     if not clean.startswith("word/"):
         clean = "word/" + clean
@@ -415,14 +499,30 @@ def load_embedded_image(zf: zipfile.ZipFile, target: str) -> str | None:
             ".svg": "image/svg+xml",
         }.get(ext, "image/png")
     b64 = base64.b64encode(data).decode("ascii")
-    return f"data:{mime};base64,{b64}"
+    dims = get_image_dimensions(data)
+    return {
+        "uri": f"data:{mime};base64,{b64}",
+        "width": dims[0] if dims else None,
+        "height": dims[1] if dims else None,
+    }
+
+
+def render_embedded_figure(img_info: dict[str, Any]) -> str:
+    dim_attrs = ""
+    if img_info.get("width") and img_info.get("height"):
+        dim_attrs = f' width="{img_info["width"]}" height="{img_info["height"]}"'
+    return (
+        f'<figure class="doc-fig">'
+        f'<img src="{img_info["uri"]}" alt="Belge görseli"{dim_attrs} decoding="async" onclick="openLightbox(this.src)">'
+        f"</figure>"
+    )
 
 
 def extract_paragraph_content(
     p_el: ET.Element,
     zf: zipfile.ZipFile,
     rels: dict[str, dict[str, str]],
-    image_cache: dict[str, str],
+    image_cache: dict[str, dict[str, Any]],
 ) -> tuple[str, str, list[str]]:
     """
     Paragraftan (html_içeriği, düz_metin, görsel_html_listesi) döndürür.
@@ -472,26 +572,22 @@ def extract_paragraph_content(
                     if rid and rid in rels:
                         target = rels[rid]["target"]
                         if target not in image_cache:
-                            uri = load_embedded_image(zf, target)
-                            if uri:
-                                image_cache[target] = uri
+                            info = load_embedded_image(zf, target)
+                            if info:
+                                image_cache[target] = info
                         if target in image_cache:
-                            images.append(
-                                f'<figure class="doc-fig"><img src="{image_cache[target]}" alt="Belge görseli" loading="lazy" onclick="openLightbox(this.src)"></figure>'
-                            )
+                            images.append(render_embedded_figure(image_cache[target]))
                 # Legacy VML imagedata
                 for imd in child.findall(".//v:imagedata", NS):
                     rid = imd.attrib.get(f"{{{NS['r']}}}id")
                     if rid and rid in rels:
                         target = rels[rid]["target"]
                         if target not in image_cache:
-                            uri = load_embedded_image(zf, target)
-                            if uri:
-                                image_cache[target] = uri
+                            info = load_embedded_image(zf, target)
+                            if info:
+                                image_cache[target] = info
                         if target in image_cache:
-                            images.append(
-                                f'<figure class="doc-fig"><img src="{image_cache[target]}" alt="Belge görseli" loading="lazy" onclick="openLightbox(this.src)"></figure>'
-                            )
+                            images.append(render_embedded_figure(image_cache[target]))
 
         out = "".join(run_html)
         if not out:
@@ -576,7 +672,7 @@ def parse_docx(path: Path) -> dict[str, Any]:
         blocks: list[str] = []
         plain_chunks: list[str] = []
         toc: list[dict[str, Any]] = []
-        image_cache: dict[str, str] = {}
+        image_cache: dict[str, dict[str, Any]] = {}
         in_list = False
         used_ids: dict[str, int] = {}
         doc_slug = slugify(path.stem)
@@ -658,22 +754,6 @@ def parse_docx(path: Path) -> dict[str, Any]:
         }
 
 
-def srt_to_vtt(srt_text: str) -> str:
-    """SRT altyazı metnini tarayıcı <track> uyumlu WebVTT biçimine dönüştürür."""
-    cleaned = srt_text.replace("\ufeff", "").replace("\r\n", "\n").replace("\r", "\n").strip()
-    if not cleaned:
-        return ""
-    if cleaned.upper().startswith("WEBVTT"):
-        return cleaned + "\n"
-    # SRT zaman çizgisi: 00:00:01,500 --> 00:00:03,000 -> WebVTT nokta kullanır
-    converted = re.sub(
-        r"(\d{2}:\d{2}:\d{2}),(\d{3})(\s*-->\s*)(\d{2}:\d{2}:\d{2}),(\d{3})",
-        r"\1.\2\3\4.\5",
-        cleaned,
-    )
-    return "WEBVTT\n\n" + converted + "\n"
-
-
 def detect_subtitle_lang(filename: str) -> tuple[str, str]:
     """Dosya adından altyazı dil kodunu ve görünen etiketini döndürür."""
     nkey = norm_match_key(filename)
@@ -684,33 +764,94 @@ def detect_subtitle_lang(filename: str) -> tuple[str, str]:
     return "und", Path(filename).stem
 
 
-def load_youtube_id_map() -> dict[str, str]:
-    """videolar/.indirilenler.json içinden yerel dosya adı -> YouTube ID eşlemesini okur."""
+def load_youtube_video_meta() -> dict[str, dict[str, Any]]:
+    """
+    youtube_videos.json (ve yedek olarak videolar/.indirilenler.json) içinden
+    dosya adı -> {youtubeId, title, duration, category, excluded} bilgilerini okur.
+    videolar/ klasörü gitignore'da olduğu için youtube_videos.json tek başına da yeterlidir.
+    """
+    mapping: dict[str, dict[str, Any]] = {}
+
+    # 1) Birincil kaynak: youtube_videos.json
+    yt_json = ROOT / "youtube_videos.json"
+    if yt_json.exists():
+        try:
+            raw = json.loads(yt_json.read_text(encoding="utf-8"))
+            entries = raw.get("videos", raw) if isinstance(raw, dict) else {}
+            if isinstance(entries, dict):
+                for fname, meta in entries.items():
+                    if not fname:
+                        continue
+                    if isinstance(meta, dict):
+                        if meta.get("excluded") or meta.get("local_only"):
+                            continue
+                        vid_id = str(meta.get("id") or meta.get("youtubeId") or meta.get("video_id") or "").strip()
+                        yt_title = str(meta.get("title") or "").strip()
+                        dur_raw = meta.get("duration") if meta.get("duration") is not None else meta.get("durationSec")
+                        dur_sec = int(round(float(dur_raw))) if isinstance(dur_raw, (int, float)) and dur_raw > 0 else 0
+                        cat = str(meta.get("category") or "").strip()
+                    elif isinstance(meta, str):
+                        vid_id = meta.strip()
+                        yt_title = ""
+                        dur_sec = 0
+                        cat = ""
+                    else:
+                        continue
+                    mapping[fname] = {
+                        "youtubeId": vid_id if len(vid_id) == 11 else "",
+                        "title": yt_title,
+                        "duration": dur_sec,
+                        "category": cat,
+                    }
+        except Exception:
+            pass
+
+    # 2) Yedek: videolar/.indirilenler.json (yeni indirilen videolar için)
     tracker = VIDEOS_DIR / ".indirilenler.json"
-    if not tracker.exists():
-        return {}
-    try:
-        raw = json.loads(tracker.read_text(encoding="utf-8"))
-        entries = raw.get("videos", raw) if isinstance(raw, dict) else {}
-        mapping: dict[str, str] = {}
-        if isinstance(entries, dict):
-            for vid_id, meta in entries.items():
-                if not isinstance(meta, dict):
-                    continue
-                fname = meta.get("local_filename") or ""
-                if fname and isinstance(vid_id, str) and len(vid_id) == 11:
-                    mapping[fname] = vid_id
-        return mapping
-    except Exception:
-        return {}
+    if tracker.exists():
+        try:
+            raw = json.loads(tracker.read_text(encoding="utf-8"))
+            entries = raw.get("videos", raw) if isinstance(raw, dict) else {}
+            if isinstance(entries, dict):
+                for vid_id, meta in entries.items():
+                    if not isinstance(meta, dict):
+                        continue
+                    fname = str(meta.get("local_filename") or "").strip()
+                    if not fname:
+                        continue
+                    dur_raw = meta.get("duration_sec")
+                    dur_sec = int(round(float(dur_raw))) if isinstance(dur_raw, (int, float)) and dur_raw > 0 else 0
+                    yt_title = str(meta.get("title") or "").strip()
+                    if fname not in mapping:
+                        mapping[fname] = {
+                            "youtubeId": vid_id if isinstance(vid_id, str) and len(vid_id) == 11 else "",
+                            "title": yt_title,
+                            "duration": dur_sec,
+                            "category": "",
+                        }
+                    else:
+                        if not mapping[fname]["youtubeId"] and isinstance(vid_id, str) and len(vid_id) == 11:
+                            mapping[fname]["youtubeId"] = vid_id
+                        if not mapping[fname]["title"] and yt_title:
+                            mapping[fname]["title"] = yt_title
+                        if not mapping[fname]["duration"] and dur_sec:
+                            mapping[fname]["duration"] = dur_sec
+        except Exception:
+            pass
+
+    return mapping
 
 
 def collect_videos() -> list[dict[str, Any]]:
+    """
+    Videoları, gömülü SRT altyazılarını ve transkriptlerini toplar.
+    - videolar/*.mp4 mevcutsa doğrudan kök dizindeki dosyaları okur (alt klasörler, örn.
+      'gemini notebook videoları/' kesinlikle hariç tutulur).
+    - videolar/ klasörü hiç yoksa (örn. taze Git klonu / CI ortamı), youtube_videos.json
+      üzerinden tam yedek (fallback) modunda tüm YouTube video kartlarını oluşturur.
+    """
     videos: list[dict[str, Any]] = []
-    if not VIDEOS_DIR.exists():
-        return videos
-
-    yt_id_map = load_youtube_id_map()
+    yt_meta_map = load_youtube_video_meta()
 
     transcript_files: list[Path] = []
     if TRANSCRIPTS_DIR.exists():
@@ -722,11 +863,21 @@ def collect_videos() -> list[dict[str, Any]]:
         srt_files.extend(sorted(SRT_DIR.glob("*.srt")))
 
     video_exts = {".mp4", ".webm", ".mkv", ".mov"}
-    video_paths = [
-        vp for vp in sorted(VIDEOS_DIR.iterdir())
-        if vp.is_file() and vp.suffix.lower() in video_exts
-    ]
-    all_video_keys = {norm_match_key(vp.name) for vp in video_paths}
+    if VIDEOS_DIR.exists():
+        # Yalnızca videolar/ kökündeki dosyalar (gemini notebook videoları/ vb. alt dizinler hariç)
+        video_filenames = [
+            vp.name
+            for vp in sorted(VIDEOS_DIR.iterdir())
+            if vp.is_file() and vp.suffix.lower() in video_exts
+        ]
+    else:
+        video_filenames = []
+
+    # videolar/ yoksa veya boşsa doğrudan youtube_videos.json kaydından üret (fallback build mode)
+    if not video_filenames and yt_meta_map:
+        video_filenames = sorted(yt_meta_map.keys())
+
+    all_video_keys = {norm_match_key(fn) for fn in video_filenames}
 
     def match_files(video_stem_key: str, candidates: list[Path]) -> list[Path]:
         if not video_stem_key:
@@ -751,8 +902,10 @@ def collect_videos() -> list[dict[str, Any]]:
                     matched.append(c)
         return matched
 
-    for vp in video_paths:
-        vkey = norm_match_key(vp.name)
+    for fname in video_filenames:
+        stem = Path(fname).stem
+        vkey = norm_match_key(fname)
+        meta = yt_meta_map.get(fname, {})
 
         # Önce video transkriptleri/, yoksa video srt dosyaları/*.txt içinden al
         t_matches = match_files(vkey, transcript_files)
@@ -765,7 +918,6 @@ def collect_videos() -> list[dict[str, Any]]:
             if txt:
                 transcripts_data.append({
                     "name": tf.name,
-                    "url": rel_url(tf),
                     "text": txt,
                 })
 
@@ -773,26 +925,30 @@ def collect_videos() -> list[dict[str, Any]]:
         subtitles_data: list[dict[str, str]] = []
         for sf in s_matches:
             lang, label = detect_subtitle_lang(sf.name)
-            vtt_text = srt_to_vtt(read_text_auto(sf))
-            subtitles_data.append({
-                "name": sf.name,
-                "url": rel_url(sf),
-                "lang": lang,
-                "label": label,
-                "vtt": vtt_text,
-            })
+            srt_text = read_text_auto(sf).strip()
+            if srt_text:
+                subtitles_data.append({
+                    "name": sf.name,
+                    "lang": lang,
+                    "label": label,
+                    "srt": srt_text,
+                })
         # TR önce gelsin
         subtitles_data.sort(key=lambda x: 0 if x["lang"] == "tr" else (1 if x["lang"] == "en" else 2))
 
-        cat = VIDEO_CATEGORIES.get(vp.name, guess_category_from_name(vp.name))
+        yt_title = re.sub(r"\s+", " ", (meta.get("title") or "")).strip()
+        display_title = yt_title or stem.strip()
+        cat = meta.get("category") or VIDEO_CATEGORIES.get(fname) or guess_category_from_name(fname)
+        duration_sec = int(meta.get("duration") or 0)
+
         videos.append({
-            "id": "vid-" + slugify(vp.stem)[:48],
-            "filename": vp.name,
-            "title": vp.stem.strip(),
-            "url": rel_url(vp),
-            "size": human_size(vp.stat().st_size),
+            "id": "vid-" + slugify(stem)[:48],
+            "filename": fname,
+            "localStem": stem.strip(),
+            "title": display_title,
+            "duration": duration_sec,
             "category": cat,
-            "youtubeId": yt_id_map.get(vp.name, ""),
+            "youtubeId": meta.get("youtubeId", ""),
             "transcripts": transcripts_data,
             "subtitles": subtitles_data,
         })
@@ -1389,20 +1545,32 @@ button, input { font-family: inherit; }
   padding: 22px 24px;
   margin-bottom: 20px;
 }
+.doc-body h1,
+.doc-body h2,
+.doc-body h3,
+.doc-body h4 {
+  scroll-margin-top: calc(var(--topbar-h) + 18px);
+}
 .doc-body h2 {
   margin: 1.5em 0 0.6em;
   padding-bottom: 6px;
   border-bottom: 1px solid var(--border);
   font-size: 1.32em;
   color: var(--accent);
-  scroll-margin-top: calc(var(--topbar-h) + 16px);
 }
 .doc-body h3 {
   margin: 1.25em 0 0.45em;
   font-size: 1.12em;
-  scroll-margin-top: calc(var(--topbar-h) + 16px);
 }
 .doc-body h4 { margin: 1.1em 0 0.35em; font-size: 1em; color: var(--text-muted); }
+.heading-flash {
+  animation: headingPulse 1.5s ease-out;
+  border-radius: 6px;
+}
+@keyframes headingPulse {
+  0% { background-color: var(--accent-dim); box-shadow: 0 0 0 4px var(--accent-dim); }
+  100% { background-color: transparent; box-shadow: 0 0 0 0 transparent; }
+}
 .doc-body p { margin: 0 0 0.9em; }
 .doc-body .doc-list { margin: 0.4em 0 1em; padding-left: 1.4em; }
 .doc-body .doc-list li { margin-bottom: 0.35em; }
@@ -1473,48 +1641,105 @@ button, input { font-family: inherit; }
   border-radius: var(--radius-sm);
   overflow: hidden;
   border: 1px solid var(--border);
-  background: #000;
+  background: #0f0d0b;
+  scroll-margin-top: calc(var(--topbar-h) + 16px);
 }
-.video-player-wrap video {
-  width: 100%;
-  max-height: 440px;
-  display: block;
-}
-.video-player-wrap video::cue {
-  background: rgba(15, 13, 10, 0.82);
-  color: #f8f5ee;
-  font-size: 0.95em;
-  line-height: 1.35;
-}
-.sub-toggle-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 10px;
-  background: var(--surface-2);
-  border-top: 1px solid var(--border);
-  font-size: 12.5px;
-  color: var(--muted);
-}
-.sub-toggle-row .btn {
-  padding: 4px 10px;
-  font-size: 12px;
-}
-.video-error-box {
-  padding: 16px;
-  background: var(--surface-2);
-  color: var(--text);
-  font-size: 13.5px;
-  line-height: 1.5;
-}
-.video-error-box p { margin: 0 0 10px; color: var(--muted); }
 .video-yt-frame {
   width: 100%;
   aspect-ratio: 16 / 9;
   border: 0;
   display: block;
 }
+.yt-facade {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: radial-gradient(circle at center, #2a241d 0%, #12100d 100%);
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.yt-facade-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.88;
+  transition: transform .22s ease, opacity .22s ease;
+}
+.yt-facade:hover .yt-facade-img {
+  transform: scale(1.025);
+  opacity: 1;
+}
+.yt-facade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.48) 100%);
+  pointer-events: none;
+}
+.yt-facade-play {
+  position: absolute;
+  z-index: 2;
+  width: 64px;
+  height: 46px;
+  border-radius: 13px;
+  background: rgba(20, 18, 15, 0.84);
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55);
+  transition: transform .16s ease, background .16s ease, color .16s ease;
+}
+.yt-facade:hover .yt-facade-play {
+  transform: scale(1.08);
+  background: var(--accent);
+  color: #14120f;
+}
+.yt-facade-dur {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(12, 10, 8, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f5efe6;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.offline-video-notice {
+  padding: 15px 16px;
+  background: var(--bg-elev);
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.55;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.offline-pill {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.offline-pill.show { display: inline-flex; }
 .transcript-box {
   margin-top: 10px;
   border: 1px solid var(--border);
@@ -1537,6 +1762,51 @@ button, input { font-family: inherit; }
   font-size: 13.5px;
   line-height: 1.65;
   color: var(--text-muted);
+}
+.cue-list {
+  padding: 8px;
+  border-top: 1px solid var(--border);
+  max-height: 360px;
+  overflow-y: auto;
+  display: grid;
+  gap: 2px;
+}
+.cue-line {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 5px 8px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  line-height: 1.52;
+  cursor: pointer;
+  transition: background .12s, border-color .12s, color .12s;
+}
+.cue-line:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+.cue-line.active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--text);
+}
+.cue-time {
+  flex-shrink: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Arama sonuçları */
@@ -1680,6 +1950,7 @@ mark {
     <button class="clear-btn" id="clearSearchBtn" aria-label="Aramayı temizle">×</button>
   </div>
   <div class="topbar-actions">
+    <span class="offline-pill" id="netStatusBadge" title="İnternet bağlantısı yok — gömülü rehberler ve transkriptler çevrimdışı kullanılabilir">📴 Çevrimdışı</span>
     <button class="icon-btn font-btn" id="fontDecBtn" title="Yazıyı küçült">A-</button>
     <button class="icon-btn font-btn" id="fontIncBtn" title="Yazıyı büyüt">A+</button>
     <button class="icon-btn" id="themeBtn" title="Tema değiştir">☀️</button>
@@ -1738,17 +2009,76 @@ mark {
     return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   }
 
-  // Ön-indeksleme (anlık arama için)
+  // Ön-indeksleme (anlık arama + başlık->rehber URL hash yönlendirmesi için)
+  const headingToDocId = Object.create(null);
   DATA.docs.forEach(d => {
     d._nTitle = normTR(d.title);
     d._nTags = normTR(d.tags.join(" "));
     d._nCat = normTR(catMap[d.category]?.name || "");
     d._nText = normTR(d.plainText);
+    (d.toc || []).forEach(item => {
+      if (item.id) headingToDocId[item.id] = d.id;
+    });
+    const hRe = /<h[1-6]\s+id="([^"]+)"/g;
+    let hm;
+    while ((hm = hRe.exec(d.html)) !== null) {
+      headingToDocId[hm[1]] = d.id;
+    }
   });
+
+  function formatDuration(totalSec) {
+    const s = Math.max(0, Math.round(Number(totalSec) || 0));
+    if (!s) return "";
+    const hrs = Math.floor(s / 3600);
+    const mins = Math.floor((s % 3600) / 60);
+    const secs = s % 60;
+    if (hrs > 0) {
+      return `${hrs}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+    return `${mins}:${String(secs).padStart(2, "0")}`;
+  }
+
+  function parseSrtCues(srtText) {
+    if (!srtText) return [];
+    const blocks = srtText.replace(/\ufeff/g, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim().split(/\n\s*\n/);
+    const cues = [];
+    const timeRe = /(?:(\d{1,2}):)?(\d{1,2}):(\d{2})[.,](\d{1,3})\s*-->/;
+    for (const blk of blocks) {
+      const lines = blk.split("\n").map(l => l.trim()).filter(Boolean);
+      if (lines.length < 2) continue;
+      let tIdx = 0;
+      let m = timeRe.exec(lines[0]);
+      if (!m && lines.length >= 2) {
+        m = timeRe.exec(lines[1]);
+        tIdx = 1;
+      }
+      if (!m) continue;
+      const h = m[1] ? parseInt(m[1], 10) : 0;
+      const mn = parseInt(m[2], 10);
+      const sc = parseInt(m[3], 10);
+      const startSec = h * 3600 + mn * 60 + sc;
+      const text = lines.slice(tIdx + 1).join(" ").replace(/\s+/g, " ").trim();
+      if (!text) continue;
+      const label = h > 0
+        ? `${h}:${String(mn).padStart(2, "0")}:${String(sc).padStart(2, "0")}`
+        : `${String(mn).padStart(2, "0")}:${String(sc).padStart(2, "0")}`;
+      cues.push({ startSec, label, text });
+    }
+    return cues;
+  }
+
   DATA.videos.forEach(v => {
-    v._nTitle = normTR(v.title);
+    v._nTitle = normTR((v.title || "") + " " + (v.localStem || ""));
     v._nCat = normTR(catMap[v.category]?.name || "");
-    v._transcriptAll = v.transcripts.map(t => t.text).join("\n\n");
+    v._parsedSubs = (v.subtitles || []).map(s => ({
+      ...s,
+      cues: parseSrtCues(s.srt),
+    }));
+    const transParts = v.transcripts.map(t => t.text);
+    if (!transParts.length && v._parsedSubs.length) {
+      v._parsedSubs.forEach(ps => transParts.push(ps.cues.map(c => c.text).join(" ")));
+    }
+    v._transcriptAll = transParts.join("\n\n");
     v._nTrans = normTR(v._transcriptAll);
   });
 
@@ -1924,132 +2254,257 @@ mark {
     return count;
   }
 
+  function isOffline() {
+    return typeof navigator !== "undefined" && navigator.onLine === false;
+  }
+
+  function getTopbarOffset() {
+    const tb = document.querySelector(".topbar");
+    return (tb ? tb.getBoundingClientRect().height : 62) + 16;
+  }
+
+  function scrollElementBelowTopbar(el, smooth) {
+    if (!el) return;
+    const computeTop = () => Math.max(0, window.scrollY + el.getBoundingClientRect().top - getTopbarOffset());
+    window.scrollTo({ top: computeTop(), behavior: smooth ? "smooth" : "auto" });
+    // Doğrulama: kaydırma veya görsel/font yerleşimi sonrasında hedef başlık sapmışsa hassas hizala
+    setTimeout(() => {
+      if (!document.body.contains(el)) return;
+      const delta = el.getBoundingClientRect().top - getTopbarOffset();
+      if (Math.abs(delta) > 14) {
+        window.scrollTo({ top: Math.max(0, window.scrollY + delta), behavior: "auto" });
+      }
+      el.classList.remove("heading-flash");
+      void el.offsetWidth;
+      el.classList.add("heading-flash");
+    }, smooth ? 420 : 60);
+  }
+
+  function renderFacadeInnerHtml(v) {
+    const durStr = formatDuration(v.duration);
+    return `<div class="yt-facade" data-play-facade="${v.id}" role="button" tabindex="0" aria-label="${escapeHtml(v.title)} videosunu oynat">
+      <img class="yt-facade-img" src="https://i.ytimg.com/vi/${escapeHtml(v.youtubeId)}/hqdefault.jpg" alt="${escapeHtml(v.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+      <div class="yt-facade-play" aria-hidden="true">▶</div>
+      ${durStr ? `<span class="yt-facade-dur">${escapeHtml(durStr)}</span>` : ""}
+    </div>`;
+  }
+
+  function renderOfflineVideoNoticeHtml() {
+    return `<div class="offline-video-notice">
+      <span style="font-size:18px;line-height:1.2">📴</span>
+      <div>
+        <strong>Çevrimdışı moddasınız</strong> — YouTube video oynatıcısı internet bağlantısı gerektirir.
+        Aşağıdaki gömülü Türkçe transkript çevrimdışı okuma için otomatik olarak açıldı.
+      </div>
+    </div>`;
+  }
+
+  function autoExpandTurkishTranscript(cardEl) {
+    if (!cardEl) return null;
+    const trDet = cardEl.querySelector('details.transcript-box[data-trans-lang="tr"]')
+      || cardEl.querySelector("details.transcript-box");
+    if (trDet) trDet.open = true;
+    return trDet;
+  }
+
   // Video kartı render
   function renderVideoCard(v, openTranscriptQuery) {
     const cat = catMap[v.category];
-    const subsHtml = v.subtitles.length
-      ? v.subtitles.map(s => `<a class="btn" href="${s.url}" target="_blank" rel="noopener">📝 ${escapeHtml(s.name)}</a>`).join("")
-      : "";
-    const transHtml = v.transcripts.map(t => {
-      const body = openTranscriptQuery
-        ? t.text.split(/\n+/).filter(Boolean).map(p => `<p style="margin:0 0 8px">${highlightSnippet(p, openTranscriptQuery)}</p>`).join("")
-        : escapeHtml(t.text);
-      return `<details class="transcript-box" ${openTranscriptQuery ? "open" : ""}>
-        <summary>📄 Transkript: ${escapeHtml(t.name)} (gömülü, aranabilir)</summary>
-        <div class="transcript-text">${body}</div>
-      </details>`;
-    }).join("");
+    const hasYt = Boolean(v.youtubeId);
+    const offlineNow = isOffline();
+    const durStr = formatDuration(v.duration);
 
-    const hasEmbeddedSubs = v.subtitles.some(s => s.vtt);
-    const subBtnsHtml = hasEmbeddedSubs
-      ? `<div class="sub-toggle-row" id="subs-bar-${v.id}">
-          <span>Altyazı:</span>
-          ${v.subtitles.filter(s => s.vtt).map(s => `<button type="button" class="btn" data-sub-btn="${v.id}" data-sub-lang="${s.lang}">${escapeHtml(s.label)}</button>`).join("")}
-          <button type="button" class="btn" data-sub-btn="${v.id}" data-sub-lang="off">Kapalı</button>
-        </div>`
+    const subsHtml = v.subtitles.length
+      ? v.subtitles.map((s, idx) => `<button type="button" class="btn" data-dl-sub="${v.id}" data-dl-idx="${idx}">⬇ ${escapeHtml(s.label || s.lang.toUpperCase())} SRT</button>`).join("")
+      : "";
+
+    let transHtml = "";
+    if (v._parsedSubs && v._parsedSubs.length) {
+      const rx = openTranscriptQuery ? buildTrRegex(normTR(openTranscriptQuery).split(/\s+/).filter(t => t.length >= 2)) : null;
+      transHtml = v._parsedSubs.map(ps => {
+        const shouldOpen = Boolean(openTranscriptQuery) || (offlineNow && ps.lang === "tr");
+        const langTitle = ps.label || (ps.lang === "tr" ? "Türkçe" : ps.lang.toUpperCase());
+        const cueRows = ps.cues.map(cue => {
+          let safeTxt = escapeHtml(cue.text);
+          if (rx) safeTxt = safeTxt.replace(rx, "<mark>$1</mark>");
+          return `<button type="button" class="cue-line" data-seek-vid="${v.id}" data-seek-sec="${cue.startSec}" title="Videoda ${cue.label} saniyesine git">
+            <span class="cue-time">[${cue.label}]</span>
+            <span>${safeTxt}</span>
+          </button>`;
+        }).join("");
+        return `<details class="transcript-box" data-trans-lang="${escapeHtml(ps.lang)}" ${shouldOpen ? "open" : ""}>
+          <summary>📄 Zaman Damgalı Transkript — ${escapeHtml(langTitle)} (${ps.cues.length} satır • satıra tıkla &amp; o saniyeye git)</summary>
+          <div class="cue-list">${cueRows}</div>
+        </details>`;
+      }).join("");
+    } else if (v.transcripts.length) {
+      transHtml = v.transcripts.map((t, idx) => {
+        const isTr = /\btr\.txt$/i.test(t.name) || idx === 0;
+        const shouldOpen = Boolean(openTranscriptQuery) || (offlineNow && isTr);
+        const body = openTranscriptQuery
+          ? t.text.split(/\n+/).filter(Boolean).map(p => `<p style="margin:0 0 8px">${highlightSnippet(p, openTranscriptQuery)}</p>`).join("")
+          : escapeHtml(t.text);
+        return `<details class="transcript-box" data-trans-lang="${isTr ? "tr" : "en"}" ${shouldOpen ? "open" : ""}>
+          <summary>📄 Transkript: ${escapeHtml(t.name)} (gömülü, aranabilir)</summary>
+          <div class="transcript-text">${body}</div>
+        </details>`;
+      }).join("");
+    }
+
+    const badgeParts = [];
+    if (cat) badgeParts.push(cat.icon + " " + escapeHtml(cat.name));
+    if (durStr) badgeParts.push("⏱ " + escapeHtml(durStr));
+    badgeParts.push(hasYt ? (offlineNow ? "📴 Çevrimdışı" : "YouTube") : "Eşleşme Yok");
+
+    const playerInner = hasYt
+      ? (offlineNow ? renderOfflineVideoNoticeHtml() : renderFacadeInnerHtml(v))
       : "";
 
     return `<div class="video-card" id="${v.id}">
       <div class="video-head">
         <h3>🎬 ${escapeHtml(v.title)}</h3>
-        <span class="mini-tag">${cat ? cat.icon + " " + escapeHtml(cat.name) : ""} • ${v.size}</span>
+        <span class="mini-tag">${badgeParts.join(" • ")}</span>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;">
-        <button class="btn primary" data-toggle-player="${v.id}">▶ Sayfada Oynat</button>
-        <a class="btn" href="${v.url}" target="_blank" rel="noopener">↗ Dosya Olarak Aç</a>
-        ${v.youtubeId ? `<a class="btn" href="https://www.youtube.com/watch?v=${escapeHtml(v.youtubeId)}" target="_blank" rel="noopener">▶ YouTube</a>` : ""}
+        ${hasYt
+          ? `<button type="button" class="btn primary" data-toggle-player="${v.id}">▶ Sayfada Oynat</button>
+             <a class="btn" href="https://www.youtube.com/watch?v=${escapeHtml(v.youtubeId)}" target="_blank" rel="noopener">▶ YouTube'da Aç</a>`
+          : `<span class="mini-tag" style="padding:6px 10px">ℹ️ Bu video yalnızca yerel sunum olarak üretildi (YouTube bağlantısı yok).</span>`}
         ${subsHtml}
       </div>
-      <div class="video-player-wrap" id="wrap-${v.id}" style="display:none">
-        <video controls playsinline preload="none" data-src="${v.url}"></video>
-        ${subBtnsHtml}
-      </div>
+      ${hasYt ? `<div class="video-player-wrap" id="wrap-${v.id}" data-player-state="${offlineNow ? "offline" : "facade"}">${playerInner}</div>` : ""}
       ${transHtml}
     </div>`;
   }
 
-  function setVideoSubtitleLang(videoEl, vidId, lang) {
-    const tracks = videoEl.textTracks;
-    for (let i = 0; i < tracks.length; i++) {
-      tracks[i].mode = (lang !== "off" && tracks[i].language === lang) ? "showing" : "hidden";
-    }
-    const bar = document.getElementById("subs-bar-" + vidId);
-    if (bar) {
-      bar.querySelectorAll("[data-sub-lang]").forEach(b => {
-        b.classList.toggle("active", b.dataset.subLang === lang);
-      });
-    }
+  function downloadEmbeddedSubtitle(vidId, idx) {
+    const vObj = vidMap[vidId];
+    const sub = vObj && vObj.subtitles && vObj.subtitles[idx];
+    if (!sub || !sub.srt) return;
+    const blob = new Blob([sub.srt], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = sub.name || `${vObj.title}.srt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  function initVideoElement(vidId, wrap) {
-    const vObj = vidMap[vidId];
-    const videoEl = wrap.querySelector("video");
-    if (!vObj || !videoEl || videoEl.dataset.inited === "1") return;
-    videoEl.dataset.inited = "1";
+  function playYouTubeVideo(vObj, startSec) {
+    if (!vObj || !vObj.youtubeId) return;
+    const card = document.getElementById(vObj.id);
+    const wrap = document.getElementById("wrap-" + vObj.id);
+    const toggleBtn = card ? card.querySelector(`[data-toggle-player="${vObj.id}"]`) : null;
+    if (!wrap) return;
 
-    const vttSubs = (vObj.subtitles || []).filter(s => s.vtt);
-    const defaultLang = vttSubs.some(s => s.lang === "tr") ? "tr" : (vttSubs[0] ? vttSubs[0].lang : "off");
-
-    vttSubs.forEach(s => {
-      const blob = new Blob([s.vtt], { type: "text/vtt;charset=utf-8" });
-      const blobUrl = URL.createObjectURL(blob);
-      const track = document.createElement("track");
-      track.kind = "subtitles";
-      track.label = s.label || s.lang.toUpperCase();
-      track.srclang = s.lang;
-      track.src = blobUrl;
-      if (s.lang === defaultLang) track.default = true;
-      videoEl.appendChild(track);
-    });
-
-    videoEl.addEventListener("error", () => {
-      if (wrap.querySelector(".video-error-box")) return;
-      const errBox = document.createElement("div");
-      errBox.className = "video-error-box";
-      if (vObj.youtubeId) {
-        errBox.innerHTML = `<p>⚠️ Yerel video dosyası bu ortamda bulunamadı (çevrimiçi sürümde <code>videolar/</code> klasörü hariç tutulur). Doğrudan YouTube oynatıcısı açılıyor:</p>
-          <iframe class="video-yt-frame" src="https://www.youtube.com/embed/${escapeHtml(vObj.youtubeId)}" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe>`;
-      } else {
-        errBox.innerHTML = `<p>⚠️ Yerel video dosyası (<code>${escapeHtml(vObj.filename)}</code>) bu konumda bulunamadı. Videoları yerel izlemek için <code>index.html</code> ile <code>videolar/</code> klasörünün aynı dizinde olması gerekir.</p>`;
-      }
-      videoEl.style.display = "none";
-      const bar = document.getElementById("subs-bar-" + vidId);
-      if (bar) bar.style.display = "none";
-      wrap.appendChild(errBox);
-    });
-
-    videoEl.src = videoEl.dataset.src;
-    videoEl.preload = "metadata";
-    videoEl.load();
-
-    if (vttSubs.length) {
-      setVideoSubtitleLang(videoEl, vidId, defaultLang);
-      const bar = document.getElementById("subs-bar-" + vidId);
-      if (bar) {
-        bar.querySelectorAll("[data-sub-lang]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            setVideoSubtitleLang(videoEl, vidId, btn.dataset.subLang);
-          });
-        });
-      }
+    if (isOffline()) {
+      wrap.innerHTML = renderOfflineVideoNoticeHtml();
+      wrap.dataset.playerState = "offline";
+      if (toggleBtn) toggleBtn.textContent = "▶ Sayfada Oynat";
+      const det = autoExpandTurkishTranscript(card);
+      if (det) scrollElementBelowTopbar(det, true);
+      return;
     }
+
+    const params = new URLSearchParams({
+      autoplay: "1",
+      rel: "0",
+      cc_load_policy: "1",
+      cc_lang_pref: "tr",
+      hl: "tr",
+    });
+    if (typeof startSec === "number" && startSec > 0) {
+      params.set("start", String(Math.floor(startSec)));
+    }
+    const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(vObj.youtubeId)}?${params.toString()}`;
+    wrap.innerHTML = "";
+    const iframe = document.createElement("iframe");
+    iframe.className = "video-yt-frame";
+    iframe.src = src;
+    iframe.title = vObj.title;
+    iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+    iframe.setAttribute("allowfullscreen", "");
+    wrap.appendChild(iframe);
+    wrap.dataset.playerState = "playing";
+    if (toggleBtn) toggleBtn.textContent = "⏹ Oynatıcıyı Gizle";
+  }
+
+  function resetVideoToFacade(vObj) {
+    if (!vObj || !vObj.youtubeId) return;
+    const card = document.getElementById(vObj.id);
+    const wrap = document.getElementById("wrap-" + vObj.id);
+    const toggleBtn = card ? card.querySelector(`[data-toggle-player="${vObj.id}"]`) : null;
+    if (!wrap) return;
+    if (isOffline()) {
+      wrap.innerHTML = renderOfflineVideoNoticeHtml();
+      wrap.dataset.playerState = "offline";
+      autoExpandTurkishTranscript(card);
+    } else {
+      wrap.innerHTML = renderFacadeInnerHtml(vObj);
+      wrap.dataset.playerState = "facade";
+      bindFacadeTriggers(wrap);
+    }
+    if (toggleBtn) toggleBtn.textContent = "▶ Sayfada Oynat";
+  }
+
+  function bindFacadeTriggers(container) {
+    container.querySelectorAll("[data-play-facade]").forEach(fac => {
+      const trigger = () => {
+        const vObj = vidMap[fac.dataset.playFacade];
+        if (vObj) playYouTubeVideo(vObj, 0);
+      };
+      fac.addEventListener("click", trigger);
+      fac.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          trigger();
+        }
+      });
+    });
   }
 
   function bindVideoPlayers(root) {
+    bindFacadeTriggers(root);
+
     root.querySelectorAll("[data-toggle-player]").forEach(btn => {
       btn.addEventListener("click", () => {
         const vid = btn.dataset.togglePlayer;
         const wrap = document.getElementById("wrap-" + vid);
-        if (!wrap) return;
-        const isOpen = wrap.style.display !== "none";
-        wrap.style.display = isOpen ? "none" : "block";
-        btn.textContent = isOpen ? "▶ Sayfada Oynat" : "⏹ Oynatıcıyı Gizle";
-        const videoEl = wrap.querySelector("video");
-        if (isOpen) {
-          if (videoEl) videoEl.pause();
+        const vObj = vidMap[vid];
+        if (!wrap || !vObj) return;
+        if (wrap.dataset.playerState === "playing") {
+          resetVideoToFacade(vObj);
         } else {
-          initVideoElement(vid, wrap);
+          playYouTubeVideo(vObj, 0);
         }
+      });
+    });
+
+    root.querySelectorAll("[data-seek-vid]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const vid = btn.dataset.seekVid;
+        const sec = Number(btn.dataset.seekSec || "0");
+        const vObj = vidMap[vid];
+        if (!vObj) return;
+        const card = document.getElementById(vObj.id);
+        if (card) {
+          card.querySelectorAll(".cue-line.active").forEach(el => el.classList.remove("active"));
+        }
+        btn.classList.add("active");
+        playYouTubeVideo(vObj, sec);
+        const wrap = document.getElementById("wrap-" + vObj.id);
+        if (wrap && !isOffline()) {
+          scrollElementBelowTopbar(wrap, true);
+        }
+      });
+    });
+
+    root.querySelectorAll("[data-dl-sub]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        downloadEmbeddedSubtitle(btn.dataset.dlSub, Number(btn.dataset.dlIdx));
       });
     });
   }
@@ -2094,7 +2549,7 @@ mark {
         <div class="stat-row">
           <span class="stat-chip"><strong>${DATA.docs.length}</strong> rehber</span>
           <span class="stat-chip"><strong>${activeCatCount}</strong> kategori</span>
-          <span class="stat-chip"><strong>${DATA.videos.length}</strong> yerel video</span>
+          <span class="stat-chip"><strong>${DATA.videos.length}</strong> video</span>
           <span class="stat-chip"><strong>${totalTrans}</strong> gömülü transkript</span>
           <span class="stat-chip">Güncelleme: ${escapeHtml(DATA.generatedAt)}</span>
         </div>
@@ -2242,6 +2697,19 @@ mark {
     mainEl.querySelectorAll("[data-open-doc]").forEach(btn => {
       btn.onclick = () => openDoc(btn.dataset.openDoc, "");
     });
+    // TOC ve belge içi #anchor bağlantıları: görsel yükleme kayması veya hash çakışması olmadan tam başlığa kaydır
+    mainEl.querySelectorAll('.toc-list a[href^="#"], #docBody a[href^="#"]').forEach(link => {
+      link.addEventListener("click", e => {
+        const rawHref = link.getAttribute("href") || "";
+        const targetId = decodeURIComponent(rawHref.slice(1));
+        if (!targetId) return;
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+        e.preventDefault();
+        history.replaceState(null, "", "#" + targetId);
+        scrollElementBelowTopbar(targetEl, true);
+      });
+    });
     bindVideoPlayers(mainEl);
 
     if (state.highlightQuery) {
@@ -2262,7 +2730,7 @@ mark {
     mainEl.innerHTML = `
       <div class="hero" style="padding:18px 20px">
         <h1 style="font-size:22px">🎬 Videolar & Transkriptler</h1>
-        <p style="margin-bottom:10px">Videolar klasöründeki tüm yerel <code>.mp4</code> dosyaları göreceli bağlantılarla eklenmiştir. Klasörü telefon veya bilgisayara birlikte kopyaladığınızda çevrimdışı oynatılabilir.</p>
+        <p style="margin-bottom:10px">Videolar doğrudan YouTube üzerinden sayfa içinde oynatılır; tıklanmadan yüklenmez. Gömülü EN/TR transkriptler ve indirilebilir SRT altyazıları çevrimdışı da kullanılabilir.</p>
         <div class="tag-bar" style="margin-bottom:0">
           <button class="tag-chip ${!state.activeCategory ? "active" : ""}" data-vcat="">Tümü (${DATA.videos.length})</button>
           ${DATA.categories.map(c => {
@@ -2362,7 +2830,7 @@ mark {
             <strong>${escapeHtml(v.title)}</strong>
             <span style="font-size:12px;color:var(--text-soft)">${cat ? cat.icon + " " + escapeHtml(cat.name) : ""}</span>
           </div>
-          ${v._transcriptAll ? `<div class="result-snippet">${highlightSnippet(v._transcriptAll, q)}</div>` : `<div class="result-snippet">Yerel video dosyası (${v.size})</div>`}
+          ${v._transcriptAll ? `<div class="result-snippet">${highlightSnippet(v._transcriptAll, q)}</div>` : `<div class="result-snippet">${v.youtubeId ? "YouTube videosu" : "Çevrimdışı video (YouTube eşleşmesi yok)"}</div>`}
         </div>`;
       }
     }
@@ -2387,14 +2855,68 @@ mark {
     });
   }
 
-  function openDoc(docId, highlightQ) {
+  function openDoc(docId, highlightQ, anchorId) {
     state.view = "doc";
     state.activeDocId = docId;
     state.lastDocId = docId;
     state.highlightQuery = highlightQ || "";
     localStorage.setItem("saha_last_doc", docId);
     render();
-    if (!highlightQ) window.scrollTo({ top: 0 });
+    if (anchorId) {
+      history.replaceState(null, "", "#" + anchorId);
+      const targetEl = document.getElementById(anchorId);
+      if (targetEl) {
+        scrollElementBelowTopbar(targetEl, false);
+      }
+    } else if (!highlightQ) {
+      history.replaceState(null, "", "#" + docId);
+      window.scrollTo({ top: 0 });
+    }
+  }
+
+  function routeFromLocationHash() {
+    const raw = decodeURIComponent((location.hash || "").replace(/^#/, "")).trim();
+    if (!raw) return false;
+    if (docMap[raw]) {
+      openDoc(raw, "");
+      return true;
+    }
+    if (headingToDocId[raw]) {
+      openDoc(headingToDocId[raw], "", raw);
+      return true;
+    }
+    if (vidMap[raw]) {
+      state.view = "videos";
+      state.activeCategory = null;
+      render();
+      const card = document.getElementById(raw);
+      if (card) scrollElementBelowTopbar(card, false);
+      return true;
+    }
+    return false;
+  }
+
+  function syncNetworkStatusUI() {
+    const badge = document.getElementById("netStatusBadge");
+    const offline = isOffline();
+    if (badge) badge.classList.toggle("show", offline);
+    document.querySelectorAll(".video-card").forEach(card => {
+      const vObj = vidMap[card.id];
+      if (!vObj || !vObj.youtubeId) return;
+      const wrap = document.getElementById("wrap-" + vObj.id);
+      if (!wrap) return;
+      if (offline) {
+        if (wrap.dataset.playerState !== "offline") {
+          wrap.innerHTML = renderOfflineVideoNoticeHtml();
+          wrap.dataset.playerState = "offline";
+          const btn = card.querySelector(`[data-toggle-player="${vObj.id}"]`);
+          if (btn) btn.textContent = "▶ Sayfada Oynat";
+        }
+        autoExpandTurkishTranscript(card);
+      } else if (wrap.dataset.playerState === "offline") {
+        resetVideoToFacade(vObj);
+      }
+    });
   }
 
   function render() {
@@ -2460,6 +2982,7 @@ mark {
   backdropEl.onclick = closeDrawer;
   document.getElementById("brandBtn").onclick = () => {
     state.view = "home"; state.activeCategory = null; state.activeTag = null; state.highlightQuery = "";
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
     closeDrawer(); render(); window.scrollTo({ top: 0 });
   };
   document.getElementById("themeBtn").onclick = () => {
@@ -2486,10 +3009,29 @@ mark {
     prog.style.width = (max > 0 ? Math.min(100, (sc / max) * 100) : 0) + "%";
   }, { passive: true });
 
+  // Ağ durumu ve URL hash dinleyicileri
+  window.addEventListener("offline", syncNetworkStatusUI);
+  window.addEventListener("online", syncNetworkStatusUI);
+  window.addEventListener("hashchange", () => {
+    const raw = decodeURIComponent((location.hash || "").replace(/^#/, "")).trim();
+    if (!raw) return;
+    if (state.view === "doc" && headingToDocId[raw] === state.activeDocId) {
+      const el = document.getElementById(raw);
+      if (el) {
+        scrollElementBelowTopbar(el, true);
+        return;
+      }
+    }
+    routeFromLocationHash();
+  });
+
   // Başlat
   applyTheme();
   applyFont();
-  render();
+  syncNetworkStatusUI();
+  if (!routeFromLocationHash()) {
+    render();
+  }
 
   // PWA Service Worker kaydı (yalnızca http/https üzerinde çalışır)
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
