@@ -1644,11 +1644,65 @@ button, input { font-family: inherit; }
   background: #0f0d0b;
   scroll-margin-top: calc(var(--topbar-h) + 16px);
 }
+.yt-frame-slot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0b0908;
+}
+.yt-frame-slot iframe,
 .video-yt-frame {
   width: 100%;
+  height: 100%;
   aspect-ratio: 16 / 9;
   border: 0;
   display: block;
+}
+.live-sub-panel {
+  background: #12100d;
+  border-top: 1px solid var(--border);
+}
+.live-sub-bar {
+  min-height: 60px;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, #0d0b09 0%, #15120e 100%);
+  border-bottom: 1px solid rgba(224, 159, 62, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.live-sub-text {
+  color: #fffdf8;
+  font-size: clamp(14.5px, 1.7vw, 17px);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+  max-width: 66ch;
+}
+.live-sub-text.idle {
+  color: #a89c8a;
+  font-size: 13px;
+  font-weight: 500;
+  text-shadow: none;
+}
+.live-sub-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  background: var(--bg-elev);
+}
+.live-sub-toggle {
+  padding: 5px 11px;
+  font-size: 12.5px;
+}
+.live-sub-meta {
+  font-size: 12px;
+  color: var(--text-soft);
 }
 .yt-facade {
   position: relative;
@@ -2042,7 +2096,7 @@ mark {
     if (!srtText) return [];
     const blocks = srtText.replace(/\ufeff/g, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim().split(/\n\s*\n/);
     const cues = [];
-    const timeRe = /(?:(\d{1,2}):)?(\d{1,2}):(\d{2})[.,](\d{1,3})\s*-->/;
+    const timeRe = /(?:(\d{1,2}):)?(\d{1,2}):(\d{2})[.,](\d{1,3})\s*-->\s*(?:(\d{1,2}):)?(\d{1,2}):(\d{2})[.,](\d{1,3})/;
     for (const blk of blocks) {
       const lines = blk.split("\n").map(l => l.trim()).filter(Boolean);
       if (lines.length < 2) continue;
@@ -2053,18 +2107,46 @@ mark {
         tIdx = 1;
       }
       if (!m) continue;
-      const h = m[1] ? parseInt(m[1], 10) : 0;
-      const mn = parseInt(m[2], 10);
-      const sc = parseInt(m[3], 10);
-      const startSec = h * 3600 + mn * 60 + sc;
+      const sH = m[1] ? parseInt(m[1], 10) : 0;
+      const sM = parseInt(m[2], 10);
+      const sS = parseInt(m[3], 10);
+      const sMs = parseInt(String(m[4]).padEnd(3, "0").slice(0, 3), 10);
+      const eH = m[5] ? parseInt(m[5], 10) : 0;
+      const eM = parseInt(m[6], 10);
+      const eS = parseInt(m[7], 10);
+      const eMs = parseInt(String(m[8]).padEnd(3, "0").slice(0, 3), 10);
+
+      const start = sH * 3600 + sM * 60 + sS + sMs / 1000;
+      const end = Math.max(start + 0.4, eH * 3600 + eM * 60 + eS + eMs / 1000);
+      const startSec = Math.floor(start);
       const text = lines.slice(tIdx + 1).join(" ").replace(/\s+/g, " ").trim();
       if (!text) continue;
-      const label = h > 0
-        ? `${h}:${String(mn).padStart(2, "0")}:${String(sc).padStart(2, "0")}`
-        : `${String(mn).padStart(2, "0")}:${String(sc).padStart(2, "0")}`;
-      cues.push({ startSec, label, text });
+      const label = sH > 0
+        ? `${sH}:${String(sM).padStart(2, "0")}:${String(sS).padStart(2, "0")}`
+        : `${String(sM).padStart(2, "0")}:${String(sS).padStart(2, "0")}`;
+      cues.push({ start, end, startSec, label, text });
     }
     return cues;
+  }
+
+  function findActiveCueIndex(cues, currentTime) {
+    if (!cues || !cues.length || typeof currentTime !== "number" || currentTime < 0) return -1;
+    let lo = 0;
+    let hi = cues.length - 1;
+    let cand = -1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (cues[mid].start <= currentTime + 0.08) {
+        cand = mid;
+        lo = mid + 1;
+      } else {
+        hi = mid - 1;
+      }
+    }
+    if (cand !== -1 && currentTime <= cues[cand].end + 0.25) {
+      return cand;
+    }
+    return -1;
   }
 
   DATA.videos.forEach(v => {
@@ -2074,6 +2156,7 @@ mark {
       ...s,
       cues: parseSrtCues(s.srt),
     }));
+    v._trSub = v._parsedSubs.find(s => s.lang === "tr" && s.cues.length > 0) || null;
     const transParts = v.transcripts.map(t => t.text);
     if (!transParts.length && v._parsedSubs.length) {
       v._parsedSubs.forEach(ps => transParts.push(ps.cues.map(c => c.text).join(" ")));
@@ -2307,6 +2390,115 @@ mark {
     return trDet;
   }
 
+  // YouTube IFrame API tembel (lazy) yükleyici ve aktif oynatıcı yöneticisi
+  const activePlayers = Object.create(null);
+  const liveSubEnabledByVid = Object.create(null);
+  let ytApiPromise = null;
+
+  function isLiveSubOpen(vidId) {
+    return liveSubEnabledByVid[vidId] !== false;
+  }
+
+  function ensureYouTubeIframeApi(timeoutMs) {
+    if (window.YT && typeof window.YT.Player === "function") {
+      return Promise.resolve(window.YT);
+    }
+    if (ytApiPromise) return ytApiPromise;
+    const waitMs = timeoutMs || 4200;
+    ytApiPromise = new Promise((resolve, reject) => {
+      let settled = false;
+      const finishOk = () => {
+        if (!settled && window.YT && typeof window.YT.Player === "function") {
+          settled = true;
+          clearTimeout(timer);
+          clearInterval(pollIv);
+          resolve(window.YT);
+        }
+      };
+      const finishErr = err => {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          clearInterval(pollIv);
+          ytApiPromise = null;
+          reject(err);
+        }
+      };
+
+      const timer = setTimeout(() => finishErr(new Error("YT IFrame API timeout")), waitMs);
+      const pollIv = setInterval(finishOk, 100);
+
+      const prevCb = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function () {
+        if (typeof prevCb === "function") {
+          try { prevCb(); } catch (_) {}
+        }
+        finishOk();
+      };
+
+      if (!document.getElementById("yt-iframe-api-script")) {
+        const sc = document.createElement("script");
+        sc.id = "yt-iframe-api-script";
+        sc.src = "https://www.youtube.com/iframe_api";
+        sc.async = true;
+        sc.onerror = () => finishErr(new Error("YT IFrame API script error"));
+        document.head.appendChild(sc);
+      }
+    });
+    return ytApiPromise;
+  }
+
+  function destroyPlayer(vidId) {
+    const entry = activePlayers[vidId];
+    if (!entry) return;
+    delete activePlayers[vidId];
+    if (entry.pollTimer) clearInterval(entry.pollTimer);
+    if (entry.fallbackTimer) clearTimeout(entry.fallbackTimer);
+    if (entry.player && typeof entry.player.destroy === "function") {
+      try { entry.player.destroy(); } catch (_) {}
+    }
+  }
+
+  function destroyAllPlayers() {
+    Object.keys(activePlayers).forEach(destroyPlayer);
+  }
+
+  function updateLiveSubBarText(vidId, text, isIdle) {
+    const bar = document.getElementById("sub-bar-" + vidId);
+    if (!bar) return;
+    const span = bar.querySelector(".live-sub-text");
+    if (!span) return;
+    span.textContent = text;
+    span.classList.toggle("idle", Boolean(isIdle));
+  }
+
+  function syncLiveSubAtTime(vObj, currentTime) {
+    if (!vObj || !vObj._trSub || !isLiveSubOpen(vObj.id)) return -1;
+    const idx = findActiveCueIndex(vObj._trSub.cues, currentTime);
+    const txt = idx >= 0 ? vObj._trSub.cues[idx].text : "";
+    updateLiveSubBarText(vObj.id, txt, false);
+    return idx;
+  }
+
+  function renderLiveSubPanelHtml(v) {
+    if (!v._trSub) return "";
+    const open = isLiveSubOpen(v.id);
+    return `<div class="live-sub-panel" id="sub-panel-${v.id}">
+      <div class="live-sub-bar" id="sub-bar-${v.id}" aria-live="polite" style="${open ? "" : "display:none"}">
+        <span class="live-sub-text idle">▶ Videoyu başlattığınızda Türkçe altyazı burada canlı senkronize görünür.</span>
+      </div>
+      <div class="live-sub-toolbar">
+        <button type="button" class="btn live-sub-toggle ${open ? "active" : ""}" data-toggle-livesub="${v.id}" aria-pressed="${open ? "true" : "false"}">TR Altyazı Şeridi: ${open ? "Açık" : "Kapalı"}</button>
+        <span class="live-sub-meta">🇹🇷 ${v._trSub.cues.length} satır gömülü TR SRT ile anlık senkron</span>
+      </div>
+    </div>`;
+  }
+
+  function renderPlayerStageHtml(v, offlineNow) {
+    if (offlineNow) return renderOfflineVideoNoticeHtml();
+    return `<div class="yt-frame-slot" id="yt-slot-${v.id}">${renderFacadeInnerHtml(v)}</div>${renderLiveSubPanelHtml(v)}`;
+  }
+
   // Video kartı render
   function renderVideoCard(v, openTranscriptQuery) {
     const cat = catMap[v.category];
@@ -2327,7 +2519,7 @@ mark {
         const cueRows = ps.cues.map(cue => {
           let safeTxt = escapeHtml(cue.text);
           if (rx) safeTxt = safeTxt.replace(rx, "<mark>$1</mark>");
-          return `<button type="button" class="cue-line" data-seek-vid="${v.id}" data-seek-sec="${cue.startSec}" title="Videoda ${cue.label} saniyesine git">
+          return `<button type="button" class="cue-line" data-seek-vid="${v.id}" data-seek-sec="${cue.start.toFixed(2)}" title="Videoda ${cue.label} saniyesine git">
             <span class="cue-time">[${cue.label}]</span>
             <span>${safeTxt}</span>
           </button>`;
@@ -2356,9 +2548,7 @@ mark {
     if (durStr) badgeParts.push("⏱ " + escapeHtml(durStr));
     badgeParts.push(hasYt ? (offlineNow ? "📴 Çevrimdışı" : "YouTube") : "Eşleşme Yok");
 
-    const playerInner = hasYt
-      ? (offlineNow ? renderOfflineVideoNoticeHtml() : renderFacadeInnerHtml(v))
-      : "";
+    const playerInner = hasYt ? renderPlayerStageHtml(v, offlineNow) : "";
 
     return `<div class="video-card" id="${v.id}">
       <div class="video-head">
@@ -2392,6 +2582,36 @@ mark {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  function mountPlainFallbackIframe(vObj, slotEl, startSec) {
+    const params = new URLSearchParams({
+      autoplay: "1",
+      rel: "0",
+      cc_load_policy: "1",
+      cc_lang_pref: "tr",
+      hl: "tr",
+      playsinline: "1",
+    });
+    if (typeof startSec === "number" && startSec > 0) {
+      params.set("start", String(Math.floor(startSec)));
+    }
+    const iframe = document.createElement("iframe");
+    iframe.className = "video-yt-frame";
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(vObj.youtubeId)}?${params.toString()}`;
+    iframe.title = vObj.title;
+    iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+    iframe.setAttribute("allowfullscreen", "");
+    slotEl.innerHTML = "";
+    slotEl.appendChild(iframe);
+    if (vObj._trSub) {
+      updateLiveSubBarText(
+        vObj.id,
+        "Yerleşik oynatıcı yedeği aktif — zaman damgalı Türkçe metni aşağıdaki transkriptten tıklayarak takip edebilirsiniz.",
+        true
+      );
+    }
+  }
+
   function playYouTubeVideo(vObj, startSec) {
     if (!vObj || !vObj.youtubeId) return;
     const card = document.getElementById(vObj.id);
@@ -2399,7 +2619,11 @@ mark {
     const toggleBtn = card ? card.querySelector(`[data-toggle-player="${vObj.id}"]`) : null;
     if (!wrap) return;
 
+    const exactSec = typeof startSec === "number" && startSec > 0 ? startSec : 0;
+    const targetSec = Math.floor(exactSec);
+
     if (isOffline()) {
+      destroyPlayer(vObj.id);
       wrap.innerHTML = renderOfflineVideoNoticeHtml();
       wrap.dataset.playerState = "offline";
       if (toggleBtn) toggleBtn.textContent = "▶ Sayfada Oynat";
@@ -2408,32 +2632,170 @@ mark {
       return;
     }
 
-    const params = new URLSearchParams({
-      autoplay: "1",
-      rel: "0",
-      cc_load_policy: "1",
-      cc_lang_pref: "tr",
-      hl: "tr",
-    });
-    if (typeof startSec === "number" && startSec > 0) {
-      params.set("start", String(Math.floor(startSec)));
+    // Oynatıcı zaten açıksa iframe'i yeniden yüklemeden doğrudan seekTo ile atla
+    const existing = activePlayers[vObj.id];
+    if (existing && wrap.dataset.playerState === "playing") {
+      if (existing.ready && existing.player && typeof existing.player.seekTo === "function") {
+        existing.player.seekTo(exactSec, true);
+        if (typeof existing.player.playVideo === "function") {
+          existing.player.playVideo();
+        }
+        existing.lastCueIdx = syncLiveSubAtTime(vObj, exactSec + 0.02);
+        return;
+      }
+      if (!existing.fallbackMode) {
+        existing.pendingSeekSec = exactSec;
+        syncLiveSubAtTime(vObj, exactSec + 0.02);
+        return;
+      }
+      const slotExisting = document.getElementById("yt-slot-" + vObj.id);
+      if (slotExisting) {
+        mountPlainFallbackIframe(vObj, slotExisting, targetSec);
+        return;
+      }
     }
-    const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(vObj.youtubeId)}?${params.toString()}`;
-    wrap.innerHTML = "";
-    const iframe = document.createElement("iframe");
-    iframe.className = "video-yt-frame";
-    iframe.src = src;
-    iframe.title = vObj.title;
-    iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-    iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
-    iframe.setAttribute("allowfullscreen", "");
-    wrap.appendChild(iframe);
+
+    destroyPlayer(vObj.id);
+
+    // Çevrimdışı görünümünden çıkıldıysa sahneyi yeniden kur
+    let slotEl = document.getElementById("yt-slot-" + vObj.id);
+    if (!slotEl) {
+      wrap.innerHTML = renderPlayerStageHtml(vObj, false);
+      bindLiveSubToggle(wrap);
+      slotEl = document.getElementById("yt-slot-" + vObj.id);
+    }
+    if (!slotEl) return;
+
     wrap.dataset.playerState = "playing";
     if (toggleBtn) toggleBtn.textContent = "⏹ Oynatıcıyı Gizle";
+    if (vObj._trSub) {
+      if (exactSec > 0) {
+        syncLiveSubAtTime(vObj, exactSec + 0.02);
+      } else {
+        updateLiveSubBarText(vObj.id, "Oynatıcı yükleniyor…", true);
+      }
+    }
+
+    const mountId = "yt-mount-" + vObj.id;
+    slotEl.innerHTML = `<div id="${mountId}"></div>`;
+
+    const entry = {
+      player: null,
+      ready: false,
+      fallbackMode: false,
+      pendingSeekSec: exactSec > 0 ? exactSec : null,
+      lastCueIdx: -2,
+      pollTimer: null,
+      fallbackTimer: null,
+    };
+    activePlayers[vObj.id] = entry;
+
+    const activateFallback = () => {
+      if (activePlayers[vObj.id] !== entry || entry.ready || entry.fallbackMode) return;
+      entry.fallbackMode = true;
+      if (entry.pollTimer) { clearInterval(entry.pollTimer); entry.pollTimer = null; }
+      if (entry.fallbackTimer) { clearTimeout(entry.fallbackTimer); entry.fallbackTimer = null; }
+      if (entry.player && typeof entry.player.destroy === "function") {
+        try { entry.player.destroy(); } catch (_) {}
+      }
+      entry.player = null;
+      const curSlot = document.getElementById("yt-slot-" + vObj.id);
+      if (curSlot) {
+        mountPlainFallbackIframe(vObj, curSlot, entry.pendingSeekSec || targetSec);
+      }
+    };
+
+    entry.fallbackTimer = setTimeout(activateFallback, 5200);
+
+    ensureYouTubeIframeApi(4200).then(YT => {
+      if (activePlayers[vObj.id] !== entry || entry.fallbackMode) return;
+      const mountNode = document.getElementById(mountId);
+      if (!mountNode) return;
+
+      const playerVars = {
+        rel: 0,
+        cc_load_policy: vObj._trSub ? 0 : 1,
+        hl: "tr",
+        playsinline: 1,
+        autoplay: 1,
+      };
+      if (targetSec > 0) {
+        playerVars.start = targetSec;
+      }
+      if (location.protocol === "http:" || location.protocol === "https:") {
+        playerVars.origin = location.origin;
+      }
+
+      try {
+        entry.player = new YT.Player(mountId, {
+          host: "https://www.youtube-nocookie.com",
+          videoId: vObj.youtubeId,
+          width: "100%",
+          height: "100%",
+          playerVars,
+          events: {
+            onReady: ev => {
+              if (activePlayers[vObj.id] !== entry || entry.fallbackMode) return;
+              entry.ready = true;
+              if (entry.fallbackTimer) {
+                clearTimeout(entry.fallbackTimer);
+                entry.fallbackTimer = null;
+              }
+              try {
+                const ifr = ev.target && typeof ev.target.getIframe === "function" ? ev.target.getIframe() : null;
+                if (ifr) {
+                  ifr.classList.add("video-yt-frame");
+                  ifr.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+                  ifr.setAttribute("allowfullscreen", "");
+                }
+              } catch (_) {}
+
+              if (entry.pendingSeekSec !== null && entry.pendingSeekSec > 0) {
+                const sk = entry.pendingSeekSec;
+                entry.pendingSeekSec = null;
+                try { ev.target.seekTo(sk, true); } catch (_) {}
+              }
+              try { ev.target.playVideo(); } catch (_) {}
+
+              if (vObj._trSub) {
+                const initT = typeof ev.target.getCurrentTime === "function" ? ev.target.getCurrentTime() : targetSec;
+                entry.lastCueIdx = syncLiveSubAtTime(vObj, initT);
+                entry.pollTimer = setInterval(() => {
+                  if (activePlayers[vObj.id] !== entry || !document.body.contains(wrap)) {
+                    destroyPlayer(vObj.id);
+                    return;
+                  }
+                  if (!isLiveSubOpen(vObj.id)) return;
+                  let curT = -1;
+                  try {
+                    curT = typeof entry.player.getCurrentTime === "function" ? entry.player.getCurrentTime() : -1;
+                  } catch (_) {
+                    return;
+                  }
+                  const idx = findActiveCueIndex(vObj._trSub.cues, curT);
+                  if (idx !== entry.lastCueIdx) {
+                    entry.lastCueIdx = idx;
+                    updateLiveSubBarText(vObj.id, idx >= 0 ? vObj._trSub.cues[idx].text : "", false);
+                  }
+                }, 250);
+              }
+            },
+            onError: () => {
+              activateFallback();
+            },
+          },
+        });
+      } catch (_) {
+        activateFallback();
+      }
+    }).catch(() => {
+      activateFallback();
+    });
   }
 
   function resetVideoToFacade(vObj) {
     if (!vObj || !vObj.youtubeId) return;
+    destroyPlayer(vObj.id);
     const card = document.getElementById(vObj.id);
     const wrap = document.getElementById("wrap-" + vObj.id);
     const toggleBtn = card ? card.querySelector(`[data-toggle-player="${vObj.id}"]`) : null;
@@ -2443,9 +2805,10 @@ mark {
       wrap.dataset.playerState = "offline";
       autoExpandTurkishTranscript(card);
     } else {
-      wrap.innerHTML = renderFacadeInnerHtml(vObj);
+      wrap.innerHTML = renderPlayerStageHtml(vObj, false);
       wrap.dataset.playerState = "facade";
       bindFacadeTriggers(wrap);
+      bindLiveSubToggle(wrap);
     }
     if (toggleBtn) toggleBtn.textContent = "▶ Sayfada Oynat";
   }
@@ -2466,8 +2829,33 @@ mark {
     });
   }
 
+  function bindLiveSubToggle(container) {
+    container.querySelectorAll("[data-toggle-livesub]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const vidId = btn.dataset.toggleLivesub;
+        const vObj = vidMap[vidId];
+        const nextOpen = !isLiveSubOpen(vidId);
+        liveSubEnabledByVid[vidId] = nextOpen;
+        btn.classList.toggle("active", nextOpen);
+        btn.setAttribute("aria-pressed", nextOpen ? "true" : "false");
+        btn.textContent = "TR Altyazı Şeridi: " + (nextOpen ? "Açık" : "Kapalı");
+        const bar = document.getElementById("sub-bar-" + vidId);
+        if (bar) {
+          bar.style.display = nextOpen ? "" : "none";
+        }
+        if (nextOpen && vObj && activePlayers[vidId] && activePlayers[vidId].ready && activePlayers[vidId].player) {
+          try {
+            const t = activePlayers[vidId].player.getCurrentTime();
+            activePlayers[vidId].lastCueIdx = syncLiveSubAtTime(vObj, t);
+          } catch (_) {}
+        }
+      });
+    });
+  }
+
   function bindVideoPlayers(root) {
     bindFacadeTriggers(root);
+    bindLiveSubToggle(root);
 
     root.querySelectorAll("[data-toggle-player]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -2533,6 +2921,7 @@ mark {
 
   // Görünümler
   function renderHome() {
+    destroyAllPlayers();
     const activeCatObj = state.activeCategory ? catMap[state.activeCategory] : null;
     let filtered = DATA.docs;
     if (state.activeCategory) filtered = filtered.filter(d => d.category === state.activeCategory);
@@ -2613,6 +3002,7 @@ mark {
   }
 
   function renderDoc(docId) {
+    destroyAllPlayers();
     const d = docMap[docId];
     if (!d) { state.view = "home"; render(); return; }
     const cat = catMap[d.category];
@@ -2725,6 +3115,7 @@ mark {
   }
 
   function renderVideos() {
+    destroyAllPlayers();
     let vids = DATA.videos;
     if (state.activeCategory) vids = vids.filter(v => v.category === state.activeCategory);
     mainEl.innerHTML = `
@@ -2748,6 +3139,7 @@ mark {
   }
 
   function renderFavorites() {
+    destroyAllPlayers();
     const favDocs = DATA.docs.filter(d => state.favs.has(d.id));
     mainEl.innerHTML = `
       <div class="section-title" style="margin-top:0"><h2>⭐ Kayıtlı Rehberler (${favDocs.length})</h2></div>
@@ -2762,6 +3154,7 @@ mark {
   }
 
   function renderSearch(query) {
+    destroyAllPlayers();
     const q = query.trim();
     const tokens = normTR(q).split(/\s+/).filter(Boolean);
     if (!tokens.length) { state.view = "home"; render(); return; }
@@ -2907,6 +3300,7 @@ mark {
       if (!wrap) return;
       if (offline) {
         if (wrap.dataset.playerState !== "offline") {
+          destroyPlayer(vObj.id);
           wrap.innerHTML = renderOfflineVideoNoticeHtml();
           wrap.dataset.playerState = "offline";
           const btn = card.querySelector(`[data-toggle-player="${vObj.id}"]`);

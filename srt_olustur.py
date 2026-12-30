@@ -81,6 +81,7 @@ YEDEK_SUB_DIRS = (
     VIDEO_YEDEK_DIR / "video transkriptleri",
 )
 TRACKER_FILE = VIDEOS_DIR / ".indirilenler.json"
+YOUTUBE_VIDEOS_FILE = ROOT / "youtube_videos.json"
 DRY_RUN_VIDEO_REPORT = VIDEOS_DIR / "_rapor_dry_run.json"
 REPORT_FILE = VIDEOS_DIR / "_rapor_srt.json"
 
@@ -582,21 +583,16 @@ def extract_video_id_from_url(url: str) -> str | None:
     return None
 
 
-def load_video_id_map(tracker_path: Path) -> dict[str, list[dict[str, Any]]]:
-    """
-    videolar/.indirilenler.json dosyasını okur ve yerel MP4 dosyalarını YouTube
-    Video ID / URL bilgisine eşlemek için dizinler oluşturur.
-    Hem {"videos": {id: {...}}}, hem {id: {...}}, hem liste şemalarını destekler.
-    """
+def _load_records_from_json(json_path: Path, source_label: str) -> list[dict[str, Any]]:
     records: list[dict[str, Any]] = []
-    if not tracker_path.is_file():
-        return {"records": records}
+    if not json_path.is_file():
+        return records
 
     try:
-        data = json.loads(read_text_auto(tracker_path))
+        data = json.loads(read_text_auto(json_path))
     except (json.JSONDecodeError, OSError) as exc:
-        print(f"[UYARI] {tracker_path.name} okunamadı: {exc}", file=sys.stderr)
-        return {"records": records}
+        print(f"[UYARI] {json_path.name} okunamadı: {exc}", file=sys.stderr)
+        return records
 
     raw_items: list[tuple[str | None, Any]] = []
     if isinstance(data, dict):
@@ -613,6 +609,7 @@ def load_video_id_map(tracker_path: Path) -> dict[str, list[dict[str, Any]]]:
             continue
         vid = (
             item.get("video_id")
+            or item.get("youtubeId")
             or item.get("id")
             or item.get("youtube_id")
             or (key if isinstance(key, str) and VIDEO_ID_RE.match(key) else None)
@@ -627,7 +624,7 @@ def load_video_id_map(tracker_path: Path) -> dict[str, list[dict[str, Any]]]:
             or item.get("file")
             or item.get("local_file")
             or item.get("planned_filename")
-            or ""
+            or (key if isinstance(key, str) and key.lower().endswith(".mp4") else "")
         )
         title = str(item.get("title") or "").strip()
         url = f"https://www.youtube.com/watch?v={vid}"
@@ -636,9 +633,35 @@ def load_video_id_map(tracker_path: Path) -> dict[str, list[dict[str, Any]]]:
             "url": url,
             "local_filename": Path(str(local_fn)).name if local_fn else "",
             "title": title,
+            "source": source_label,
         })
+    return records
 
-    return {"records": records}
+
+def load_video_id_map(
+    tracker_path: Path,
+    youtube_videos_path: Path | None = YOUTUBE_VIDEOS_FILE,
+) -> dict[str, list[dict[str, Any]]]:
+    """
+    Kök dizindeki youtube_videos.json ile videolar/.indirilenler.json dosyalarını
+    birleştirerek yerel MP4 dosyalarını YouTube Video ID / URL bilgisine eşler.
+    """
+    merged: list[dict[str, Any]] = []
+    seen_keys: set[tuple[str, str]] = set()
+
+    sources: list[tuple[Path, str]] = []
+    if youtube_videos_path is not None:
+        sources.append((youtube_videos_path, "youtube_videos_json"))
+    sources.append((tracker_path, "indirilenler_json"))
+
+    for path, label in sources:
+        for rec in _load_records_from_json(path, label):
+            dedup_key = (rec["local_filename"].lower(), rec["video_id"])
+            if dedup_key not in seen_keys:
+                seen_keys.add(dedup_key)
+                merged.append(rec)
+
+    return {"records": merged}
 
 
 def resolve_youtube_info(mp4_path: Path, tracker_index: dict[str, list[dict[str, Any]]]) -> tuple[str | None, str | None, str]:
@@ -654,7 +677,8 @@ def resolve_youtube_info(mp4_path: Path, tracker_index: dict[str, list[dict[str,
     for rec in records:
         lfn = rec["local_filename"]
         if lfn and lfn.lower() == mp4_name_lower:
-            return rec["video_id"], rec["url"], "indirilenler_json_filename"
+            src = rec.get("source") or "indirilenler_json"
+            return rec["video_id"], rec["url"], f"{src}_filename"
 
     # 2) Uzantısız stem veya normalize başlık eşleşmesi
     for rec in records:
