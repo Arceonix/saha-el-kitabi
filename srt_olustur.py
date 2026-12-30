@@ -1401,17 +1401,37 @@ def transcribe_with_faster_whisper(
         )
 
     try:
+        import numpy as np  # type: ignore[import-not-found]
         from faster_whisper import WhisperModel  # type: ignore[import-not-found]
+
+        # PyAV sürüm uyumsuzluklarından kaçınmak için sesi ffmpeg ile 16kHz mono PCM olarak çöz
+        ffmpeg_exe = shutil.which("ffmpeg")
+        if not ffmpeg_exe:
+            winget_ff = Path.home() / "AppData" / "Local" / "Microsoft" / "WinGet" / "Links" / "ffmpeg.exe"
+            if winget_ff.exists():
+                ffmpeg_exe = str(winget_ff)
+        if not ffmpeg_exe:
+            return None, None, "ffmpeg bulunamadı (faster-whisper ses çözümleme için gerekli)."
+
+        ff_proc = subprocess.run(
+            [ffmpeg_exe, "-v", "error", "-i", str(mp4_path), "-ar", "16000", "-ac", "1", "-f", "s16le", "-"],
+            capture_output=True,
+            check=False,
+        )
+        if ff_proc.returncode != 0 or not ff_proc.stdout:
+            err_msg = ff_proc.stderr.decode("utf-8", errors="replace").strip()
+            return None, None, f"ffmpeg ses çıkarma hatası: {err_msg or 'boş çıktı'}"
+        audio_input = np.frombuffer(ff_proc.stdout, dtype=np.int16).astype(np.float32) / 32768.0
 
         print(f"  [WHISPER] faster-whisper ({model_size}) ile ses çözümleniyor: {mp4_path.name}")
         model = WhisperModel(model_size, device="auto", compute_type="int8")
-        segments, info = model.transcribe(str(mp4_path), vad_filter=True)
+        segments, info = model.transcribe(audio_input, vad_filter=True)
         detected = (getattr(info, "language", None) or "en").lower()
 
         # Konuşma dili Türkçe veya İngilizce değilse doğrudan İngilizceye çevirerek üret
         target_lang = "tr" if detected.startswith("tr") else "en"
         if not detected.startswith(("en", "tr")):
-            segments, _ = model.transcribe(str(mp4_path), task="translate", vad_filter=True)
+            segments, _ = model.transcribe(audio_input, task="translate", vad_filter=True)
             target_lang = "en"
 
         cues: list[SubtitleCue] = []
