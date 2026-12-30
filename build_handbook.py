@@ -672,28 +672,37 @@ def collect_videos() -> list[dict[str, Any]]:
         srt_txt_files.extend(sorted(SRT_DIR.glob("*.txt")))
         srt_files.extend(sorted(SRT_DIR.glob("*.srt")))
 
+    video_exts = {".mp4", ".webm", ".mkv", ".mov"}
+    video_paths = [
+        vp for vp in sorted(VIDEOS_DIR.iterdir())
+        if vp.is_file() and vp.suffix.lower() in video_exts
+    ]
+    all_video_keys = {norm_match_key(vp.name) for vp in video_paths}
+
     def match_files(video_stem_key: str, candidates: list[Path]) -> list[Path]:
+        if not video_stem_key:
+            return []
         matched: list[Path] = []
-        v_tokens = set(video_stem_key.split())
         for c in candidates:
             ckey = norm_match_key(c.name)
-            # Dosya sonundaki dil/ek kelimelerini esnek karşılaştır
-            if ckey == video_stem_key or video_stem_key in ckey or ckey.startswith(video_stem_key[:24]):
+            if not ckey:
+                continue
+            if ckey == video_stem_key:
                 matched.append(c)
-            else:
-                c_clean = re.sub(r"\b(turkce|en|tr|2)\b", "", ckey).strip()
-                if c_clean and (c_clean == video_stem_key or video_stem_key in c_clean or c_clean in video_stem_key):
+                continue
+            # Yalnızca dosya sonundaki dil belirteçlerini soy (kısmi önek / alt dize eşleşmesi yapılmaz)
+            c_no_lang = re.sub(r"(?:\s+(?:en|tr|turkce|ingilizce|english))+$", "", ckey).strip()
+            if c_no_lang == video_stem_key:
+                matched.append(c)
+                continue
+            # Sondaki '2' / '(2)' kopya eki yalnızca başka bir videonun kendi tam adı değilse soyulur
+            if c_no_lang and c_no_lang not in all_video_keys:
+                c_no_num = re.sub(r"(?:\s+2|(?<=[a-z])2)$", "", c_no_lang).strip()
+                if c_no_num == video_stem_key:
                     matched.append(c)
-                else:
-                    c_tokens = set(c_clean.split())
-                    if len(v_tokens) >= 4 and len(c_tokens & v_tokens) / max(len(v_tokens), 1) >= 0.78:
-                        matched.append(c)
         return matched
 
-    video_exts = {".mp4", ".webm", ".mkv", ".mov"}
-    for vp in sorted(VIDEOS_DIR.iterdir()):
-        if not vp.is_file() or vp.suffix.lower() not in video_exts:
-            continue
+    for vp in video_paths:
         vkey = norm_match_key(vp.name)
 
         # Önce video transkriptleri/, yoksa video srt dosyaları/*.txt içinden al

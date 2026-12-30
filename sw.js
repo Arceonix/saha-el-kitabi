@@ -1,4 +1,4 @@
-const CACHE_NAME = "saha-el-kitabi-20261230-093907";
+const CACHE_NAME = "saha-el-kitabi-20261231-005958";
 const CORE_ASSETS = [
   "./",
   "./index.html",
