@@ -29,6 +29,7 @@ from pathlib import Path
 from typing import Any
 
 # Windows konsollarında Türkçe karakter sorunu yaşanmaması için
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -799,6 +800,21 @@ def build_handbook() -> None:
 
     OUTPUT_HTML.write_text(html_out, encoding="utf-8")
     OUTPUT_INDEX.write_text(html_out, encoding="utf-8")
+
+    # Service Worker (sw.js) önbellek sürümünü otomatik güncelle
+    sw_path = ROOT / "sw.js"
+    if sw_path.exists():
+        stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+        sw_text = sw_path.read_text(encoding="utf-8")
+        new_sw_text, count = re.subn(
+            r'const CACHE_NAME = "[^"]+";',
+            f'const CACHE_NAME = "saha-el-kitabi-{stamp}";',
+            sw_text,
+            count=1,
+        )
+        if count:
+            sw_path.write_text(new_sw_text, encoding="utf-8")
+            print(f"sw.js önbellek sürümü güncellendi: saha-el-kitabi-{stamp}")
     size_str = human_size(OUTPUT_HTML.stat().st_size)
     print(
         f"\nTamamlandı! -> {OUTPUT_HTML.name} & {OUTPUT_INDEX.name} ({size_str})\n"

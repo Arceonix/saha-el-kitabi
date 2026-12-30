@@ -1,4 +1,4 @@
-const CACHE_NAME = "saha-el-kitabi-v1";
+const CACHE_NAME = "saha-el-kitabi-20261230-093907";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -32,10 +32,25 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Büyük video dosyalarını önbelleğe alma (GitHub Pages'de zaten yok, yerelde tarayıcı doğrudan akış yapar)
   if (url.pathname.includes("/videolar/")) return;
 
-  // Gezinme ve çekirdek dosyalar: önbellekten anında aç, çevrimiçiyken arka planda güncelle
+  // HTML / sayfa açılışları: önce güncel sürümü çek, çevrimdışıysa önbellekten aç
+  if (req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/")) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.status === 200 && res.type === "basic") {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then((c) => c || caches.match("./index.html")))
+    );
+    return;
+  }
+
+  // Diğer dosyalar (ikonlar, manifest): önbellekten anında aç, arka planda güncelle
   event.respondWith(
     caches.match(req).then((cached) => {
       const networkFetch = fetch(req)
@@ -52,7 +67,7 @@ self.addEventListener("fetch", (event) => {
         event.waitUntil(networkFetch);
         return cached;
       }
-      return networkFetch.then((res) => res || caches.match("./index.html"));
+      return networkFetch;
     })
   );
 });
