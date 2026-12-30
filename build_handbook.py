@@ -658,10 +658,59 @@ def parse_docx(path: Path) -> dict[str, Any]:
         }
 
 
+def srt_to_vtt(srt_text: str) -> str:
+    """SRT altyazı metnini tarayıcı <track> uyumlu WebVTT biçimine dönüştürür."""
+    cleaned = srt_text.replace("\ufeff", "").replace("\r\n", "\n").replace("\r", "\n").strip()
+    if not cleaned:
+        return ""
+    if cleaned.upper().startswith("WEBVTT"):
+        return cleaned + "\n"
+    # SRT zaman çizgisi: 00:00:01,500 --> 00:00:03,000 -> WebVTT nokta kullanır
+    converted = re.sub(
+        r"(\d{2}:\d{2}:\d{2}),(\d{3})(\s*-->\s*)(\d{2}:\d{2}:\d{2}),(\d{3})",
+        r"\1.\2\3\4.\5",
+        cleaned,
+    )
+    return "WEBVTT\n\n" + converted + "\n"
+
+
+def detect_subtitle_lang(filename: str) -> tuple[str, str]:
+    """Dosya adından altyazı dil kodunu ve görünen etiketini döndürür."""
+    nkey = norm_match_key(filename)
+    if re.search(r"\b(?:tr|turkce)\b$", nkey):
+        return "tr", "Türkçe"
+    if re.search(r"\b(?:en|ingilizce|english)\b$", nkey):
+        return "en", "English"
+    return "und", Path(filename).stem
+
+
+def load_youtube_id_map() -> dict[str, str]:
+    """videolar/.indirilenler.json içinden yerel dosya adı -> YouTube ID eşlemesini okur."""
+    tracker = VIDEOS_DIR / ".indirilenler.json"
+    if not tracker.exists():
+        return {}
+    try:
+        raw = json.loads(tracker.read_text(encoding="utf-8"))
+        entries = raw.get("videos", raw) if isinstance(raw, dict) else {}
+        mapping: dict[str, str] = {}
+        if isinstance(entries, dict):
+            for vid_id, meta in entries.items():
+                if not isinstance(meta, dict):
+                    continue
+                fname = meta.get("local_filename") or ""
+                if fname and isinstance(vid_id, str) and len(vid_id) == 11:
+                    mapping[fname] = vid_id
+        return mapping
+    except Exception:
+        return {}
+
+
 def collect_videos() -> list[dict[str, Any]]:
     videos: list[dict[str, Any]] = []
     if not VIDEOS_DIR.exists():
         return videos
+
+    yt_id_map = load_youtube_id_map()
 
     transcript_files: list[Path] = []
     if TRANSCRIPTS_DIR.exists():
@@ -721,7 +770,19 @@ def collect_videos() -> list[dict[str, Any]]:
                 })
 
         s_matches = match_files(vkey, srt_files)
-        subtitles_data = [{"name": sf.name, "url": rel_url(sf)} for sf in s_matches]
+        subtitles_data: list[dict[str, str]] = []
+        for sf in s_matches:
+            lang, label = detect_subtitle_lang(sf.name)
+            vtt_text = srt_to_vtt(read_text_auto(sf))
+            subtitles_data.append({
+                "name": sf.name,
+                "url": rel_url(sf),
+                "lang": lang,
+                "label": label,
+                "vtt": vtt_text,
+            })
+        # TR önce gelsin
+        subtitles_data.sort(key=lambda x: 0 if x["lang"] == "tr" else (1 if x["lang"] == "en" else 2))
 
         cat = VIDEO_CATEGORIES.get(vp.name, guess_category_from_name(vp.name))
         videos.append({
@@ -731,6 +792,7 @@ def collect_videos() -> list[dict[str, Any]]:
             "url": rel_url(vp),
             "size": human_size(vp.stat().st_size),
             "category": cat,
+            "youtubeId": yt_id_map.get(vp.name, ""),
             "transcripts": transcripts_data,
             "subtitles": subtitles_data,
         })
@@ -1418,6 +1480,41 @@ button, input { font-family: inherit; }
   max-height: 440px;
   display: block;
 }
+.video-player-wrap video::cue {
+  background: rgba(15, 13, 10, 0.82);
+  color: #f8f5ee;
+  font-size: 0.95em;
+  line-height: 1.35;
+}
+.sub-toggle-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--surface-2);
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.sub-toggle-row .btn {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.video-error-box {
+  padding: 16px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.video-error-box p { margin: 0 0 10px; color: var(--muted); }
+.video-yt-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  display: block;
+}
 .transcript-box {
   margin-top: 10px;
   border: 1px solid var(--border);
@@ -1843,6 +1940,15 @@ mark {
       </details>`;
     }).join("");
 
+    const hasEmbeddedSubs = v.subtitles.some(s => s.vtt);
+    const subBtnsHtml = hasEmbeddedSubs
+      ? `<div class="sub-toggle-row" id="subs-bar-${v.id}">
+          <span>Altyazı:</span>
+          ${v.subtitles.filter(s => s.vtt).map(s => `<button type="button" class="btn" data-sub-btn="${v.id}" data-sub-lang="${s.lang}">${escapeHtml(s.label)}</button>`).join("")}
+          <button type="button" class="btn" data-sub-btn="${v.id}" data-sub-lang="off">Kapalı</button>
+        </div>`
+      : "";
+
     return `<div class="video-card" id="${v.id}">
       <div class="video-head">
         <h3>🎬 ${escapeHtml(v.title)}</h3>
@@ -1851,13 +1957,82 @@ mark {
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;">
         <button class="btn primary" data-toggle-player="${v.id}">▶ Sayfada Oynat</button>
         <a class="btn" href="${v.url}" target="_blank" rel="noopener">↗ Dosya Olarak Aç</a>
+        ${v.youtubeId ? `<a class="btn" href="https://www.youtube.com/watch?v=${escapeHtml(v.youtubeId)}" target="_blank" rel="noopener">▶ YouTube</a>` : ""}
         ${subsHtml}
       </div>
       <div class="video-player-wrap" id="wrap-${v.id}" style="display:none">
-        <video controls preload="none" src="${v.url}"></video>
+        <video controls playsinline preload="none" data-src="${v.url}"></video>
+        ${subBtnsHtml}
       </div>
       ${transHtml}
     </div>`;
+  }
+
+  function setVideoSubtitleLang(videoEl, vidId, lang) {
+    const tracks = videoEl.textTracks;
+    for (let i = 0; i < tracks.length; i++) {
+      tracks[i].mode = (lang !== "off" && tracks[i].language === lang) ? "showing" : "hidden";
+    }
+    const bar = document.getElementById("subs-bar-" + vidId);
+    if (bar) {
+      bar.querySelectorAll("[data-sub-lang]").forEach(b => {
+        b.classList.toggle("active", b.dataset.subLang === lang);
+      });
+    }
+  }
+
+  function initVideoElement(vidId, wrap) {
+    const vObj = vidMap[vidId];
+    const videoEl = wrap.querySelector("video");
+    if (!vObj || !videoEl || videoEl.dataset.inited === "1") return;
+    videoEl.dataset.inited = "1";
+
+    const vttSubs = (vObj.subtitles || []).filter(s => s.vtt);
+    const defaultLang = vttSubs.some(s => s.lang === "tr") ? "tr" : (vttSubs[0] ? vttSubs[0].lang : "off");
+
+    vttSubs.forEach(s => {
+      const blob = new Blob([s.vtt], { type: "text/vtt;charset=utf-8" });
+      const blobUrl = URL.createObjectURL(blob);
+      const track = document.createElement("track");
+      track.kind = "subtitles";
+      track.label = s.label || s.lang.toUpperCase();
+      track.srclang = s.lang;
+      track.src = blobUrl;
+      if (s.lang === defaultLang) track.default = true;
+      videoEl.appendChild(track);
+    });
+
+    videoEl.addEventListener("error", () => {
+      if (wrap.querySelector(".video-error-box")) return;
+      const errBox = document.createElement("div");
+      errBox.className = "video-error-box";
+      if (vObj.youtubeId) {
+        errBox.innerHTML = `<p>⚠️ Yerel video dosyası bu ortamda bulunamadı (çevrimiçi sürümde <code>videolar/</code> klasörü hariç tutulur). Doğrudan YouTube oynatıcısı açılıyor:</p>
+          <iframe class="video-yt-frame" src="https://www.youtube.com/embed/${escapeHtml(vObj.youtubeId)}" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe>`;
+      } else {
+        errBox.innerHTML = `<p>⚠️ Yerel video dosyası (<code>${escapeHtml(vObj.filename)}</code>) bu konumda bulunamadı. Videoları yerel izlemek için <code>index.html</code> ile <code>videolar/</code> klasörünün aynı dizinde olması gerekir.</p>`;
+      }
+      videoEl.style.display = "none";
+      const bar = document.getElementById("subs-bar-" + vidId);
+      if (bar) bar.style.display = "none";
+      wrap.appendChild(errBox);
+    });
+
+    videoEl.src = videoEl.dataset.src;
+    videoEl.preload = "metadata";
+    videoEl.load();
+
+    if (vttSubs.length) {
+      setVideoSubtitleLang(videoEl, vidId, defaultLang);
+      const bar = document.getElementById("subs-bar-" + vidId);
+      if (bar) {
+        bar.querySelectorAll("[data-sub-lang]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            setVideoSubtitleLang(videoEl, vidId, btn.dataset.subLang);
+          });
+        });
+      }
+    }
   }
 
   function bindVideoPlayers(root) {
@@ -1869,9 +2044,11 @@ mark {
         const isOpen = wrap.style.display !== "none";
         wrap.style.display = isOpen ? "none" : "block";
         btn.textContent = isOpen ? "▶ Sayfada Oynat" : "⏹ Oynatıcıyı Gizle";
+        const videoEl = wrap.querySelector("video");
         if (isOpen) {
-          const videoEl = wrap.querySelector("video");
           if (videoEl) videoEl.pause();
+        } else {
+          initVideoElement(vid, wrap);
         }
       });
     });
