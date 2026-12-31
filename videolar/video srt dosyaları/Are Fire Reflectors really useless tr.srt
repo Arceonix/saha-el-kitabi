@@ -1,0 +1,479 @@
+1
+00:00:00,320 --> 00:00:02,879
+Geçen hafta ocak yeri olan yeni bir
+
+2
+00:00:02,879 --> 00:00:04,720
+barınak yaptım ve bu fırsatı
+
+3
+00:00:04,720 --> 00:00:07,040
+uzun zamandır aklımı kurcalayan
+
+4
+00:00:07,040 --> 00:00:09,519
+soruları yanıtlamaya çalışmak için kullanmak istiyorum:
+
+5
+00:00:09,519 --> 00:00:12,080
+Barınağımın duvarının ya da ateş çukurumun
+
+6
+00:00:12,080 --> 00:00:14,559
+taş duvarının ısı yansıtıcı olarak
+
+7
+00:00:14,559 --> 00:00:16,750
+gerçekten işe yaramadığı doğru mu?
+
+8
+00:00:16,750 --> 00:00:25,980
+[Müzik]
+
+9
+00:00:28,480 --> 00:00:31,840
+Merhaba YouTube, yeni bir videoya hoş geldiniz.
+
+10
+00:00:31,840 --> 00:00:34,480
+Yaklaşık yarım yıl önce, tanınmış bushcraft
+
+11
+00:00:34,480 --> 00:00:36,559
+ustalarının bazı videolarını gördüm ve
+
+12
+00:00:36,559 --> 00:00:38,480
+şöyle diyorlardı:
+
+13
+00:00:38,480 --> 00:00:41,680
+Bunun gibi dallardan yapılmış bir duvar
+
+14
+00:00:41,680 --> 00:00:43,760
+ya da ateşin arkasındaki bu yansıtıcı
+
+15
+00:00:43,760 --> 00:00:45,200
+gibi bir taş duvar
+
+16
+00:00:45,200 --> 00:00:48,160
+aslında ısı yansıtıcı olarak işe yaramıyormuş.
+
+17
+00:00:48,160 --> 00:00:49,600
+Bunun bilimsel olarak
+
+18
+00:00:49,600 --> 00:00:51,760
+kanıtlandığını,
+
+19
+00:00:51,760 --> 00:00:53,760
+bir taş duvarın
+
+20
+00:00:53,760 --> 00:00:55,680
+veya ahşap bir duvarın
+
+21
+00:00:55,680 --> 00:00:57,680
+ateşten gelen ışıma ısısını
+
+22
+00:00:57,680 --> 00:00:58,960
+yansıtamayacağını söylediler.
+
+23
+00:00:58,960 --> 00:01:00,640
+Sanırım
+
+24
+00:01:00,640 --> 00:01:02,800
+bunda bir doğruluk payı olmalı,
+
+25
+00:01:02,800 --> 00:01:05,920
+ancak içgüdülerim ve deneyimlerim
+
+26
+00:01:05,920 --> 00:01:08,640
+bana bambaşka bir şey söylüyor. Bu videoda
+
+27
+00:01:08,640 --> 00:01:11,360
+şüphelerimi giderecek bir cevap
+
+28
+00:01:11,360 --> 00:01:13,280
+bulmak istiyorum.
+
+29
+00:01:13,280 --> 00:01:15,280
+Bu sorulara kesinlikle bilimsel bir
+
+30
+00:01:15,280 --> 00:01:17,680
+cevap veremem, çünkü
+
+31
+00:01:17,680 --> 00:01:20,000
+bir ateşin ısı transferinin
+
+32
+00:01:20,000 --> 00:01:22,159
+fiziksel süreçleri hakkında
+
+33
+00:01:22,159 --> 00:01:23,119
+çok az şey biliyorum.
+
+34
+00:01:23,119 --> 00:01:25,360
+Ama yapabileceğim şey, kızılötesi kameramla
+
+35
+00:01:25,360 --> 00:01:28,159
+farklı ısı yansıtıcı düzeneklerinde
+
+36
+00:01:28,159 --> 00:01:30,799
+önümdeki ve arkamdaki
+
+37
+00:01:30,799 --> 00:01:33,600
+ışıma ısısını ölçmek.
+
+38
+00:01:33,600 --> 00:01:36,159
+Ve şimdi yapmak istediğim şey de tam olarak bu.
+
+39
+00:01:36,159 --> 00:01:38,960
+Birinci senaryo, hiçbir yansıtıcısı
+
+40
+00:01:38,960 --> 00:01:41,200
+olmayan bir ateş.
+
+41
+00:01:41,200 --> 00:01:42,640
+İkinci senaryo,
+
+42
+00:01:42,640 --> 00:01:45,520
+arkasında yansıtıcı olan
+
+43
+00:01:45,520 --> 00:01:47,920
+bir ateş.
+
+44
+00:01:48,159 --> 00:01:51,360
+Üçüncü senaryo ise arkasında bir yansıtıcı
+
+45
+00:01:51,360 --> 00:01:54,799
+ve sırtımın arkasında da
+
+46
+00:01:54,799 --> 00:01:59,399
+ahşap bir yansıtıcı olan bir ateş.
+
+47
+00:02:15,840 --> 00:02:18,239
+Aşağıdaki ölçümler için bir kızılötesi termometre
+
+48
+00:02:18,239 --> 00:02:20,560
+ve bir kızılötesi kamera kullanıyorum;
+
+49
+00:02:20,560 --> 00:02:22,879
+ölçüm hatalarını azaltmak için
+
+50
+00:02:22,879 --> 00:02:25,440
+her noktayı
+
+51
+00:02:25,440 --> 00:02:26,959
+10 kez ölçeceğim.
+
+52
+00:02:26,959 --> 00:02:30,239
+Karşılaştırma için ortalamasını alacağız.
+
+53
+00:02:30,239 --> 00:02:32,959
+Şu an saat beş buçuk, dışarıdaki
+
+54
+00:02:32,959 --> 00:02:35,680
+sıcaklık 2 santigrat derece
+
+55
+00:02:35,680 --> 00:02:39,760
+ya da 36 fahrenheit civarında.
+
+56
+00:02:39,760 --> 00:02:42,480
+Ateş başında 10 dakikalık alışma süresinin
+
+57
+00:02:42,480 --> 00:02:47,160
+ardından ölçümlere başlıyoruz.
+
+58
+00:03:03,840 --> 00:03:07,120
+Ortalama olarak göğsümde 28 santigrat derece,
+
+59
+00:03:07,120 --> 00:03:09,920
+sırtımda ise 14 santigrat derece
+
+60
+00:03:09,920 --> 00:03:13,080
+ölçtüm.
+
+61
+00:03:27,680 --> 00:03:30,720
+Şimdi saat altı buçuk, dış sıcaklık
+
+62
+00:03:30,720 --> 00:03:33,680
+eksi 1 dereceye düştü.
+
+63
+00:03:33,680 --> 00:03:36,080
+Ateş başında 10 dakikalık alışma süresinden sonra
+
+64
+00:03:36,080 --> 00:03:40,760
+sıradaki ölçümleri yapıyorum.
+
+65
+00:03:53,200 --> 00:03:55,439
+Göğsümde üç derece daha fazla
+
+66
+00:03:55,439 --> 00:03:56,480
+ölçüm yaptım.
+
+67
+00:03:56,480 --> 00:03:58,799
+Sırtımdaki sıcaklık ise hâlâ
+
+68
+00:03:58,799 --> 00:04:01,799
+aynı.
+
+69
+00:04:14,959 --> 00:04:17,959
+Şey,
+
+70
+00:04:30,800 --> 00:04:33,360
+bir buçuk saat sonra çatı
+
+71
+00:04:33,360 --> 00:04:35,280
+bitti.
+
+72
+00:04:35,280 --> 00:04:37,360
+Şimdi saat sekiz, dış sıcaklık
+
+73
+00:04:37,360 --> 00:04:41,120
+eksi 1 derecede sabit kaldı.
+
+74
+00:04:41,120 --> 00:04:43,840
+10 dakikalık alışma süresinden sonra
+
+75
+00:04:43,840 --> 00:04:47,560
+son ölçümleri yaptım.
+
+76
+00:04:59,600 --> 00:05:02,080
+Göğsümde hâlâ aynı sıcaklığı ölçüyorum
+
+77
+00:05:02,080 --> 00:05:04,160
+ancak sırtımdaki sıcaklık
+
+78
+00:05:04,160 --> 00:05:06,639
+belirgin şekilde 5 derece
+
+79
+00:05:06,639 --> 00:05:09,639
+arttı.
+
+80
+00:05:11,360 --> 00:05:13,520
+İşte ölçülen değerlerin bir özeti:
+
+81
+00:05:13,520 --> 00:05:16,000
+veriler
+
+82
+00:05:23,680 --> 00:05:27,280
+evet arkadaşlar, şimdi gelelim sonucuma ve
+
+83
+00:05:27,280 --> 00:05:29,280
+isterseniz bana eski kafalı
+
+84
+00:05:29,280 --> 00:05:32,160
+diyebilirsiniz ama bence
+
+85
+00:05:32,160 --> 00:05:33,919
+böyle bir duvarın
+
+86
+00:05:33,919 --> 00:05:36,720
+ya da ateşin arkasındaki taş bir duvarın
+
+87
+00:05:36,720 --> 00:05:39,840
+barınağımın içindeki sıcaklığa
+
+88
+00:05:39,840 --> 00:05:42,639
+kesinlikle bir etkisi var
+
+89
+00:05:42,639 --> 00:05:45,600
+fazladan ısıyı yaratan şey yansıyan
+
+90
+00:05:45,600 --> 00:05:48,479
+kızılötesi dalgalar mı
+
+91
+00:05:48,479 --> 00:05:50,639
+yoksa yansıtıcılar sadece rüzgârı mı kesiyor
+
+92
+00:05:50,639 --> 00:05:53,039
+bunu kestiremiyorum, sanırım her ikisi de
+
+93
+00:05:53,039 --> 00:05:55,919
+gerçek şu ki, yansıtıcılarla ortam
+
+94
+00:05:55,919 --> 00:05:58,400
+yansıtıcısız hâline göre daha sıcak oluyor
+
+95
+00:05:59,360 --> 00:06:01,759
+ancak yansıtıcıların faydalı olmasının
+
+96
+00:06:01,759 --> 00:06:03,680
+başka nedenleri de var
+
+97
+00:06:03,680 --> 00:06:05,919
+ışık da aynı şekilde duvarlardan
+
+98
+00:06:05,919 --> 00:06:06,960
+yansıyor
+
+99
+00:06:06,960 --> 00:06:09,520
+yansıtıcılar varken ortam
+
+100
+00:06:09,520 --> 00:06:11,840
+yokken olduğundan çok daha aydınlık, işte küçük bir
+
+101
+00:06:11,840 --> 00:06:14,840
+örnek
+
+102
+00:06:25,360 --> 00:06:27,680
+ateşin arkasındaki yansıtıcı yeterince yüksekse
+
+103
+00:06:27,680 --> 00:06:29,919
+barınakta daha az duman olur,
+
+104
+00:06:29,919 --> 00:06:33,600
+bu da bir diğer avantajı
+
+105
+00:06:33,600 --> 00:06:36,400
+yansıtıcı belirli bir görsel
+
+106
+00:06:36,400 --> 00:06:39,440
+koruma sağlar, böylece ateş dışarıdan
+
+107
+00:06:39,440 --> 00:06:42,639
+o kadar kolay görünmez
+
+108
+00:06:42,960 --> 00:06:45,600
+iki yansıtıcı barınak alanını
+
+109
+00:06:45,600 --> 00:06:48,000
+sınırlandırır ve oturma odası gibi
+
+110
+00:06:48,000 --> 00:06:50,560
+bir hava katar
+
+111
+00:06:50,560 --> 00:06:52,720
+kamp ateşi için yansıtıcı yapmayı
+
+112
+00:06:52,720 --> 00:06:55,199
+bu yüzden seviyorum, elbette
+
+113
+00:06:55,199 --> 00:06:57,759
+bu tür duvarlar örmek her zaman büyük zahmettir
+
+114
+00:06:57,759 --> 00:07:00,639
+bu nedenle her zaman yansıtıcı
+
+115
+00:07:00,639 --> 00:07:02,960
+yapmak mantıklı olmayabilir ama
+
+116
+00:07:02,960 --> 00:07:05,680
+sağladığı fayda benim için gayet açık
+
+117
+00:07:05,680 --> 00:07:08,080
+bugünlük bu kadar, umarım bu video
+
+118
+00:07:08,080 --> 00:07:10,160
+ilginizi çekmiştir, izlediğiniz için
+
+119
+00:07:10,160 --> 00:07:12,240
+çok teşekkürler, kanalıma abone olmayı unutmayın
+
+120
+00:07:12,240 --> 00:07:17,080
+ve haftaya cuma görüşmek üzere, hoşça kalın
