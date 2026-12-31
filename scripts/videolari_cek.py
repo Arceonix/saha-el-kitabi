@@ -45,7 +45,8 @@ if hasattr(sys.stderr, "reconfigure"):
     except Exception:
         pass
 
-WORKSPACE_DIR = Path(__file__).resolve().parent
+WORKSPACE_DIR = Path(__file__).resolve().parent.parent
+GUIDES_DIR = WORKSPACE_DIR / "rehberler"
 VIDEOLAR_DIR = WORKSPACE_DIR / "videolar"
 VIDEO_YEDEK_DIR = WORKSPACE_DIR / "video yedek"
 TRACKER_FILE = VIDEOLAR_DIR / ".indirilenler.json"
@@ -306,8 +307,9 @@ def scan_workspace_docx(workspace_dir: Path) -> dict[str, Any]:
     Tekil YouTube videolarını Video ID'ye göre tekilleştirir, playlist/kanal ve
     YouTube dışı video bağlantılarını ayrı listelerde toplar.
     """
+    scan_dir = GUIDES_DIR if GUIDES_DIR.exists() else workspace_dir
     docx_files = sorted(
-        p for p in workspace_dir.glob("*.docx")
+        p for p in scan_dir.glob("*.docx")
         if p.is_file() and not p.name.startswith("~$")
     )
 

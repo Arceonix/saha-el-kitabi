@@ -11,7 +11,7 @@ if errorlevel 1 (
 echo.
 echo Saha El Kitabi yeniden derleniyor...
 echo.
-python build_handbook.py
+python scripts/build_handbook.py
 echo.
 if errorlevel 1 (
     echo [HATA] Derleme sirasinda bir sorun olustu.

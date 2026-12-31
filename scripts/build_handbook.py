@@ -34,7 +34,9 @@ from typing import Any
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
+GUIDES_DIR = ROOT / "rehberler"
+DATA_DIR = ROOT / "veri"
 VIDEOS_DIR = ROOT / "videolar"
 TRANSCRIPTS_DIR = VIDEOS_DIR / "video transkriptleri"
 SRT_DIR = VIDEOS_DIR / "video srt dosyaları"
@@ -836,8 +838,8 @@ def load_youtube_video_meta() -> dict[str, dict[str, Any]]:
     """
     mapping: dict[str, dict[str, Any]] = {}
 
-    # 1) Birincil kaynak: youtube_videos.json
-    yt_json = ROOT / "youtube_videos.json"
+    # 1) Birincil kaynak: veri/youtube_videos.json
+    yt_json = DATA_DIR / "youtube_videos.json"
     if yt_json.exists():
         try:
             raw = json.loads(yt_json.read_text(encoding="utf-8"))
@@ -1025,7 +1027,7 @@ def build_handbook() -> None:
     video_by_name = {v["filename"]: v for v in videos}
 
     docx_files = sorted(
-        f for f in ROOT.iterdir()
+        f for f in GUIDES_DIR.iterdir()
         if f.is_file() and f.suffix.lower() == ".docx" and not f.name.startswith("~$")
     )
 

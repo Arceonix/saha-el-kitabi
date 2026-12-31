@@ -24,14 +24,14 @@ jobs:
           python-version: '3.12'
 
       - name: Bağımlılıkları yükle
-        run: pip install --upgrade pip python-docx google-genai
+        run: pip install --upgrade pip python-docx google-genai pillow
 
       - name: ayarlar.json aktiflik kontrolü
         id: check_active
         run: |
           python -c '
           import json, os, pathlib
-          cfg = json.loads(pathlib.Path("ayarlar.json").read_text(encoding="utf-8"))
+          cfg = json.loads(pathlib.Path("veri/ayarlar.json").read_text(encoding="utf-8"))
           aktif = bool(cfg.get("aktif", True))
           print(f"aktif={aktif}")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
@@ -42,11 +42,11 @@ jobs:
         if: steps.check_active.outputs.aktif == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python otomatik_rehber.py
+        run: python scripts/otomatik_rehber.py
 
       - name: Saha El Kitabını derle (HTML & PWA)
         if: steps.check_active.outputs.aktif == 'true'
-        run: python build_handbook.py
+        run: python scripts/build_handbook.py
 
       - name: Değişiklikleri commit ve push et
         if: steps.check_active.outputs.aktif == 'true'
@@ -54,9 +54,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add -- '*.docx' index.html sw.js konular.txt ayarlar.json
-          if [ -f tamamlanan_konular.txt ]; then
-            git add -- tamamlanan_konular.txt
+          git add -- 'rehberler/*.docx' index.html sw.js veri/konular.txt veri/ayarlar.json
+          if [ -f veri/tamamlanan_konular.txt ]; then
+            git add -- veri/tamamlanan_konular.txt
           fi
           if ! git check-ignore -q saha_el_kitabi.html; then
             git add -- saha_el_kitabi.html

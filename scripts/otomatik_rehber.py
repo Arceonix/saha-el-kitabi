@@ -37,11 +37,13 @@ from google.genai import types
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-ROOT = Path(__file__).resolve().parent
-TOPICS_FILE = ROOT / "konular.txt"
-COMPLETED_FILE = ROOT / "tamamlanan_konular.txt"
-SETTINGS_FILE = ROOT / "ayarlar.json"
-PROMPT_FILE = ROOT / "prompt_sablonu.txt"
+ROOT = Path(__file__).resolve().parent.parent
+GUIDES_DIR = ROOT / "rehberler"
+DATA_DIR = ROOT / "veri"
+TOPICS_FILE = DATA_DIR / "konular.txt"
+COMPLETED_FILE = DATA_DIR / "tamamlanan_konular.txt"
+SETTINGS_FILE = DATA_DIR / "ayarlar.json"
+PROMPT_FILE = DATA_DIR / "prompt_sablonu.txt"
 
 DEFAULT_MODEL = "gemini-4-neon"
 DEFAULT_THINKING = "medium"
@@ -118,8 +120,10 @@ def build_docx_filename(day_num: int, topic: str) -> str:
 
 
 def existing_docx_titles() -> list[str]:
+    if not GUIDES_DIR.exists():
+        return []
     return sorted(
-        f.stem for f in ROOT.glob("*.docx")
+        f.stem for f in GUIDES_DIR.glob("*.docx")
         if f.is_file() and not f.name.startswith("~$")
     )
 
@@ -667,7 +671,8 @@ def main() -> int:
         print(f"Yeni otomatik konu belirlendi (Gün {day_num:02d}): {topic}")
 
     out_name = build_docx_filename(day_num, topic)
-    out_docx = ROOT / out_name
+    GUIDES_DIR.mkdir(parents=True, exist_ok=True)
+    out_docx = GUIDES_DIR / out_name
 
     md_content, used_model = generate_guide(
         topic,
@@ -696,11 +701,12 @@ def main() -> int:
     print(f"ayarlar.json güncellendi: son_uretilen_tarih = {today_iso}")
 
     if args.build:
-        run_step([sys.executable, "build_handbook.py"], "El kitabı HTML derleniyor")
+        run_step([sys.executable, "scripts/build_handbook.py"], "El kitabı HTML derleniyor")
 
     if args.push:
+        rel_docx = out_docx.relative_to(ROOT).as_posix()
         run_step(
-            ["git", "add", "--", out_docx.name, "index.html", "sw.js", "konular.txt", "tamamlanan_konular.txt", "ayarlar.json"],
+            ["git", "add", "--", rel_docx, "index.html", "sw.js", "veri/konular.txt", "veri/tamamlanan_konular.txt", "veri/ayarlar.json"],
             "Değişiklikler Git'e ekleniyor",
         )
         status = subprocess.run(

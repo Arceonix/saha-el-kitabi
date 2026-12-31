@@ -36,6 +36,7 @@ from google import genai
 from otomatik_rehber import (
     DEFAULT_MODEL,
     DEFAULT_THINKING,
+    GUIDES_DIR,
     ROOT,
     add_inline_runs,
     apply_num_id,
@@ -575,14 +576,18 @@ def print_git_safety_warning(target_path: Path) -> None:
 
 
 def resolve_target_docx(filename_arg: str) -> Path:
-    """Dosya adını birebir (kök dizine göre) çözümler; yoksa anlaşılır hata verir."""
-    candidate = Path(filename_arg)
-    if not candidate.is_absolute():
-        candidate = ROOT / candidate
+    """Dosya adını birebir (rehberler/ veya mutlak/göreli yol) çözümler; yoksa anlaşılır hata verir."""
+    raw = Path(filename_arg)
+    if raw.is_absolute():
+        candidate = raw
+    elif (GUIDES_DIR / raw).exists():
+        candidate = GUIDES_DIR / raw
+    else:
+        candidate = ROOT / raw
     if not candidate.exists() or not candidate.is_file():
         raise FileNotFoundError(
             f"Hedef dosya bulunamadı: '{filename_arg}'. "
-            "Dosya adını uzantısıyla (.docx) ve birebir yazın."
+            "Dosya adını uzantısıyla (.docx) ve birebir yazın (rehberler/ klasöründe aranır)."
         )
     if candidate.suffix.lower() != ".docx":
         raise ValueError(f"Sadece .docx dosyaları desteklenir: '{candidate.name}'")
@@ -689,7 +694,7 @@ def main() -> int:
         print(f"  - {entry}")
 
     if args.build:
-        run_step([sys.executable, "build_handbook.py"], "El kitabı HTML derleniyor")
+        run_step([sys.executable, "scripts/build_handbook.py"], "El kitabı HTML derleniyor")
 
     return 0
 

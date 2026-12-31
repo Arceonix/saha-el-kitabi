@@ -71,7 +71,8 @@ if hasattr(sys.stderr, "reconfigure"):
         pass
 
 # build_handbook.py ile %100 birebir aynı dizin sabitleri
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "veri"
 VIDEOS_DIR = ROOT / "videolar"
 SRT_DIR = VIDEOS_DIR / "video srt dosyaları"
 TRANSCRIPTS_DIR = VIDEOS_DIR / "video transkriptleri"
@@ -81,7 +82,7 @@ YEDEK_SUB_DIRS = (
     VIDEO_YEDEK_DIR / "video transkriptleri",
 )
 TRACKER_FILE = VIDEOS_DIR / ".indirilenler.json"
-YOUTUBE_VIDEOS_FILE = ROOT / "youtube_videos.json"
+YOUTUBE_VIDEOS_FILE = DATA_DIR / "youtube_videos.json"
 DRY_RUN_VIDEO_REPORT = VIDEOS_DIR / "_rapor_dry_run.json"
 REPORT_FILE = VIDEOS_DIR / "_rapor_srt.json"
 
