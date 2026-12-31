@@ -98,7 +98,7 @@ CATEGORIES = [
 
 # Bilinen dosyalar için kesin kategori, etiket ve video eşleştirmeleri
 DOC_META: dict[str, dict[str, Any]] = {
-    "Hayatta kalma barınakları.docx": {
+    "Hayatta Kalma Barınakları.docx": {
         "title": "Hayatta Kalma Barınakları",
         "category": "ates-barinak",
         "tags": ["barınak", "ısı yalıtımı", "kış", "quinzee", "debris hut", "super shelter"],
@@ -131,7 +131,7 @@ DOC_META: dict[str, dict[str, Any]] = {
         "tags": ["kömür", "filtre", "su", "arıtma", "kimya"],
         "videos": [],
     },
-    "odun külünden küllü su.docx": {
+    "Odun Külünden Küllü Su (Potas) Üretimi.docx": {
         "title": "Odun Külünden Küllü Su (Potas / Lye)",
         "category": "su-hijyen",
         "tags": ["odun külü", "küllü su", "potas", "alkali", "sabun"],
@@ -149,7 +149,7 @@ DOC_META: dict[str, dict[str, Any]] = {
             "how to make soap from wood ashes (lye water and tallow_lard).mp4",
         ],
     },
-    "çam reçinesi yapıştırıcı.docx": {
+    "Çam Reçinesi Yapıştırıcı Üretimi.docx": {
         "title": "Çam Reçinesi Yapıştırıcı",
         "category": "yapistirici-kimya",
         "tags": ["reçine", "yapıştırıcı", "çam", "kömür tozu", "balmumu"],
@@ -157,7 +157,7 @@ DOC_META: dict[str, dict[str, Any]] = {
             "çam reçinesi yapıştırıcı.mp4",
         ],
     },
-    "Huş ağacından katran.docx": {
+    "Huş Ağacından Katran Üretimi.docx": {
         "title": "Huş Ağacından Katran Üretimi",
         "category": "yapistirici-kimya",
         "tags": ["huş", "katran", "piroliz", "yapıştırıcı", "su yalıtımı"],
@@ -166,7 +166,7 @@ DOC_META: dict[str, dict[str, Any]] = {
             "huşdan katran 2.mp4",
         ],
     },
-    "Hayvan Derisi ve TendonundanTutkal (Hide Glue) Üretimi.docx": {
+    "Hayvan Derisi ve Tendonundan Tutkal (Hide Glue) Üretimi.docx": {
         "title": "Hayvan Derisi ve Tendonundan Tutkal (Hide Glue)",
         "category": "yapistirici-kimya",
         "tags": ["deri", "tendon", "tutkal", "kolajen", "yapıştırıcı"],
@@ -182,7 +182,7 @@ DOC_META: dict[str, dict[str, Any]] = {
             "Natural Dye Basics Mordanting.mp4",
         ],
     },
-    "Söğüt ağacı ve ip üretim kimyası.docx": {
+    "Söğüt Ağacı ve İp Üretim Kimyası.docx": {
         "title": "Söğüt Ağacı ve İp Üretim Kimyası",
         "category": "deri-ip",
         "tags": ["söğüt", "ip", "lif", "ters burulma", "havuzlama"],
@@ -201,7 +201,7 @@ DOC_META: dict[str, dict[str, Any]] = {
             "I Tried to Plant Dye with Walnut and Madder.mp4",
         ],
     },
-    "Doğal Tanen Ekstraksiyonu (Meşe Palamudu  Ağaç Kabuğu).docx": {
+    "Doğal Tanen Ekstraksiyonu (Meşe Palamudu ve Ağaç Kabuğu).docx": {
         "title": "Doğal Tanen Ekstraksiyonu (Meşe Palamudu & Ağaç Kabuğu)",
         "category": "deri-ip",
         "tags": ["tanen", "meşe palamudu", "kabuk", "ekstraksiyon", "deri"],
@@ -248,7 +248,7 @@ DOC_META: dict[str, dict[str, Any]] = {
             "How to make a pottery glaze from recycled wood ash with 3 simple ingredients + water.mp4",
         ],
     },
-    "İzabe körük tüyer maden ocağı.docx": {
+    "İzabe Ocağı, Körük ve Tüyer Sistemleri.docx": {
         "title": "İzabe, Körük, Tüyer ve Maden Ocağı",
         "category": "metal-alet",
         "tags": ["izabe", "körük", "tüyer", "maden", "metal", "fırın"],
@@ -258,7 +258,7 @@ DOC_META: dict[str, dict[str, Any]] = {
             "Prehistoric copper smelting in a pit!.mp4",
         ],
     },
-    "bıçağın kesit geometrilerini ağız açısı grind.docx": {
+    "Bıçak Kesit Geometrileri ve Ağız Açısı (Grind).docx": {
         "title": "Bıçak Kesit Geometrileri ve Ağız Açısı (Grind)",
         "category": "metal-alet",
         "tags": ["bıçak", "grind", "ağız açısı", "scandi", "convex", "flat", "hollow"],
