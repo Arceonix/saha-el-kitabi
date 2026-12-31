@@ -3238,6 +3238,38 @@ mark {
     };
     document.getElementById("printBtn").onclick = () => window.print();
 
+    // Rehber içindeki YouTube <a> linklerini gömülü video kartlarına (çevrimdışı PWA uyumlu) çevir
+    const docBodyEl = document.getElementById("docBody");
+    const vidByYtId = {};
+    DATA.videos.forEach(v => { if (v.youtubeId) vidByYtId[v.youtubeId] = v; });
+    const inlineYtIds = new Set();
+    if (docBodyEl) {
+      const ytLinks = Array.from(docBodyEl.querySelectorAll('a[href*="youtube.com/watch"], a[href*="youtu.be/"], a[href*="youtube.com/shorts/"]'));
+      ytLinks.forEach(a => {
+        const href = a.getAttribute("href") || "";
+        const m = href.match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/);
+        if (!m) return;
+        const v = vidByYtId[m[1]];
+        if (!v) return;
+        if (inlineYtIds.has(v.youtubeId)) {
+          const parentLi = a.closest("li");
+          if (parentLi && parentLi.textContent.trim() === a.textContent.trim()) parentLi.remove();
+          return;
+        }
+        inlineYtIds.add(v.youtubeId);
+        const cardWrap = document.createElement("div");
+        cardWrap.className = "video-panel inline-video-card";
+        cardWrap.style.margin = "12px 0";
+        cardWrap.innerHTML = renderVideoCard(v, "");
+        const parentLi = a.closest("li");
+        if (parentLi && parentLi.querySelectorAll("a").length === 1) {
+          parentLi.replaceWith(cardWrap);
+        } else {
+          a.replaceWith(cardWrap);
+        }
+      });
+    }
+
     mainEl.querySelectorAll("[data-jump-tag]").forEach(btn => {
       btn.onclick = () => { state.view = "home"; state.activeCategory = null; state.activeTag = btn.dataset.jumpTag; render(); window.scrollTo({ top: 0 }); };
     });
