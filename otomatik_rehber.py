@@ -37,7 +37,8 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parent
-TOPICS_FILE = ROOT / "konular.json"
+TOPICS_FILE = ROOT / "konular.txt"
+COMPLETED_FILE = ROOT / "tamamlanan_konular.txt"
 SETTINGS_FILE = ROOT / "ayarlar.json"
 PROMPT_FILE = ROOT / "prompt_sablonu.txt"
 
@@ -82,14 +83,33 @@ def slug_for_filename(topic: str) -> str:
     return cleaned[:70].strip("_") or "Yeni_Rehber"
 
 
-def next_day_number(topics: list[dict]) -> int:
-    max_topic_day = max((int(t.get("gun", 0)) for t in topics), default=0)
-    max_file_day = 0
-    for f in ROOT.glob("Gun_*.docx"):
-        m = re.match(r"^Gun_(\d+)_", f.name)
-        if m:
-            max_file_day = max(max_file_day, int(m.group(1)))
-    return max(max_topic_day, max_file_day) + 1
+def read_topic_queue() -> list[str]:
+    if not TOPICS_FILE.exists():
+        return []
+    lines = TOPICS_FILE.read_text(encoding="utf-8-sig").splitlines()
+    return [ln.strip() for ln in lines if ln.strip()]
+
+
+def write_topic_queue(topics: list[str]) -> None:
+    content = "\n".join(topics) + ("\n" if topics else "")
+    TOPICS_FILE.write_text(content, encoding="utf-8")
+
+
+def read_completed_lines() -> list[str]:
+    if not COMPLETED_FILE.exists():
+        return []
+    lines = COMPLETED_FILE.read_text(encoding="utf-8-sig").splitlines()
+    return [ln.strip() for ln in lines if ln.strip()]
+
+
+def append_completed_topic(date_str: str, topic: str) -> None:
+    existing = read_completed_lines()
+    existing.append(f"{date_str} | {topic}")
+    COMPLETED_FILE.write_text("\n".join(existing) + "\n", encoding="utf-8")
+
+
+def next_day_number() -> int:
+    return len(read_completed_lines()) + 1
 
 
 def build_docx_filename(day_num: int, topic: str) -> str:
@@ -537,41 +557,25 @@ def main() -> int:
         return 1
 
     system_prompt = load_system_prompt()
-    topics = load_json(TOPICS_FILE, [])
+    topic_queue = read_topic_queue()
     active_model = args.model.strip() or DEFAULT_MODEL
 
     manual_topic = " ".join(args.topic).strip()
-    selected_entry: dict | None = None
-    day_num: int
+    from_queue = False
+    day_num = next_day_number()
 
     if manual_topic:
         topic = manual_topic
-        day_num = next_day_number(topics)
         print(f"Manuel konu seçildi (Gün {day_num:02d}): {topic}")
+    elif topic_queue:
+        topic = topic_queue[0]
+        from_queue = True
+        print(f"konular.txt kuyruğundan sıradaki konu seçildi (Gün {day_num:02d}): {topic}")
     else:
-        for entry in topics:
-            if str(entry.get("durum", "")).strip().lower() == "bekliyor":
-                selected_entry = entry
-                break
-
-        if selected_entry is not None:
-            topic = str(selected_entry["konu"]).strip()
-            day_num = int(selected_entry.get("gun", next_day_number(topics)))
-            print(f"Takvimden sıradaki konu seçildi — Gün {day_num:02d} ({selected_entry.get('tarih', '')}): {topic}")
-        else:
-            print("[BİLGİ] konular.json içindeki tüm planlı konular tamamlanmış. Yeni konu belirleniyor...")
-            client = genai.Client(api_key=api_key)
-            topic = propose_new_topic(client, existing_docx_titles(), active_model)
-            day_num = next_day_number(topics)
-            today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-            selected_entry = {
-                "tarih": today_str,
-                "gun": day_num,
-                "konu": topic,
-                "durum": "bekliyor",
-            }
-            topics.append(selected_entry)
-            print(f"Yeni otomatik konu belirlendi (Gün {day_num:02d}): {topic}")
+        print("[BİLGİ] konular.txt boş. Mevcut rehberlere göre yeni konu belirleniyor...")
+        client = genai.Client(api_key=api_key)
+        topic = propose_new_topic(client, existing_docx_titles(), active_model)
+        print(f"Yeni otomatik konu belirlendi (Gün {day_num:02d}): {topic}")
 
     out_name = build_docx_filename(day_num, topic)
     out_docx = ROOT / out_name
@@ -588,13 +592,15 @@ def main() -> int:
     markdown_to_docx(md_content, out_docx, topic)
     print(f"Kaydedildi: {out_docx.name}")
 
-    # konular.json ve ayarlar.json güncelle
+    # konular.txt kuyruğunu, tamamlanan_konular.txt ve ayarlar.json dosyalarını güncelle
     today_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    if selected_entry is not None:
-        selected_entry["durum"] = "tamamlandi"
-        selected_entry["dosya"] = out_docx.name
-        save_json(TOPICS_FILE, topics)
-        print(f"konular.json güncellendi: Gün {day_num:02d} -> tamamlandi")
+    if from_queue:
+        remaining = topic_queue[1:]
+        write_topic_queue(remaining)
+        print(f"konular.txt güncellendi: işlenen ilk satır silindi ({len(remaining)} konu kaldı).")
+
+    append_completed_topic(today_iso, topic)
+    print(f"tamamlanan_konular.txt güncellendi: {today_iso} | {topic}")
 
     settings["son_uretilen_tarih"] = today_iso
     save_json(SETTINGS_FILE, settings)
@@ -605,7 +611,7 @@ def main() -> int:
 
     if args.push:
         run_step(
-            ["git", "add", "--", out_docx.name, "index.html", "sw.js", "konular.json", "ayarlar.json"],
+            ["git", "add", "--", out_docx.name, "index.html", "sw.js", "konular.txt", "tamamlanan_konular.txt", "ayarlar.json"],
             "Değişiklikler Git'e ekleniyor",
         )
         status = subprocess.run(

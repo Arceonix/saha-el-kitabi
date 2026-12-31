@@ -54,7 +54,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add -- '*.docx' index.html sw.js konular.json ayarlar.json
+          git add -- '*.docx' index.html sw.js konular.txt ayarlar.json
+          if [ -f tamamlanan_konular.txt ]; then
+            git add -- tamamlanan_konular.txt
+          fi
           if ! git check-ignore -q saha_el_kitabi.html; then
             git add -- saha_el_kitabi.html
           fi

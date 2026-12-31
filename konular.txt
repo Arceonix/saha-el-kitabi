@@ -1,0 +1,30 @@
+Yanma Dörtgeni, Piroliz ve Enerji Dengesi
+Odun Türleri, Isıl Değer, Nem Oranı ve Yakıt Hazırlama
+Kıvılcım ve Sürtünme Ateşi: Yay Matkabı (Bow Drill) Fiziği
+Çakmak Taşı, Pirit ve Çelik: Mekanik Kıvılcım Kimyası
+Kav Malzemeleri, Kav Kumaşı (Char Cloth) ve İlk Kor Transferi
+Hava Akışı, Baca Etkisi (Stack Effect) ve Doğal Çekiş Fiziği
+İletim, Taşınım ve Işınım: Isı Kaybı ve Termal Kütle Yönetimi
+Hafta 1 Uygulamalı Sentez: Nemli Ortamda Tutuşturma ve Isı Verimliliği
+Dakota Ateş Çukuru: Gizli ve Yüksek Verimli Toprak Altı Yanma
+Roket Ocak (Rocket Stove) Geometrisi ve İkincil Yanma Mekanizması
+Isı Yansıtıcı Duvarlar ve Uzun Süreli Gece Ateşi Tasarımı
+Taş Isıtma ve Termal Batarya (Sıcak Taşlarla Pişirme ve Isıtma)
+Termal Yalıtım Malzemeleri: Odun Külü, Kum, Kül-Kil ve Hava Boşluğu
+Kor Yatağı Yönetimi, Köz Saklama ve Uzun Mesafe Kor Taşıma
+Odun Kömürü Üretim Termodinamiği: Oksijensiz Piroliz Kademeleri
+Toprak Yığın (Clamp) ve Metal Varil Kömür Fırını İşletme Protokolü
+Biyogaz (Odun Gazı) ve Piroliz Gazlarının Yönlendirilmiş Yanması
+Yüksek Sıcaklık Renk Skalası ve Optik Sıcaklık Tahmini (500–1500 °C)
+Atmosfer Kontrolü: Oksitleyici, Nötr ve İndirgeyici Alev Bölgeleri
+Basit Kuru Damıtma (Destructive Distillation) ve Odun Sirkesi Toplama
+Sıcaklık Gradyanı Yönetimi ve Termal Şok Önleme Stratejileri
+Doğal Yakıt Briketleme: Biyokütle, Kömür Tozu ve Bağlayıcı Oranları
+Kireç Kalsinasyonu İçin Dikey Şaft Fırın Termodinamiği
+Yatay ve Çapraz Çekişli Fırınlarda Alev Yolu ve Isı Dağılımı
+Isı Geri Kazanımı: Atık Gazdan Kurutma ve Ön Isıtma Sistemleri
+Demir Oksit Kavurma (Roasting) ve Kükürt Uzaklaştırma Termokimyası
+Kül Ergime Noktası, Cüruf Akışkanlığı ve Fırın İçi Temizlik
+Karbon Monoksit (CO), Duman Zehirlenmesi ve Kapalı Alan Yanma Güvenliği
+Saha Termal Ölçüm, Enerji Bütçesi ve Yakıt Tüketim Hesaplamaları
+Dönem Finali: Ateş ve Ocak Tasarım Değerlendirmesi
