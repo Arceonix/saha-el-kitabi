@@ -663,7 +663,7 @@ def is_list_item(p_el: ET.Element, styles: dict[str, str]) -> bool:
     return False
 
 
-def parse_docx(path: Path) -> dict[str, Any]:
+def parse_docx(path: Path, strip_first_h1: bool = False) -> dict[str, Any]:
     with zipfile.ZipFile(path, "r") as zf:
         rels = parse_docx_rels(zf)
         styles = parse_docx_styles(zf)
@@ -671,7 +671,7 @@ def parse_docx(path: Path) -> dict[str, Any]:
         root = ET.fromstring(doc_xml)
         body = root.find("w:body", NS)
         if body is None:
-            return {"html": "", "text": "", "toc": [], "image_count": 0}
+            return {"html": "", "text": "", "toc": [], "image_count": 0, "first_h1": None}
 
         blocks: list[str] = []
         plain_chunks: list[str] = []
@@ -680,6 +680,7 @@ def parse_docx(path: Path) -> dict[str, Any]:
         in_list = False
         used_ids: dict[str, int] = {}
         doc_slug = slugify(path.stem)
+        first_h1: str | None = None
 
         def close_list() -> None:
             nonlocal in_list
@@ -703,6 +704,13 @@ def parse_docx(path: Path) -> dict[str, Any]:
 
                     if lvl > 0:
                         close_list()
+                        if lvl == 1 and first_h1 is None:
+                            first_h1 = p_text
+                            if strip_first_h1:
+                                plain_chunks.append(p_text)
+                                if p_imgs:
+                                    blocks.extend(p_imgs)
+                                continue
                         base_id = f"{doc_slug}-{slugify(p_text)[:48]}"
                         cnt = used_ids.get(base_id, 0) + 1
                         used_ids[base_id] = cnt
@@ -727,8 +735,30 @@ def parse_docx(path: Path) -> dict[str, Any]:
 
             elif child.tag == f"{{{NS['w']}}}tbl":
                 close_list()
+                trs = child.findall("w:tr", NS)
+                # 1x1 vurgulu kutular (örn. Saha Özet Kutusu) -> callout-box
+                if len(trs) == 1:
+                    single_tcs = trs[0].findall("w:tc", NS)
+                    if len(single_tcs) == 1:
+                        box_parts: list[str] = []
+                        box_imgs: list[str] = []
+                        for p_idx, p_el in enumerate(single_tcs[0].findall("w:p", NS)):
+                            ch, ct, ci = extract_paragraph_content(p_el, zf, rels, image_cache)
+                            if ch:
+                                if p_idx == 0:
+                                    box_parts.append(f'<div class="callout-title">{ch}</div>')
+                                else:
+                                    box_parts.append(f"<p>{ch}</p>")
+                            if ct:
+                                plain_chunks.append(ct)
+                            if ci:
+                                box_imgs.extend(ci)
+                        if box_parts or box_imgs:
+                            blocks.append('<div class="callout-box">' + "".join(box_parts) + "".join(box_imgs) + "</div>")
+                        continue
+
                 rows_html: list[str] = []
-                for r_idx, tr in enumerate(child.findall("w:tr", NS)):
+                for r_idx, tr in enumerate(trs):
                     cells_html: list[str] = []
                     cell_tag = "th" if r_idx == 0 else "td"
                     for tc in tr.findall("w:tc", NS):
@@ -755,6 +785,7 @@ def parse_docx(path: Path) -> dict[str, Any]:
             "text": "\n".join(plain_chunks),
             "toc": toc,
             "image_count": len(image_cache),
+            "first_h1": first_h1,
         }
 
 
@@ -976,9 +1007,9 @@ def build_handbook() -> None:
 
     for fp in docx_files:
         print(f"İşleniyor: {fp.name}")
-        parsed = parse_docx(fp)
         meta = DOC_META.get(fp.name, {})
-        title = meta.get("title") or fp.stem
+        parsed = parse_docx(fp, strip_first_h1=(fp.name not in DOC_META))
+        title = meta.get("title") or parsed.get("first_h1") or fp.stem
         category = meta.get("category") or guess_category_from_name(fp.name)
         tags = meta.get("tags") or extract_auto_tags(title, parsed["text"], tag_pool, limit=5)
         for t in tags:
@@ -1618,6 +1649,28 @@ button, input { font-family: inherit; }
 .doc-table th:last-child, .doc-table td:last-child { border-right: none; }
 .doc-table tr:last-child td { border-bottom: none; }
 .doc-table th { background: var(--bg-elev); color: var(--accent); font-weight: 700; }
+
+/* Vurgulu Saha Özet Kutusu (1x1 callout tablosu) */
+.callout-box {
+  margin: 14px 0 18px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(224, 159, 62, 0.35);
+  border-left: 4px solid var(--accent);
+  background: var(--accent-dim);
+}
+.callout-box .callout-title {
+  font-size: 1.04em;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.callout-box p {
+  margin: 0 0 6px;
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+.callout-box p:last-child { margin-bottom: 0; }
 
 /* Video & transkript kartları */
 .video-panel {

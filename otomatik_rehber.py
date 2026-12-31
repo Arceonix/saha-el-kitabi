@@ -22,10 +22,11 @@ import os
 import re
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from docx import Document
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
 from docx.shared import Pt, RGBColor
@@ -123,13 +124,65 @@ def existing_docx_titles() -> list[str]:
     )
 
 
+def add_hyperlink(paragraph, url: str, text: str) -> None:
+    """Word paragrafına tıklanabilir dış bağlantı (w:hyperlink) ekler."""
+    part = paragraph.part
+    r_id = part.relate_to(url, RT.HYPERLINK, is_external=True)
+
+    hyperlink = OxmlElement("w:hyperlink")
+    hyperlink.set(qn("r:id"), r_id)
+
+    new_run = OxmlElement("w:r")
+    r_pr = OxmlElement("w:rPr")
+
+    r_style = OxmlElement("w:rStyle")
+    r_style.set(qn("w:val"), "Hyperlink")
+    r_pr.append(r_style)
+
+    color = OxmlElement("w:color")
+    color.set(qn("w:val"), "0563C1")
+    r_pr.append(color)
+
+    underline = OxmlElement("w:u")
+    underline.set(qn("w:val"), "single")
+    r_pr.append(underline)
+
+    new_run.append(r_pr)
+    t = OxmlElement("w:t")
+    t.text = text
+    new_run.append(t)
+
+    hyperlink.append(new_run)
+    paragraph._p.append(hyperlink)
+
+
 def add_inline_runs(paragraph, text: str) -> None:
-    """**kalın**, *italik* ve `kod` Markdown parçalarını Word run'larına dönüştürür."""
-    tokens = re.split(r"(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)", text)
-    for tok in tokens:
-        if not tok:
-            continue
-        if tok.startswith("**") and tok.endswith("**") and len(tok) > 4:
+    """[metin](url), çıplak URL, **kalın**, *italik* ve `kod` parçalarını Word run/hyperlink'ine dönüştürür."""
+    pattern = re.compile(
+        r"(\[[^\]]+\]\(https?://[^\s)]+\)|https?://[^\s<>()]+|\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)"
+    )
+    pos = 0
+    for m in pattern.finditer(text):
+        if m.start() > pos:
+            paragraph.add_run(text[pos : m.start()])
+        tok = m.group(0)
+        if tok.startswith("[") and "](" in tok and tok.endswith(")"):
+            lm = re.match(r"^\[([^\]]+)\]\((https?://[^\s)]+)\)$", tok)
+            if lm:
+                add_hyperlink(paragraph, lm.group(2), lm.group(1))
+            else:
+                paragraph.add_run(tok)
+        elif tok.startswith("http://") or tok.startswith("https://"):
+            trailing = ""
+            url = tok
+            while url and url[-1] in ".,;:!?)":
+                trailing = url[-1] + trailing
+                url = url[:-1]
+            if url:
+                add_hyperlink(paragraph, url, url)
+            if trailing:
+                paragraph.add_run(trailing)
+        elif tok.startswith("**") and tok.endswith("**") and len(tok) > 4:
             run = paragraph.add_run(tok[2:-2])
             run.bold = True
         elif tok.startswith("*") and tok.endswith("*") and len(tok) > 2:
@@ -140,6 +193,9 @@ def add_inline_runs(paragraph, text: str) -> None:
             run.font.name = "Consolas"
         else:
             paragraph.add_run(tok)
+        pos = m.end()
+    if pos < len(text):
+        paragraph.add_run(text[pos:])
 
 
 def is_table_separator(line: str) -> bool:
@@ -418,46 +474,74 @@ def build_model_chain(primary_model: str) -> list[str]:
     return chain
 
 
+def get_finish_reason(response) -> str:
+    try:
+        candidates = getattr(response, "candidates", None) or []
+        if candidates:
+            fr = getattr(candidates[0], "finish_reason", None)
+            if fr is not None:
+                return str(fr).upper()
+    except Exception:
+        pass
+    return ""
+
+
 def call_gemini(
     client: genai.Client,
     prompt: str,
     system_instruction: str,
     model_name: str,
     thinking_level: str,
-    max_output_tokens: int = 8192,
+    max_output_tokens: int = 32768,
     temperature: float = 0.35,
 ) -> tuple[str, str]:
-    config = types.GenerateContentConfig(
-        system_instruction=system_instruction,
-        temperature=temperature,
-        max_output_tokens=max_output_tokens,
-        thinking_config=types.ThinkingConfig(thinking_level=thinking_level),
-    )
     models_to_try = build_model_chain(model_name)
     last_error: Exception | None = None
 
     for idx, candidate in enumerate(models_to_try):
-        try:
-            print(f"{candidate} (thinking={thinking_level}) ile üretim yapılıyor...")
-            response = client.models.generate_content(
-                model=candidate,
-                contents=prompt,
-                config=config,
+        current_thinking = thinking_level
+        for attempt in range(2):
+            config = types.GenerateContentConfig(
+                system_instruction=system_instruction,
+                temperature=temperature,
+                max_output_tokens=max_output_tokens,
+                thinking_config=types.ThinkingConfig(thinking_level=current_thinking),
             )
-            text = (response.text or "").strip()
-            if not text:
-                raise RuntimeError(f"{candidate} boş yanıt döndürdü.")
-            return text, candidate
-        except Exception as exc:
-            last_error = exc
-            if is_retryable_model_error(exc) and idx + 1 < len(models_to_try):
-                next_model = models_to_try[idx + 1]
+            try:
                 print(
-                    f"[UYARI] {candidate} yoğunluk/kota hatası verdi ({exc.__class__.__name__}). "
-                    f"Yedek modele geçiliyor: {next_model}"
+                    f"{candidate} (thinking={current_thinking}, max_output_tokens={max_output_tokens}) "
+                    f"ile üretim yapılıyor..."
                 )
-                continue
-            raise
+                response = client.models.generate_content(
+                    model=candidate,
+                    contents=prompt,
+                    config=config,
+                )
+                text = (response.text or "").strip()
+                if not text:
+                    raise RuntimeError(f"{candidate} boş yanıt döndürdü.")
+
+                finish_reason = get_finish_reason(response)
+                if "MAX_TOKENS" in finish_reason:
+                    print(
+                        f"[UYARI] {candidate} yanıtı MAX_TOKENS nedeniyle kesildi "
+                        f"(deneme {attempt + 1}/2, uzunluk={len(text.split())} kelime)."
+                    )
+                    if attempt == 0 and current_thinking != "low":
+                        print("[BİLGİ] Düşünme bütçesi azaltılarak (thinking=low) tam metin için yeniden deneniyor...")
+                        current_thinking = "low"
+                        continue
+                return text, candidate
+            except Exception as exc:
+                last_error = exc
+                if is_retryable_model_error(exc) and idx + 1 < len(models_to_try):
+                    next_model = models_to_try[idx + 1]
+                    print(
+                        f"[UYARI] {candidate} yoğunluk/kota hatası verdi ({exc.__class__.__name__}). "
+                        f"Yedek modele geçiliyor: {next_model}"
+                    )
+                    break
+                raise
 
     raise RuntimeError(f"Hiçbir model yanıt vermedi. Son hata: {last_error}")
 
@@ -498,12 +582,16 @@ def generate_guide(
     thinking_level: str = DEFAULT_THINKING,
 ) -> tuple[str, str]:
     client = genai.Client(api_key=api_key)
+    now_tsi = datetime.now(timezone(timedelta(hours=3)))
+    tsi_str = now_tsi.strftime("%d.%m.%Y %H:%M TSİ")
     prompt = (
-        f"Konu başlığı: {topic}\n\n"
+        f"Konu başlığı: {topic}\n"
+        f"Güncel tarih ve saat: {tsi_str}\n\n"
         "Bu konu hakkında sistem kurallarına birebir uyarak sahada internetsiz ortamda uygulanabilecek, "
         "kapsamlı, teknik ve ölçülü bir Türkçe rehber hazırla. "
+        f"Rehberin üst kısmına üretim tarih ve saatini tam olarak `{tsi_str}` şeklinde ekle. "
         "LaTeX, oMath ve $ işareti kesinlikle kullanma; tüm kimyasal formülleri Unicode alt/üst simgeyle yaz. "
-        "En sonunda konuyla doğrudan ilgili en az 1 gerçek YouTube kaynağı öner."
+        "En sonunda konuyla doğrudan ilgili en az 1 gerçek YouTube kaynağı ve yararlanılabilecek dış bağlantılar ekle."
     )
     return call_gemini(
         client,
@@ -511,6 +599,7 @@ def generate_guide(
         system_instruction=system_prompt,
         model_name=model_name,
         thinking_level=thinking_level,
+        max_output_tokens=32768,
     )
 
 

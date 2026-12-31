@@ -1,0 +1,1223 @@
+1
+00:00:00,420 --> 00:00:02,460
+Geçen hafta, Şiddetli Yağmur senaryoları
+
+2
+00:00:02,460 --> 00:00:04,799
+için bu bölümün üzerine
+
+3
+00:00:04,799 --> 00:00:07,319
+inşa edilecek 20 farklı Bushcraft ipucuna
+
+4
+00:00:07,319 --> 00:00:09,000
+baktık. Bu hafta, çok fazla
+
+5
+00:00:09,000 --> 00:00:11,519
+zaman harcadıktan sonra kuvvetli rüzgarlar sırasında
+
+6
+00:00:11,519 --> 00:00:13,440
+kurabileceğiniz birkaç basit sığınağa bakacağız.
+
+7
+00:00:13,440 --> 00:00:15,420
+İdeal olmayan koşullarda
+
+8
+00:00:15,420 --> 00:00:17,640
+barınak kurmak ve
+
+9
+00:00:17,640 --> 00:00:19,920
+barınak eklemek bazı durumlarda işime
+
+10
+00:00:19,920 --> 00:00:22,320
+yaramıyor Kurulumlarımı birkaç dakika
+
+11
+00:00:22,320 --> 00:00:23,880
+içinde barınak yapabilecek şekilde düzenlemeyi
+
+12
+00:00:23,880 --> 00:00:24,720
+başardım
+
+13
+00:00:24,720 --> 00:00:26,760
+Başlangıç olarak, her zaman sadık kaldığım
+
+14
+00:00:26,760 --> 00:00:28,980
+ve birkaç yıldır uyguladığım birkaç temel
+
+15
+00:00:28,980 --> 00:00:31,199
+ipucum var, bazı tentelerin diğerlerinden daha fazla
+
+16
+00:00:31,199 --> 00:00:33,059
+bağlantı noktasına sahip olduğunun tamamen farkındayım,
+
+17
+00:00:33,059 --> 00:00:35,219
+ancak tentelerin çoğunda genellikle en
+
+18
+00:00:35,219 --> 00:00:37,380
+az dört bağlantı noktası bulunur.
+
+19
+00:00:37,380 --> 00:00:39,000
+noktaları bağlayın
+
+20
+00:00:39,000 --> 00:00:41,160
+ilk ipucu, her zaman tepemin
+
+21
+00:00:41,160 --> 00:00:43,320
+en az dört köşesine bağlı
+
+22
+00:00:43,320 --> 00:00:45,899
+kılavuzlar bulundurduğumdan emin olmamdır, bunlar
+
+23
+00:00:45,899 --> 00:00:48,300
+tüm yıl boyunca tepemde
+
+24
+00:00:48,300 --> 00:00:50,640
+kalacak barınak kurulumlarımın çoğu yapılabilir
+
+25
+00:00:50,640 --> 00:00:52,980
+sadece bu dört bağlantı noktasıyla, ancak
+
+26
+00:00:52,980 --> 00:00:54,960
+bazen bir veya iki ekstra kılavuz eklemem
+
+27
+00:00:54,960 --> 00:00:56,039
+gerekiyor,
+
+28
+00:00:56,039 --> 00:00:59,100
+kullandığım üst kısım normalde üçe üç metre
+
+29
+00:00:59,100 --> 00:01:01,620
+olan kare bir üst, ancak bu
+
+30
+00:01:01,620 --> 00:01:04,260
+ultra hafif olanla aslında 2,9'a 3
+
+31
+00:01:04,260 --> 00:01:07,080
+size barınakları göstermeden önce kare bir
+
+32
+00:01:07,080 --> 00:01:09,060
+şekle o kadar yakın ki, artık
+
+33
+00:01:09,060 --> 00:01:10,799
+brandalarımı ayrı bir kuru çanta yerine
+
+34
+00:01:10,799 --> 00:01:12,659
+sırt çantamın yan cebinde tıka basa dolu
+
+35
+00:01:12,659 --> 00:01:14,820
+tutmayı tercih ettiğimi belirtmekte fayda
+
+36
+00:01:14,820 --> 00:01:17,340
+var, böylece barınakları hızlı bir şekilde yerleştirebilirim
+
+37
+00:01:17,340 --> 00:01:19,439
+Güçlü rüzgarlarda muşamba, sırt
+
+38
+00:01:19,439 --> 00:01:21,540
+çantası muşambayı sabitlemeye veya
+
+39
+00:01:21,540 --> 00:01:23,580
+bir ağaca asmaya çalışırken muşambanın dalgalanmasını
+
+40
+00:01:23,580 --> 00:01:25,979
+önler Normalde son bağlama
+
+41
+00:01:25,979 --> 00:01:28,619
+noktasını çantamın fermuarına bağlarım, böylece asla
+
+42
+00:01:28,619 --> 00:01:30,000
+uçup gitmez
+
+43
+00:01:30,000 --> 00:01:31,799
+görmenizi kolaylaştırmak için ilk sığınağı
+
+44
+00:01:31,799 --> 00:01:33,840
+bir kareye yerleştirerek kuracağım
+
+45
+00:01:33,840 --> 00:01:36,000
+normalde bu özel tepedeki
+
+46
+00:01:36,000 --> 00:01:37,500
+adam hatlarımda yaklaşık iki
+
+47
+00:01:37,500 --> 00:01:40,259
+buçuk ila üç metrelik
+
+48
+00:01:40,259 --> 00:01:42,060
+halat var Bank kullandım
+
+49
+00:01:42,060 --> 00:01:45,540
+line ama aynı zamanda 550
+
+50
+00:01:45,540 --> 00:01:47,159
+paracord kullanıyorum, eğer tentenizi mümkün olan en hızlı
+
+51
+00:01:47,159 --> 00:01:48,960
+şekilde kurmak istiyorsanız, o zaman
+
+52
+00:01:48,960 --> 00:01:50,759
+yanınızda güçlü metal çadır kazıkları
+
+53
+00:01:50,759 --> 00:01:53,340
+getirmek daha iyidir, ancak ağırlıktan ve
+
+54
+00:01:53,340 --> 00:01:55,439
+çantadaki yerden tasarruf etmek için kendiminkini yapma eğilimindeyim
+
+55
+00:01:55,439 --> 00:01:57,659
+Çok az ağacın olduğu açık bir
+
+56
+00:01:57,659 --> 00:02:00,360
+araziye gitmediğim sürece, çok
+
+57
+00:02:00,360 --> 00:02:02,040
+sayıda kırık dalı olan ve
+
+58
+00:02:02,040 --> 00:02:03,600
+onlardan düğümler çıkan ince
+
+59
+00:02:03,600 --> 00:02:05,820
+çubuklar ararım. Bu ormanlık
+
+60
+00:02:05,820 --> 00:02:07,860
+alan yoğundur ve sarıçamdır.
+
+61
+00:02:07,860 --> 00:02:10,560
+baskın türler yoğun olduğundan ağaçlar
+
+62
+00:02:10,560 --> 00:02:12,420
+birbirine yakın büyüyor ve sonuç olarak
+
+63
+00:02:12,420 --> 00:02:14,879
+gerçekten düz büyüyorlar bu onu hızlı
+
+64
+00:02:14,879 --> 00:02:16,739
+bir şekilde bazı biftekleri yontmak için
+
+65
+00:02:16,739 --> 00:02:19,260
+ideal kılıyor budakların hemen üzerindeki dalları
+
+66
+00:02:19,260 --> 00:02:21,720
+kırp veya kes bu küçük çubuk
+
+67
+00:02:21,720 --> 00:02:23,879
+Yedi Kazık
+
+68
+00:02:23,879 --> 00:02:26,220
+ürettiler Bu çıkıntılı dallar, kılavuzlarınızın
+
+69
+00:02:26,220 --> 00:02:28,319
+kazıklardan düşmesini önlemek için bir kanca
+
+70
+00:02:28,319 --> 00:02:30,660
+görevi görüyor ve onları bir
+
+71
+00:02:30,660 --> 00:02:32,940
+bıçak kullanarak sabitliyorsunuz. Daha sonra kazıkların
+
+72
+00:02:32,940 --> 00:02:34,680
+uçlarına bazı noktalar koyuyorum.
+
+73
+00:02:34,680 --> 00:02:37,020
+ilk barınak için, tüm Köşeler
+
+74
+00:02:37,020 --> 00:02:38,580
+paketlendikten sonra
+
+75
+00:02:38,580 --> 00:02:40,860
+muşambanın dört köşesini çivileyin, üst
+
+76
+00:02:40,860 --> 00:02:42,540
+kısmı yere sabitler ve rüzgar
+
+77
+00:02:42,540 --> 00:02:43,980
+onu oradan yukarı
+
+78
+00:02:43,980 --> 00:02:46,200
+çekmemelidir. Sonra iki bağı çiviledim
+
+79
+00:02:46,200 --> 00:02:47,700
+Her bir Dübel içeri girerken köşe
+
+80
+00:02:47,700 --> 00:02:49,080
+bağlantılarının
+
+81
+00:02:49,080 --> 00:02:51,540
+hemen yanındaki noktaları dışarı çıkarın Her bir
+
+82
+00:02:51,540 --> 00:02:53,400
+Dübel arasında gerilim olacak
+
+83
+00:02:53,400 --> 00:02:55,080
+şekilde muşambayı çapraz
+
+84
+00:02:55,080 --> 00:02:57,420
+olarak çekiyorum Bunu iki Uzak Köşeye yapıyorum
+
+85
+00:02:57,420 --> 00:02:58,260
+üstte
+
+86
+00:02:58,260 --> 00:02:59,760
+burası barınağın arkası olacak, bu yüzden
+
+87
+00:02:59,760 --> 00:03:02,640
+ideal olarak arka kısım rüzgara
+
+88
+00:03:02,640 --> 00:03:03,599
+bakacak
+
+89
+00:03:03,599 --> 00:03:05,700
+şekilde olsun, böylece rüzgar doğrudan barınağın
+
+90
+00:03:05,700 --> 00:03:08,040
+içine değil, barınağın üzerinden esecektir.
+
+91
+00:03:08,040 --> 00:03:10,800
+Uyuyacağınız yerde üst kısmın iki
+
+92
+00:03:10,800 --> 00:03:12,599
+arka köşesini açtım ve onları
+
+93
+00:03:12,599 --> 00:03:15,420
+kartal gözlülerin altına sıkıştırdım,
+
+94
+00:03:15,420 --> 00:03:17,340
+üst kısmın orta bağlantı noktasına
+
+95
+00:03:17,340 --> 00:03:19,260
+bağlı bir halatımın da olduğunu
+
+96
+00:03:19,260 --> 00:03:20,760
+fark edebilirsiniz
+
+97
+00:03:20,760 --> 00:03:22,500
+bu farklı bir sığınakta
+
+98
+00:03:22,500 --> 00:03:24,060
+kullanılıyor, bunu size daha sonra
+
+99
+00:03:24,060 --> 00:03:25,140
+videoda
+
+100
+00:03:25,140 --> 00:03:27,480
+göstereceğim, şimdi tepenin önüne geliyorum, işaretlenmiş
+
+101
+00:03:27,480 --> 00:03:29,580
+köşeyi alıyorum ve çiviyi kaldırıyorum,
+
+102
+00:03:29,580 --> 00:03:32,040
+bir sonraki bağlantı noktasını buluyorum
+
+103
+00:03:32,040 --> 00:03:34,260
+onun yanından geçip yaklaşık altı
+
+104
+00:03:34,260 --> 00:03:36,360
+inç ekliyorum sonra köşe bağlama
+
+105
+00:03:36,360 --> 00:03:38,280
+işaretçisini buraya çevirip paketliyorum
+
+106
+00:03:38,280 --> 00:03:40,379
+diğer tarafa da aynısını yapıyorum köşeden
+
+107
+00:03:40,379 --> 00:03:42,420
+bir sonraki bağlama noktasını buluyorum
+
+108
+00:03:42,420 --> 00:03:44,700
+birkaç inç ekliyorum ve sonra
+
+109
+00:03:44,700 --> 00:03:47,519
+köşeyi içeri çevirin ve dışarı doğru
+
+110
+00:03:47,519 --> 00:03:50,099
+sabitleyin burası barınağın önü olacak bir sonraki
+
+111
+00:03:50,099 --> 00:03:52,260
+adımda bileğimin kalınlığında bir dal kestim
+
+112
+00:03:52,260 --> 00:03:54,780
+fırça bıçağımı kullanarak çubuğun bir
+
+113
+00:03:54,780 --> 00:03:57,060
+ucuna eğim verin bu uç yukarıya doğru
+
+114
+00:03:57,060 --> 00:03:59,220
+itilecek o yüzden en iyisi bu
+
+115
+00:03:59,220 --> 00:04:01,379
+ucu mümkün olduğu kadar pürüzsüz hale
+
+116
+00:04:01,379 --> 00:04:04,080
+getirmek için diğer ucu düz bırakıyorum,
+
+117
+00:04:04,080 --> 00:04:06,000
+sonra çubuğumu alıp mümkün olduğunca
+
+118
+00:04:06,000 --> 00:04:08,459
+düz olduğundan emin olarak üst kısmın ortasının
+
+119
+00:04:08,459 --> 00:04:09,720
+altına yerleştiriyorum,
+
+120
+00:04:09,720 --> 00:04:11,340
+burası ucun eğimli ucunun olduğu yer.
+
+121
+00:04:11,340 --> 00:04:12,900
+çubuğun üst malzemeye dönük olması
+
+122
+00:04:12,900 --> 00:04:15,659
+gerekiyor üst kısmı delmesini önlemek için
+
+123
+00:04:15,659 --> 00:04:17,639
+çubuğun ucuna bir güderi veya yedek çorap
+
+124
+00:04:17,639 --> 00:04:19,859
+ekleyebilirsiniz İsterseniz ama ben hiçbir
+
+125
+00:04:19,859 --> 00:04:21,239
+zaman sadece eğim vermekte sorun
+
+126
+00:04:21,239 --> 00:04:22,979
+yaşamadım artık yapmanıza gerek yok
+
+127
+00:04:22,979 --> 00:04:25,080
+bir sonraki adım ama sanırım muşambanın daha
+
+128
+00:04:25,080 --> 00:04:27,720
+fazla gergin olmasına yardımcı oluyor bir
+
+129
+00:04:27,720 --> 00:04:29,639
+parça ip alın ve ön ortadaki
+
+130
+00:04:29,639 --> 00:04:31,680
+bir sonraki bağlantı noktasına bağlayın bağlayın
+
+131
+00:04:31,680 --> 00:04:32,699
+bağlayın
+
+132
+00:04:32,699 --> 00:04:34,680
+bu gevşek muşamba parçasını tekrar katlayın
+
+133
+00:04:34,680 --> 00:04:37,080
+kendini ve arka köşeye bağlayın Peg
+
+134
+00:04:37,080 --> 00:04:39,540
+Bunu yapmak için ayarlanabilir bir gergi
+
+135
+00:04:39,540 --> 00:04:41,400
+halatı kullanıyorum, bunu aşağıdaki açıklama kutusundaki
+
+136
+00:04:41,400 --> 00:04:43,740
+tente kurulum videomda daha ayrıntılı olarak
+
+137
+00:04:43,740 --> 00:04:45,479
+görebilirsiniz, tam
+
+138
+00:04:45,479 --> 00:04:47,540
+olarak aynısını karşı tarafa da yapın
+
+139
+00:04:47,540 --> 00:04:50,100
+Son olarak, girişi bağlamak ve yağmurun
+
+140
+00:04:50,100 --> 00:04:52,080
+barınağınızın girişinden uzaklaştırılmasına yardımcı olmak için
+
+141
+00:04:52,080 --> 00:04:53,940
+üst kısmın ön ortasına
+
+142
+00:04:53,940 --> 00:04:55,919
+bir halat ekleyebilirsiniz, artık alçak
+
+143
+00:04:55,919 --> 00:04:58,440
+profilli bir üst çadırınız var, bunun
+
+144
+00:04:58,440 --> 00:05:00,600
+kuvvetli rüzgarlarda iyi çalıştığını düşünüyorum
+
+145
+00:05:00,600 --> 00:05:02,460
+bir takım açıları var bence
+
+146
+00:05:02,460 --> 00:05:04,620
+bir yelken gibi davranıp rüzgarı yakalamak
+
+147
+00:05:04,620 --> 00:05:06,840
+yerine rüzgarı sığınaktan uzağa saptırıyor
+
+148
+00:05:06,840 --> 00:05:09,120
+ön taraftaki giriş dar ama
+
+149
+00:05:09,120 --> 00:05:10,919
+hava akışı için yeterince büyük ama
+
+150
+00:05:10,919 --> 00:05:13,080
+yeterince küçük bir boşluk bırakıyor
+
+151
+00:05:13,080 --> 00:05:14,699
+Güçlü rüzgarlardan, üstü açık
+
+152
+00:05:14,699 --> 00:05:17,220
+olana göre daha iyi korunduğunuzu,
+
+153
+00:05:17,220 --> 00:05:18,780
+sığınağın içinde şaşırtıcı miktarda
+
+154
+00:05:18,780 --> 00:05:20,940
+alan bulunduğunu, bunun en güzel
+
+155
+00:05:20,940 --> 00:05:22,860
+yanı, açık alanda kamp yapıyorsanız
+
+156
+00:05:22,860 --> 00:05:25,139
+ve muşamba taşımayı tercih ettiğinizdir.
+
+157
+00:05:25,139 --> 00:05:27,360
+ve kitiniz, çadır yerine, çadırın gerginliğini korumak
+
+158
+00:05:27,360 --> 00:05:29,220
+ve çatının altında tercih ettiğiniz
+
+159
+00:05:29,220 --> 00:05:31,020
+yüksekliğe ayarlamak için ayarlanabilir bir yürüyüş
+
+160
+00:05:31,020 --> 00:05:33,300
+direği kullanabilirsiniz. İçerideki alan ne
+
+161
+00:05:33,300 --> 00:05:35,100
+kadar genişse, çatı ne kadar yüksek
+
+162
+00:05:35,100 --> 00:05:37,500
+olursa o kadar dar olur.
+
+163
+00:05:37,500 --> 00:05:39,600
+bazı insanlar, neden muşamba
+
+164
+00:05:39,600 --> 00:05:41,580
+yerine barınak olarak bir çadır almadıklarını
+
+165
+00:05:41,580 --> 00:05:44,039
+soruyor olabilir, cevap kişisel
+
+166
+00:05:44,039 --> 00:05:46,199
+tercihtir muşamba toplandığında çok
+
+167
+00:05:46,199 --> 00:05:48,180
+daha küçüktür, bozulabilecek herhangi
+
+168
+00:05:48,180 --> 00:05:50,160
+bir çadır direğine ihtiyacınız yoktur
+
+169
+00:05:50,160 --> 00:05:52,259
+siz ve siz tek bir tepeden çok sayıda
+
+170
+00:05:52,259 --> 00:05:54,780
+farklı barınak yapabilirsiniz, oysa bir
+
+171
+00:05:54,780 --> 00:05:56,460
+çadırda her ikisinin de yeri ne olursa
+
+172
+00:05:56,460 --> 00:05:58,620
+olsun aynı ayak izine
+
+173
+00:05:58,620 --> 00:05:59,759
+takılıp kalırsınız
+
+174
+00:05:59,759 --> 00:06:01,979
+bir sonraki barınak hamak kampçıları içindir
+
+175
+00:06:01,979 --> 00:06:03,960
+sadece kare tepenin köşelerindeki dört
+
+176
+00:06:03,960 --> 00:06:05,600
+bağlama noktasını kullanmanız gerekir, önce
+
+177
+00:06:05,600 --> 00:06:08,460
+üst genişliğinizden biraz daha geniş
+
+178
+00:06:08,460 --> 00:06:10,440
+olan iki ağaç bulun,
+
+179
+00:06:10,440 --> 00:06:12,720
+tepenin bir köşesini ağaca bağlayın,
+
+180
+00:06:12,720 --> 00:06:14,699
+şimdi bağlayacağınız birkaç düğüm var
+
+181
+00:06:14,699 --> 00:06:17,100
+bir ağacın tepesini bağlamak için kullanabilirim, eğer
+
+182
+00:06:17,100 --> 00:06:19,320
+nasıl bağlayacağınızı öğrenmek istiyorsanız Sibirya askısını
+
+183
+00:06:19,320 --> 00:06:21,120
+kullanma eğilimindeyim, düğümü attıktan sonra
+
+184
+00:06:21,120 --> 00:06:22,860
+aşağıdaki açıklama kutusundaki en iyi
+
+185
+00:06:22,860 --> 00:06:25,199
+kurulum videomu izlemenizi öneririm, üst
+
+186
+00:06:25,199 --> 00:06:27,419
+kısmın diğer köşesini tutun ve bağlayın
+
+187
+00:06:27,419 --> 00:06:29,699
+bunu karşı ağaca doğru not
+
+188
+00:06:29,699 --> 00:06:31,919
+edin, üstümün zıt uçlarını bağladım, böylece
+
+189
+00:06:31,919 --> 00:06:34,440
+çapraz bir düzende ayarlanacak şekilde üstünüz
+
+190
+00:06:34,440 --> 00:06:36,300
+ağaçların arasına sabitlendikten sonra geriye
+
+191
+00:06:36,300 --> 00:06:37,979
+sadece iki kılavuz kalmalıdır
+
+192
+00:06:37,979 --> 00:06:40,740
+bunları ve Peg'i tutun
+
+193
+00:06:40,740 --> 00:06:43,380
+Üst kısım tekrar sıkı olacak şekilde dışarı
+
+194
+00:06:43,380 --> 00:06:45,300
+çıkıyor Üst kısmın gerginliğini ayarlayabilmek
+
+195
+00:06:45,300 --> 00:06:47,039
+için ayarlanabilir bir gergi halatı kullanıyorum. Rüzgar
+
+196
+00:06:47,039 --> 00:06:48,840
+ve Yağmur zamanla üst kısmın sarkmasına
+
+197
+00:06:48,840 --> 00:06:49,680
+neden
+
+198
+00:06:49,680 --> 00:06:51,960
+olursa karşı tarafa doğru ilerleyin ve
+
+199
+00:06:51,960 --> 00:06:54,000
+rüzgar kuvvetliyse orada da aynısını
+
+200
+00:06:54,000 --> 00:06:56,160
+yapın, sonra çok fazla halat
+
+201
+00:06:56,160 --> 00:06:58,560
+kullanmayın, sadece üst kısmı mümkün olduğu
+
+202
+00:06:58,560 --> 00:07:00,539
+kadar aşağıya doğru sabitleyin, böylece
+
+203
+00:07:00,539 --> 00:07:02,699
+rüzgardan iyi korunursunuz ve seçilen
+
+204
+00:07:02,699 --> 00:07:04,860
+iki kılavuzla bu kadar.
+
+205
+00:07:04,860 --> 00:07:07,259
+elmas sinek muşamba şimdi yapmanız gereken tek
+
+206
+00:07:07,259 --> 00:07:09,060
+şey hamakınızı ağaçların arasına asmak,
+
+207
+00:07:09,060 --> 00:07:09,900
+bu
+
+208
+00:07:09,900 --> 00:07:12,240
+kurulumun en güzel yanı sadece kuvvetli
+
+209
+00:07:12,240 --> 00:07:14,460
+rüzgarlarda harika olması değil, aynı zamanda onu
+
+210
+00:07:14,460 --> 00:07:16,259
+çok daha iyi hale getirecek şekilde uyarlayabilmenizdir
+
+211
+00:07:16,259 --> 00:07:18,120
+Hava sakinleştiğinde tek
+
+212
+00:07:18,120 --> 00:07:18,780
+yapmanız
+
+213
+00:07:18,780 --> 00:07:20,940
+gereken yan kılavuzlardan birini sökmek ve
+
+214
+00:07:20,940 --> 00:07:23,220
+bu sefer onu daha
+
+215
+00:07:23,220 --> 00:07:25,319
+da kenara çekip baş hizasında bir
+
+216
+00:07:25,319 --> 00:07:27,240
+ağaca bağlamaktır.
+
+217
+00:07:27,240 --> 00:07:29,099
+diğer taraf sizi rüzgardan koruyan
+
+218
+00:07:29,099 --> 00:07:31,259
+taraf olmalı, bu
+
+219
+00:07:31,259 --> 00:07:33,180
+arada artık ormanı açık bir şekilde
+
+220
+00:07:33,180 --> 00:07:35,400
+görebiliyorsunuz ve muşambayı yeterince
+
+221
+00:07:35,400 --> 00:07:37,500
+yükseğe astığınız sürece
+
+222
+00:07:37,500 --> 00:07:39,240
+altında ateş yakma fırsatınız var.
+
+223
+00:07:39,240 --> 00:07:41,699
+Fırtına geçtiyse ve çok az rüzgar varsa
+
+224
+00:07:41,699 --> 00:07:43,620
+veya hiç rüzgar yoksa Kıvılcımlar içinde
+
+225
+00:07:43,620 --> 00:07:45,660
+delik açmaz, o zaman diğer tarafı açıp
+
+226
+00:07:45,660 --> 00:07:48,599
+yukarıdan korunan çok daha geniş bir alana
+
+227
+00:07:48,599 --> 00:07:51,060
+sahip olmak için açabilirsiniz ve bu,
+
+228
+00:07:51,060 --> 00:07:53,340
+360 derecelik bir görüşe sahip olmanızı sağlar.
+
+229
+00:07:53,340 --> 00:07:55,020
+Çevredeki
+
+230
+00:07:55,020 --> 00:07:57,120
+Woodland'da rüzgar tekrar şiddetlenirse,
+
+231
+00:07:57,120 --> 00:07:58,560
+kılavuzları alıp onları sığınağın
+
+232
+00:07:58,560 --> 00:08:00,360
+merkezine mümkün olduğunca yakın
+
+233
+00:08:00,360 --> 00:08:02,400
+bir yere bağlayarak yanlardan
+
+234
+00:08:02,400 --> 00:08:04,199
+ilave koruma sağlayabilirsiniz.
+
+235
+00:08:04,199 --> 00:08:05,940
+Bu barınak kurulumunda, tentemdeki prussik
+
+236
+00:08:05,940 --> 00:08:08,280
+halkalarla döngüler boyunca uzanan belirli bir
+
+237
+00:08:08,280 --> 00:08:09,780
+Ridgeline'ın olmadığını fark edeceksiniz, bunun
+
+238
+00:08:09,780 --> 00:08:12,300
+nedeni genel olarak ihtiyacım olan tek şeyin,
+
+239
+00:08:12,300 --> 00:08:14,160
+tentenin her köşesinde dört kılavuz
+
+240
+00:08:14,160 --> 00:08:16,319
+olması ve elimde çok fazla mesafe var.
+
+241
+00:08:16,319 --> 00:08:18,479
+daha hızlı üst kurulumlar için,
+
+242
+00:08:18,479 --> 00:08:21,479
+önceden bağlanmış bir sırt çizgisiyle yapabileceğimden
+
+243
+00:08:21,479 --> 00:08:23,759
+daha fazla çok yönlülük, örneğin son kurulumdan önce
+
+244
+00:08:23,759 --> 00:08:26,400
+kurduğum üst çadır ve benim için
+
+245
+00:08:26,400 --> 00:08:28,199
+kuvvetli rüzgarlarda kamp yapmak için
+
+246
+00:08:28,199 --> 00:08:30,240
+en basit ve etkili muşamba barınak
+
+247
+00:08:30,240 --> 00:08:32,520
+saban noktası şimdi bunu size önceki
+
+248
+00:08:32,520 --> 00:08:34,260
+bölümde göstermiştim ama kısa
+
+249
+00:08:34,260 --> 00:08:36,779
+bir özet olarak tek yapmam gereken,
+
+250
+00:08:36,779 --> 00:08:39,120
+çantamın yan cebinden muşambayı çekip bir
+
+251
+00:08:39,120 --> 00:08:41,700
+köşesini bir ağaca bağlamak, sonra sırt
+
+252
+00:08:41,700 --> 00:08:44,099
+çantamı ağaçtan uzaklaştırıp bavulumu toplamak.
+
+253
+00:08:44,099 --> 00:08:46,740
+kalan bağlama noktaları bu
+
+254
+00:08:46,740 --> 00:08:48,540
+aşamada herhangi bir kılavuz kullanmama
+
+255
+00:08:48,540 --> 00:08:51,300
+gerek kalmadı son olarak
+
+256
+00:08:51,300 --> 00:08:52,920
+sırt çantasının içinden bağlama noktalarının
+
+257
+00:08:52,920 --> 00:08:55,019
+son köşesini alacağım ve bunu
+
+258
+00:08:55,019 --> 00:08:56,880
+sığınağın öğretilmesi için sabitleyeceğim
+
+259
+00:08:56,880 --> 00:08:59,100
+ve işte bu kadar, birkaç dakika
+
+260
+00:08:59,100 --> 00:09:02,339
+içinde kurulan anında bir sığınağım var, eğer
+
+261
+00:09:02,339 --> 00:09:03,959
+rüzgar herhangi bir yöne değişirse
+
+262
+00:09:03,959 --> 00:09:06,779
+o zaman sorun yok, sadece bağlantı noktalarını
+
+263
+00:09:06,779 --> 00:09:08,760
+paketinden çıkarıyorum, muşambayı ağacın etrafında
+
+264
+00:09:08,760 --> 00:09:10,260
+döndürüyorum, böylece sığınağın arkası açık olacak
+
+265
+00:09:10,260 --> 00:09:13,380
+rüzgara dönük ve daha sonra yönergeleri
+
+266
+00:09:13,380 --> 00:09:15,480
+geri alma ve muşambanın
+
+267
+00:09:15,480 --> 00:09:17,640
+Rüzgarda dalgalanmasına gerek kalmadan, barınak
+
+268
+00:09:17,640 --> 00:09:19,440
+içeride uyumak ve eşyalarınız
+
+269
+00:09:19,440 --> 00:09:22,680
+için bol miktarda alan sağlar ve
+
+270
+00:09:22,680 --> 00:09:24,899
+eğer içerideki alanı artırmak istersem
+
+271
+00:09:24,899 --> 00:09:26,640
+üstteki orta bağlantı noktasına bir kılavuz
+
+272
+00:09:26,640 --> 00:09:28,920
+bağlayabilir ve bunu bir ağaca bağlayabilirim,
+
+273
+00:09:28,920 --> 00:09:31,320
+bu bana barınağın arkasına
+
+274
+00:09:31,320 --> 00:09:32,940
+doğru şaşırtıcı miktarda alan sağlıyor
+
+275
+00:09:32,940 --> 00:09:35,040
+ve elementlerden daha fazla korunmamı
+
+276
+00:09:35,040 --> 00:09:37,920
+sağlıyor, şunu belirtmek önemli:
+
+277
+00:09:37,920 --> 00:09:39,360
+Özellikle barınağı kurarken başınızın
+
+278
+00:09:39,360 --> 00:09:41,339
+üzerinde ölü ağaç dalları olup olmadığına
+
+279
+00:09:41,339 --> 00:09:43,680
+dikkat etmeniz gerekir, eğer
+
+280
+00:09:43,680 --> 00:09:45,360
+sarkan ölü dallar varsa
+
+281
+00:09:45,360 --> 00:09:47,519
+Ölü dallardan arınmış farklı bir
+
+282
+00:09:47,519 --> 00:09:49,260
+ağaç seçin ve daha fazlası
+
+283
+00:09:49,260 --> 00:09:51,660
+Under Camp'e uygun ve işte
+
+284
+00:09:51,660 --> 00:09:54,000
+bu, fırtına kampı için en
+
+285
+00:09:54,000 --> 00:09:56,220
+sevdiğim üç barınak kurulumu, videoyu
+
+286
+00:09:56,220 --> 00:09:58,080
+izlediğiniz için teşekkür ederim, eğer
+
+287
+00:09:58,080 --> 00:09:59,820
+hoşunuza gittiyse abone olun ve bu
+
+288
+00:09:59,820 --> 00:10:01,800
+tür şeylerle ilgileniyorsanız Bushcraft'ıma gidin ve
+
+289
+00:10:01,800 --> 00:10:03,420
+Kullandığım Bushcraft teçhizatı için ipuçları
+
+290
+00:10:03,420 --> 00:10:05,519
+ve beceriler içeren daha birçok
+
+291
+00:10:05,519 --> 00:10:07,620
+benzer videonun bulunduğu
+
+292
+00:10:07,620 --> 00:10:10,019
+kanalımda hayatta kalma becerileri oynatma listesi
+
+293
+00:10:10,019 --> 00:10:12,660
+taoutdoors.com'a gidin veya aşağıdaki açıklamadaki
+
+294
+00:10:12,660 --> 00:10:14,220
+bağlantıları izleyin
+
+295
+00:10:14,220 --> 00:10:16,019
+ayrıca Mike'ın Hayatı adında ikinci bir
+
+296
+00:10:16,019 --> 00:10:18,240
+YouTube kanalım var, burada her
+
+297
+00:10:18,240 --> 00:10:20,519
+türden farklı videolar yüklüyorum, eğer
+
+298
+00:10:20,519 --> 00:10:21,899
+takip etmek istersen aşağıya bir
+
+299
+00:10:21,899 --> 00:10:23,279
+bağlantı koyacağım ve
+
+300
+00:10:23,279 --> 00:10:25,440
+sonunda kız kardeşimi babam yönetiyor
+
+301
+00:10:25,440 --> 00:10:27,779
+Ta balıkçılık adlı bu kanalın
+
+302
+00:10:27,779 --> 00:10:29,940
+hem tuzlu su hem de tatlı
+
+303
+00:10:29,940 --> 00:10:32,820
+su balıkçılığı için harika balıkçılık
+
+304
+00:10:32,820 --> 00:10:34,260
+videolarıyla dolu tüm bağlantılar aşağıdaki açıklama
+
+305
+00:10:34,260 --> 00:10:36,899
+kutusundadır izlediğiniz için teşekkürler millet
+
+306
+00:10:36,899 --> 00:10:39,740
+ve bir sonraki videoda görüşürüz

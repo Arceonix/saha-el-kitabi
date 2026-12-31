@@ -1,0 +1,935 @@
+1
+00:00:01,000 --> 00:00:04,000
+Merhaba, ben Sally Pointer. Şu an
+
+2
+00:00:04,000 --> 00:00:06,000
+her zamankinden biraz daha dağınık görünüyor olabilirim
+
+3
+00:00:06,000 --> 00:00:08,000
+çünkü bugün üzerinde çalıştığım proje
+
+4
+00:00:08,000 --> 00:00:10,000
+gerçekten oldukça pis ve zahmetli bir iş.
+
+5
+00:00:10,000 --> 00:00:13,000
+Çoğunuzun bildiği gibi, şu anda Teksas Üniversitesi'nde
+
+6
+00:00:13,000 --> 00:00:15,000
+Deneysel Arkeoloji alanında yüksek lisans yapıyorum
+
+7
+00:00:15,000 --> 00:00:17,000
+ve bunun bir parçası olarak
+
+8
+00:00:17,000 --> 00:00:20,000
+en sevdiğim araştırma konularından birini
+
+9
+00:00:20,000 --> 00:00:24,000
+inceleme fırsatı buldum:
+
+10
+00:00:24,000 --> 00:00:26,000
+Sabunun tarihi ve arkeolojisi.
+
+11
+00:00:26,000 --> 00:00:28,000
+Bunun için yapmam gereken büyük deneyler var,
+
+12
+00:00:28,000 --> 00:00:31,000
+ama ben de bunu bir fırsat olarak değerlendirip
+
+13
+00:00:31,000 --> 00:00:35,000
+sizler için sabunun sıfırdan nasıl yapıldığını
+
+14
+00:00:35,000 --> 00:00:38,000
+anlatan bir video serisi hazırlıyorum.
+
+15
+00:00:38,000 --> 00:00:40,000
+Sıfırdan derken gerçekten küllerden
+
+16
+00:00:40,000 --> 00:00:42,000
+ve ham yağlardan başlamayı kastediyorum.
+
+17
+00:00:42,000 --> 00:00:46,000
+Bugün, sabun yapımında alkali kaynağı olarak kullanacağımız
+
+18
+00:00:46,000 --> 00:00:49,000
+kül suyunu odun küllerinden elde etmek için
+
+19
+00:00:49,000 --> 00:00:52,000
+bir süzme teknesi kuruyorum.
+
+20
+00:00:54,000 --> 00:00:56,000
+Tarihsel olarak bu süzme tekneleri
+
+21
+00:00:56,000 --> 00:00:58,000
+içi oyulmuş ağaç kütükleri,
+
+22
+00:00:58,000 --> 00:01:01,000
+tahta çıtalar veya büyük çömleklerden yapılmıştır.
+
+23
+00:01:01,000 --> 00:01:06,000
+Elimde yepyeni, küçük bir plastik çöp kovası var;
+
+24
+00:01:06,000 --> 00:01:08,000
+içinde hiçbir kir yok.
+
+25
+00:01:08,000 --> 00:01:13,000
+Bu gerçekten güzel ve güvenli bir süzme teknesi olacak.
+
+26
+00:01:13,000 --> 00:01:15,000
+Şimdi yapmam gereken şey,
+
+27
+00:01:15,000 --> 00:01:17,000
+şuralarda bir yere bir tapanın sığacağı
+
+28
+00:01:17,000 --> 00:01:21,000
+büyüklükte bir delik açmak.
+
+29
+00:01:21,000 --> 00:01:25,000
+Bu sayede kovayı külle doldurup üzerinden su dökebilecek
+
+30
+00:01:25,000 --> 00:01:29,000
+ve sonrasında kül suyunu güvenle tahliye edebileceğim.
+
+31
+00:01:29,000 --> 00:01:31,000
+İlk iş olarak bunu atölyeye götürüp
+
+32
+00:01:31,000 --> 00:01:36,000
+delik açalım ve uygun bir tapa bulalım.
+
+33
+00:01:36,000 --> 00:01:40,000
+Kovanın tabanından birkaç santim yukarıyı işaretledim;
+
+34
+00:01:40,000 --> 00:01:44,000
+alt kısımda filtreleme için biraz yer kalsın istiyorum.
+
+35
+00:01:44,000 --> 00:01:47,000
+Buraya evde içki yapımında kullanılan damacanalardaki gibi
+
+36
+00:01:47,000 --> 00:01:52,000
+kauçuk bir tapa takmayı planlıyorum.
+
+37
+00:01:52,000 --> 00:01:56,000
+Matkap ucu konusunda seçeneklerim biraz sınırlı,
+
+38
+00:01:56,000 --> 00:02:00,000
+hafif paslı bir uç buldum.
+
+39
+00:02:00,000 --> 00:02:02,000
+Bu iş için doğru uç olduğundan
+
+40
+00:02:02,000 --> 00:02:04,000
+emin değilim ama deneyip görelim.
+
+41
+00:02:13,000 --> 00:02:15,000
+Evet, işe yaradı.
+
+42
+00:02:15,000 --> 00:02:18,000
+Tapa sığacak mı? Biraz küçük kaldı.
+
+43
+00:02:18,000 --> 00:02:22,000
+Sorun değil, biraz daha büyük bir uçla deneyeceğim
+
+44
+00:02:22,000 --> 00:02:25,000
+ve tabii telefonu da bir kenara bırakacağım.
+
+45
+00:02:25,000 --> 00:02:28,000
+Bir saniye içinde uyup uymayacağına bakalım.
+
+46
+00:02:28,000 --> 00:02:30,000
+Diğer matkap uçları da doğru boyutta değil,
+
+47
+00:02:30,000 --> 00:02:34,000
+bu yüzden yarım yuvarlak bir törpü kullanacağım
+
+48
+00:02:34,000 --> 00:02:39,000
+ve tapa sığana kadar deliği eğeleyeceğim.
+
+49
+00:02:39,000 --> 00:02:42,000
+Bu biraz zaman alabilir.
+
+50
+00:02:43,000 --> 00:02:45,000
+Başarılı!
+
+51
+00:02:45,000 --> 00:02:49,000
+Oldukça sıkı oturmasını hedefledim ama sonrasında
+
+52
+00:02:49,000 --> 00:02:53,000
+çekip çıkarabileceğim kadar da dışarıda pay bıraktım.
+
+53
+00:02:53,000 --> 00:02:55,000
+Şimdi bunu bahçeye çıkarıp kuralım.
+
+54
+00:02:55,000 --> 00:02:59,000
+Bahçede, çay plantasyonumun olduğu köşedeyim.
+
+55
+00:02:59,000 --> 00:03:03,000
+Şu an pek harika görünmüyorlar ama toparlarlar.
+
+56
+00:03:03,000 --> 00:03:07,000
+Burada kimsenin devirmeyeceği güvenli bir köşe buldum.
+
+57
+00:03:10,000 --> 00:03:14,000
+Tekneyi bir desteğin üzerine yerleştiriyorum ki
+
+58
+00:03:14,000 --> 00:03:19,000
+tahliye zamanı altına bir kap koyabileyim.
+
+59
+00:03:20,000 --> 00:03:25,000
+İçine bakarsak, yaklaşık şu seviyeye kadar
+
+60
+00:03:25,000 --> 00:03:28,000
+filtre görevi görecek ince dallar koymak istiyorum.
+
+61
+00:03:28,000 --> 00:03:35,000
+Bu, küllerin deliği tıkamasını önlemeye yardımcı olacak.
+
+62
+00:03:35,000 --> 00:03:39,000
+Bunun için komşumun güzel ormanına uğrayıp
+
+63
+00:03:39,000 --> 00:03:45,000
+biraz çalı çırpı toplamam gerekiyor.
+
+64
+00:03:45,000 --> 00:03:50,000
+Tarihsel kayıtlarda kül suyu üretirken
+
+65
+00:03:50,000 --> 00:03:54,000
+teknenin tabanına bunların döşendiğinden bahsedilir.
+
+66
+00:03:54,000 --> 00:03:58,000
+Bu güzel baltalık ormana geldim,
+
+67
+00:03:58,000 --> 00:04:03,000
+çeşitli amaçlar için biraz ince dal alacağım
+
+68
+00:04:03,000 --> 00:04:07,000
+ama teknenin tabanını döşemek bugün önceliğim.
+
+69
+00:04:07,000 --> 00:04:10,000
+Sadece birkaç saniye sürdü;
+
+70
+00:04:10,000 --> 00:04:13,000
+bakalım bu bir kucak dal ne kadar yetecek.
+
+71
+00:04:13,000 --> 00:04:17,000
+Gerekirse yolun karşısından biraz daha alabilirim.
+
+72
+00:04:17,000 --> 00:04:21,000
+Hazır buradayken, yeni dokuma çerçeveleri yapmak için
+
+73
+00:04:21,000 --> 00:04:25,000
+bu uzun parçalardan birkaçını seçmek istiyorum;
+
+74
+00:04:25,000 --> 00:04:28,000
+tüm artıklar ise süzme teknesinin tabanına gidecek.
+
+75
+00:04:28,000 --> 00:04:30,000
+Dört dokuma çerçevesi daha hazır oldu;
+
+76
+00:04:30,000 --> 00:04:36,000
+bunların sabunla ilgisi yok ama
+
+77
+00:04:36,000 --> 00:04:38,000
+neden aynı anda iki iş birden yapmayalım ki?
+
+78
+00:04:38,000 --> 00:04:43,000
+Teknenin tabanında artık kalın bir dal örgüsü var
+
+79
+00:04:43,000 --> 00:04:45,000
+ve alt kısımda tapayı görebiliyorsunuz.
+
+80
+00:04:45,000 --> 00:04:50,000
+Küllerin burayı tıkamasını önlemek istiyorum,
+
+81
+00:04:50,000 --> 00:04:55,000
+bu yüzden elimdeki odun talaşlarını değerlendirip
+
+82
+00:04:55,000 --> 00:04:58,000
+üzerine kıvırcık talaşlardan bir katman sereceğim.
+
+83
+00:04:58,000 --> 00:05:02,000
+Saman da aynı şekilde işe yarardı ama elimde yok;
+
+84
+00:05:02,000 --> 00:05:06,000
+bu odun yünü yaklaşık 2-3 cm kalınlığında
+
+85
+00:05:06,000 --> 00:05:11,000
+samanın yerini tutacak.
+
+86
+00:05:11,000 --> 00:05:15,000
+Sıvının damlamasını engellemek istemiyorum ama
+
+87
+00:05:15,000 --> 00:05:18,000
+deliğin çok fazla tıkanmasını da önlemeliyim.
+
+88
+00:05:18,000 --> 00:05:22,000
+Şimdi külleri koyma zamanı.
+
+89
+00:05:22,000 --> 00:05:25,000
+Birkaç yıl önce buraya taşındığımızda
+
+90
+00:05:25,000 --> 00:05:30,000
+yanımızda kocaman bir varil kül getirmiştik.
+
+91
+00:05:30,000 --> 00:05:33,000
+O zamandan beri dışarıdaydılar ama üstleri kapalıydı,
+
+92
+00:05:33,000 --> 00:05:37,000
+o yüzden iyi durumda olmalılar. Bugün onları kullanacağız.
+
+93
+00:05:37,000 --> 00:05:43,000
+Daha önce odun külünden kül suyu yapmayı denediğimde
+
+94
+00:05:43,000 --> 00:05:45,000
+iyi bir sonuç almak için çok fazla kül gerektiğini gördüm.
+
+95
+00:05:48,000 --> 00:05:56,000
+Şöyle bir iki kürek almak gerçekten yeterli olmuyor.
+
+96
+00:05:56,000 --> 00:06:04,000
+Gerçekten büyük bir hacimde kül kullanmanız gerekiyor.
+
+97
+00:06:04,000 --> 00:06:07,000
+Bu tekneyi ağzına kadar dolduracağım.
+
+98
+00:06:11,000 --> 00:06:16,000
+Aktarırken çok fazla kül tozu solumamaya dikkat edin.
+
+99
+00:06:16,000 --> 00:06:21,000
+Bunun kalitesinin nasıl olduğunu merak ediyorum;
+
+100
+00:06:21,000 --> 00:06:24,000
+dediğim gibi bu küller bizimle taşındı
+
+101
+00:06:24,000 --> 00:06:27,000
+ve kesinlikle iyice dinlenmiş durumdalar.
+
+102
+00:06:27,000 --> 00:06:35,000
+Korunaklı oldukları için iyi olmamaları için sebep yok.
+
+103
+00:06:35,000 --> 00:06:41,000
+Sanırım varilin dibine yakın olanlar en iyileridir.
+
+104
+00:06:57,000 --> 00:07:02,000
+Bunlar evdeki bir odun sobasından çıktı;
+
+105
+00:07:02,000 --> 00:07:09,000
+çoğunlukla meşe, dişbudak, kayın, huş
+
+106
+00:07:09,000 --> 00:07:13,000
+belki biraz iğne yapraklı ağaç artıkları,
+
+107
+00:07:13,000 --> 00:07:17,000
+ama genellikle Britanya sert ağaçları yakılmıştır.
+
+108
+00:07:20,000 --> 00:07:23,000
+Miktar tam kararında görünüyor.
+
+109
+00:07:23,000 --> 00:07:27,000
+Kül stokumun neredeyse tamamını kullanacağım, bu harika.
+
+110
+00:07:35,000 --> 00:07:37,000
+Külleri en tepeye kadar doldurup
+
+111
+00:07:37,000 --> 00:07:40,000
+ortasında küçük bir çukur açacağım.
+
+112
+00:07:40,000 --> 00:07:43,000
+Sonra da su eklemeye başlayacağız.
+
+113
+00:07:43,000 --> 00:07:47,000
+İşte o tapanın gerçekten tutup tutmayacağını
+
+114
+00:07:47,000 --> 00:07:49,000
+göreceğimiz an geldi.
+
+115
+00:07:49,000 --> 00:07:54,000
+Çok fazla suya ihtiyacımız olacak;
+
+116
+00:07:54,000 --> 00:07:57,000
+burada büyük bir yağmur suyu depom var.
+
+117
+00:07:57,000 --> 00:08:00,000
+Bu deneyde yağmur suyu kullanacağız.
+
+118
+00:08:00,000 --> 00:08:03,000
+Kül suyunu yarına kadar akıtmayacağım ama
+
+119
+00:08:03,000 --> 00:08:07,000
+sızdırmasına karşı altına bir kap koymak iyi bir fikir.
+
+120
+00:08:07,000 --> 00:08:13,000
+Kullandığınız hiçbir şeyin alüminyum olmamasına dikkat edin,
+
+121
+00:08:13,000 --> 00:08:17,000
+çünkü kül suyu güçlü bir alkalidir ve alüminyumu çözer.
+
+122
+00:08:17,000 --> 00:08:21,000
+Küllerim hazır, ortada bir çukur açtım. Başlıyoruz.
+
+123
+00:08:29,000 --> 00:08:35,000
+Birkaç sulama kabı dolusu gerekecek, acele etmeyeceğiz.
+
+124
+00:08:37,000 --> 00:08:40,000
+Yavaşça süzülmesine izin vereceğiz ve daha fazla
+
+125
+00:08:40,000 --> 00:08:44,000
+su çekmeyene kadar üstten eklemeye devam edeceğim.
+
+126
+00:08:44,000 --> 00:08:51,000
+Su yerleşirken bir sürü fokurdama, guruldama oluyor
+
+127
+00:08:51,000 --> 00:08:55,000
+ve yüzeye bazı maddeler çıkıyor.
+
+128
+00:08:55,000 --> 00:09:01,000
+Küçük odun katranı kabarcıkları alkali çözeltide çözünüyor.
+
+129
+00:09:01,000 --> 00:09:06,000
+Filtre katmanını bozmadığınız sürece etrafını karıştırıp
+
+130
+00:09:06,000 --> 00:09:15,000
+su çekmeyene kadar eklemeye devam edebilirsiniz.
+
+131
+00:09:18,000 --> 00:09:24,000
+Şu ana kadar iki sulama kabı oldu, bir tane daha ekleyelim.
+
+132
+00:09:24,000 --> 00:09:31,000
+Bunun gerçekten cadı kazanı gibi bir havası var, harika!
+
+133
+00:09:31,000 --> 00:09:37,000
+Bunlar sadece su küllerin arasından sızarken
+
+134
+00:09:37,000 --> 00:09:41,000
+açığa çıkan hava cepleri; dramatik bir şey yok.
+
+135
+00:09:41,000 --> 00:09:48,000
+Ama küller süzüldükçe sıvı giderek daha alkali oluyor.
+
+136
+00:09:48,000 --> 00:09:54,000
+Şu an içinde üç buçuk sulama kabı, yani 3,5 galon su var.
+
+137
+00:09:54,000 --> 00:09:59,000
+Biraz daha alacaktır ama gidip yemek yiyeceğim, çöksün.
+
+138
+00:09:59,000 --> 00:10:03,000
+Bu arada sızdırıp sızdırmadığını da kontrol etmiş olurum.
+
+139
+00:10:03,000 --> 00:10:06,000
+Umarım sızdırmaz; arada bir damla sorun değil ama çok olmasın.
+
+140
+00:10:08,000 --> 00:10:12,000
+Sonra gece boyunca beklemeye hazır olup olmadığına bakarız.
+
+141
+00:10:12,000 --> 00:10:16,000
+Kimse parmağını sokmasın diye kapağını kapatıyorum; gerçi
+
+142
+00:10:16,000 --> 00:10:21,000
+ben, annem ve kedilerden başkası yok. Yemek vakti!
+
+143
+00:10:21,000 --> 00:10:26,000
+Yarım saat sonra durum böyle; hâlâ çökmeye devam ediyor.
+
+144
+00:10:26,000 --> 00:10:30,000
+Sadece yarım saatte içeride pek kimyasal aktivite
+
+145
+00:10:30,000 --> 00:10:32,000
+olup olmadığını merak ediyorum.
+
+146
+00:10:32,000 --> 00:10:38,000
+Elimde evrensel indikatör kağıtları var. Önce yağmur suyunu
+
+147
+00:10:38,000 --> 00:10:42,000
+test edeyim, nötr mü diye. Evet, bir değişiklik yok.
+
+148
+00:10:42,000 --> 00:10:47,000
+Henüz çok yüksek bir alkalilik beklemesem de umarım
+
+149
+00:10:47,000 --> 00:10:51,000
+sonuç verir... Evet, şuna bakın! Gayet alkali.
+
+150
+00:10:54,000 --> 00:10:58,000
+pH değerlerini görebilmeniz için şunu ayarlayayım.
+
+151
+00:10:58,000 --> 00:11:06,000
+Bu şimdiden harika ve güçlü bir alkali.
+
+152
+00:11:06,000 --> 00:11:11,000
+Gece boyunca daha da güçleneceğini umuyoruz.
+
+153
+00:11:11,000 --> 00:11:17,000
+Suyu biraz daha tamamlayıp kapağını kapatacağım.
+
+154
+00:11:19,000 --> 00:11:22,000
+Yarın sabah neye dönüştüğüne bakacağız.
+
+155
+00:11:22,000 --> 00:11:26,000
+Ertesi sabah ilk iş biraz gergin dışarı çıktım
+
+156
+00:11:26,000 --> 00:11:30,000
+ama şuna bakın: Sadece minicik bir damlama olmuş, çok memnunum.
+
+157
+00:11:30,000 --> 00:11:35,000
+Yaptığınız her kül suyu partisi farklı çıkma eğilimindedir.
+
+158
+00:11:35,000 --> 00:11:40,000
+Sonradan düşündüm de, o törpüyle açtığım delik
+
+159
+00:11:40,000 --> 00:11:43,000
+kusursuz bir sızdırmazlık sağlamamış olabilir.
+
+160
+00:11:43,000 --> 00:11:47,000
+Gece uyanıp bunu dert edindim ama işe yaramış görünüyor.
+
+161
+00:11:50,000 --> 00:11:54,000
+Dün öğlen kurmuştum, bu yüzden tam 24 saat dolması için
+
+162
+00:11:54,000 --> 00:11:58,000
+birkaç saat daha bekleyip öğleden sonra tahliye edeceğim.
+
+163
+00:12:02,000 --> 00:12:09,000
+Umduğumuz şey, içerideki küllerin potasyum oksit
+
+164
+00:12:09,000 --> 00:12:13,000
+ve hidroksitlerini suya salması. Bu da kimyasal olarak
+
+165
+00:12:13,000 --> 00:12:18,000
+potasyum hidroksite (KOH) çok benzeyen bir sıvı verecek;
+
+166
+00:12:18,000 --> 00:12:23,000
+sabun yapımı için iyi bir baz olacak.
+
+167
+00:12:23,000 --> 00:12:29,000
+Artık 24 saat geçti ve kül suyunu akıtma zamanı.
+
+168
+00:12:29,000 --> 00:12:35,000
+Tek başımayken sağlık ve güvenlikte biraz gevşek olabiliyorum;
+
+169
+00:12:35,000 --> 00:12:39,000
+ders verirken dikkatliyimdir ama kendimde pek değil.
+
+170
+00:12:39,000 --> 00:12:43,000
+Yine de bugün önlem alacağım. Önlüğüm var.
+
+171
+00:12:47,000 --> 00:12:52,000
+Gözlüklerim takılı, yoksa koruyucu gözlük takardım.
+
+172
+00:12:52,000 --> 00:12:58,000
+Ayakkabılarım ayağımda ve eldiven giyeceğim
+
+173
+00:12:58,000 --> 00:13:01,000
+çünkü kül suyu yanlış yerinize gelirse çok yakıcıdır.
+
+174
+00:13:04,000 --> 00:13:09,000
+Tripod sürekli devriliyor; görüntü bozulursa komik bir an sayarız.
+
+175
+00:13:13,000 --> 00:13:16,000
+Tamam, bu tapayı çekelim...
+
+176
+00:13:18,000 --> 00:13:24,000
+Bu da neden dikkatli olmamız gerektiğinin harika bir örneği oldu!
+
+177
+00:13:29,000 --> 00:13:32,000
+Beklediğimden çok daha fazla basınç varmış!
+
+178
+00:14:28,000 --> 00:14:34,000
+Tamam, düzenli bir damlama hızına düştü.
+
+179
+00:14:34,000 --> 00:14:41,000
+Her yere akmadan istediği kadar damlasın.
+
+180
+00:14:41,000 --> 00:14:46,000
+Gidip ellerimi yıkayacağım; kollarıma kül suyu sıçradı.
+
+181
+00:14:46,000 --> 00:14:52,000
+Döndüğümde ilk testi yapıp gücüne bakabiliriz.
+
+182
+00:14:55,000 --> 00:15:01,000
+Ne bekleyeceğimden emin değilim, bu kül çok eskiydi
+
+183
+00:15:01,000 --> 00:15:06,000
+ama her yere sıçraması dışında iyi görünüyor.
+
+184
+00:15:08,000 --> 00:15:14,000
+Evet, hakikat anı. Bakalım elimizde ne var.
+
+185
+00:15:14,000 --> 00:15:19,000
+Önceki gibi indikatör kağıdı kullanabilirim ama
+
+186
+00:15:19,000 --> 00:15:24,000
+bu bize sadece güçlü alkali olup olmadığını söyler.
+
+187
+00:15:24,000 --> 00:15:30,000
+Sabun yapmak için yeterince güçlü mü, anlamak zordur.
+
+188
+00:15:30,000 --> 00:15:38,000
+Geleneksel testlerden biri içine yumurta atmaktır.
+
+189
+00:15:41,000 --> 00:15:45,000
+Bu bizim kül suyumuz; bulanık, dinlenmesi gerekiyor.
+
+190
+00:15:49,000 --> 00:15:54,000
+Bu da içinde biraz sönmüş kireç olan başka bir parti.
+
+191
+00:15:54,000 --> 00:16:00,000
+Bakalım bu yumurtayı yüzdürecek kadar güçlü mü?
+
+192
+00:16:04,000 --> 00:16:11,000
+Bu da kontrol için sade suyumuz. Ve yumurtalarımız.
+
+193
+00:16:11,000 --> 00:16:17,000
+Taze bir yumurtayı suya koyarsanız batar.
+
+194
+00:16:17,000 --> 00:16:23,000
+Bu yumurtanın tazeliğini kontrol etmenin bilinen bir yoludur.
+
+195
+00:16:27,000 --> 00:16:35,000
+Aynı yumurtayı alıp kireçli kül suyuna koyalım.
+
+196
+00:16:38,000 --> 00:16:43,000
+Görüyor musunuz? Gerçekten çok güzel yüzüyor!
+
+197
+00:16:43,000 --> 00:16:48,000
+Üstte madeni para kadar bir kısım dışarıda kalıyor.
+
+198
+00:16:54,000 --> 00:16:58,000
+Bizimkini henüz denemedim, nasıl olacak bilmiyorum.
+
+199
+00:17:00,000 --> 00:17:06,000
+Karışıklık olmasın diye yumurtayı temiz suda duruluyorum.
+
+200
+00:17:06,000 --> 00:17:10,000
+Ne dersiniz, yeterince güçlü mü yoksa çok mu zayıf?
+
+201
+00:17:15,000 --> 00:17:21,000
+Oh, biraz batıyor... Çıkacak mı? Sanki düşünüyor gibi...
+
+202
+00:17:33,000 --> 00:17:37,000
+Yok, büyük ölçüde battı. Daha güçlü olmasını ummuştum.
+
+203
+00:17:37,000 --> 00:17:41,000
+Yine de tam dibe oturmadı, biraz daha gücü var.
+
+204
+00:17:45,000 --> 00:17:51,000
+Henüz sabun yapım kıvamında değil ama
+
+205
+00:17:51,000 --> 00:17:55,000
+kesinlikle sade sudan daha güçlü.
+
+206
+00:17:55,000 --> 00:18:01,000
+Sorun değil, neler olup bittiğini anlamama yarayacak.
+
+207
+00:18:06,000 --> 00:18:12,000
+Işığa karşı bakarsanız dibe tam oturmadığını görebilirsiniz.
+
+208
+00:18:19,000 --> 00:18:26,000
+Diğer testler biraz daha riskli; evde yapmanızı önermem.
+
+209
+00:18:32,000 --> 00:18:37,000
+İlk olarak parmaklarımda nasıl hissettirdiğine bakacağım.
+
+210
+00:18:37,000 --> 00:18:42,000
+Güçlü kül suyu yağı hemen çözdüğü için sabunsu hissettirir.
+
+211
+00:18:42,000 --> 00:18:48,000
+Evet, hafif sabunsu hissediliyor.
+
+212
+00:18:48,000 --> 00:18:53,000
+Diğer test ise tadına bakmak; çok dikkatli olmalısınız.
+
+213
+00:18:56,000 --> 00:19:01,000
+Gücünü bilmediğim ham kül suyunda hep temkinliyimdir.
+
+214
+00:19:03,000 --> 00:19:10,000
+Yıllar önce zayıf sanıp parmağımla dilime sürdüm
+
+215
+00:19:16,000 --> 00:19:22,000
+ve neredeyse dilim kopacaktı! Zor yoldan öğrendim.
+
+216
+00:19:27,000 --> 00:19:33,000
+Parmağıma bir damla alıp sadece iz kalacak şekilde yayıyorum
+
+217
+00:19:39,000 --> 00:19:41,000
+ve dilimin en ucuna dokunduruyorum.
+
+218
+00:19:48,000 --> 00:19:52,000
+Evet, yakıyor! Oldukça güçlü bir alkali.
+
+219
+00:19:52,000 --> 00:19:59,000
+Dilinizi büzüştürüyor, asit ve alkalilere çok hassastır.
+
+220
+00:20:07,000 --> 00:20:12,000
+Güçlü ama henüz tam sabun yapım kıvamında değil.
+
+221
+00:20:12,000 --> 00:20:19,000
+Yüksek lisans deneylerim ve bu video serisi için mükemmel.
+
+222
+00:20:24,000 --> 00:20:28,000
+Başlangıç için biraz daha zayıf kül suyu istiyordum zaten.
+
+223
+00:20:30,000 --> 00:20:37,000
+Damlaması bitince parçacıkların çökmesi için damacanalara alacağım.
+
+224
+00:20:49,000 --> 00:20:54,000
+Dinlenen kül suyuyla çok daha temiz ve kaliteli sabun yapılır.
+
+225
+00:21:05,000 --> 00:21:12,000
+Sabun yapmaya sıra geldiğinde bu suyu kaynatıp buharlaştırarak
+
+226
+00:21:12,000 --> 00:21:22,000
+yumurtayı yüzdürecek kıvama gelene kadar yoğunlaştıracağım.
+
+227
+00:21:30,000 --> 00:21:38,000
+Özetlersek; büyükçe bir tekne dolusu kül gerekir, birkaç kaşık yetmez.
+
+228
+00:21:41,000 --> 00:21:48,000
+Sert ağaç külleri mükemmeldir. Deniz kıyısı bitkileri farklı bir konu.
+
+229
+00:22:00,000 --> 00:22:05,000
+Üzerini suyla doldurun, 24 saat bekletin ve dikkatlice süzün.
+
+230
+00:22:08,000 --> 00:22:15,000
+Benim hatama düşmeyin. Sonra yumurta testiyle gücüne bakın.
+
+231
+00:22:21,000 --> 00:22:30,000
+Kül suyu, yağlar ve tarihsel sabunlar üzerine koca bir seri gelecek.
+
+232
+00:22:33,000 --> 00:22:42,000
+Ayrıca sabunun ilk keşfine dair araştırmamı da paylaşacağım.
+
+233
+00:22:47,000 --> 00:22:53,000
+Şimdilik veda ediyorum; birkaç hafta içinde
+
+234
+00:22:53,000 --> 00:22:58,000
+bir sonraki bölümle görüşmek üzere. Hoşça kalın!

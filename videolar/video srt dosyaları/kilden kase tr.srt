@@ -1,0 +1,1343 @@
+1
+00:00:01,760 --> 00:00:04,240
+merhaba, hurda zanaata hoş geldiniz bu
+
+2
+00:00:04,240 --> 00:00:06,240
+kil, dünyanın her yerinde doğal
+
+3
+00:00:06,240 --> 00:00:07,919
+olarak oluşur ve yaygın olarak toprakta
+
+4
+00:00:07,919 --> 00:00:10,240
+ve bunun gibi yığınlarda bulunabilir,
+
+5
+00:00:10,240 --> 00:00:11,840
+bu kil atölyemin arkasındaki topraktan
+
+6
+00:00:11,840 --> 00:00:13,679
+geliyor ve bu seriye önceki girişimde
+
+7
+00:00:13,679 --> 00:00:15,519
+prototip motor teknoloji furge'im için özel tuğlalar
+
+8
+00:00:15,519 --> 00:00:17,119
+yapmak üzere onu kamp ateşinde
+
+9
+00:00:17,119 --> 00:00:19,520
+nasıl ateşleyeceğimi gösterdim, yemimi daha
+
+10
+00:00:19,520 --> 00:00:21,439
+iyi hale getirecek birçok fikrim var ama
+
+11
+00:00:21,439 --> 00:00:23,359
+bunu yapmak için önce kilimi daha
+
+12
+00:00:23,359 --> 00:00:25,199
+ince hale getirebilmek için arındırmam gerekecek
+
+13
+00:00:25,199 --> 00:00:27,279
+ve basit tuğlalardan daha karmaşık
+
+14
+00:00:27,279 --> 00:00:28,720
+tasarımlar
+
+15
+00:00:28,720 --> 00:00:30,480
+var ama bir kez
+
+16
+00:00:30,480 --> 00:00:32,320
+saflaştırılsa bile büyük bir sorun var
+
+17
+00:00:32,320 --> 00:00:33,840
+burada sahip olduğum kilin her çeşitte çömlek
+
+18
+00:00:33,840 --> 00:00:35,680
+yapmaya uygun olmama ihtimali yüksek.
+
+19
+00:00:35,680 --> 00:00:37,840
+doğal kil birikintisi farklıdır,
+
+20
+00:00:37,840 --> 00:00:39,520
+bazıları çok ince çömlekler yapabilirken
+
+21
+00:00:39,520 --> 00:00:41,680
+diğerleri herhangi bir şeyin çoğunu sağlamlaştıramayacak kadar
+
+22
+00:00:41,680 --> 00:00:43,840
+yumuşak veya zayıftır, en azından
+
+23
+00:00:43,840 --> 00:00:45,760
+baş ağrısı olmadan, çok daha
+
+24
+00:00:45,760 --> 00:00:47,520
+deneyimli vahşilerden aldığım tavsiye
+
+25
+00:00:47,520 --> 00:00:49,360
+benden daha kil çömlekçileri, eğer bir
+
+26
+00:00:49,360 --> 00:00:51,920
+kil kaynağı uygun değilse, onu
+
+27
+00:00:51,920 --> 00:00:54,320
+terk etmeli ve başka bir tane aramalısın,
+
+28
+00:00:54,320 --> 00:00:56,320
+sorun şu ki şu anda hemen
+
+29
+00:00:56,320 --> 00:00:58,320
+hemen sadece buna erişimim var, bu
+
+30
+00:00:58,320 --> 00:00:59,840
+yüzden arkadaşımın tavsiyesini dinlemek istememe rağmen
+
+31
+00:00:59,840 --> 00:01:01,600
+daha iyileri karanlık sanatlara yöneldim ve
+
+32
+00:01:01,600 --> 00:01:03,359
+bin yıl önce bir simyacı
+
+33
+00:01:03,359 --> 00:01:05,519
+tarafından yazılmış bir elyazmasında işe yarayacağını
+
+34
+00:01:05,519 --> 00:01:07,520
+düşündüğüm bir tarif buldum yazar etkili
+
+35
+00:01:07,520 --> 00:01:09,520
+bir simyacı ve Ebubekir
+
+36
+00:01:09,520 --> 00:01:11,920
+Muhammed ibn adında bir doktor
+
+37
+00:01:11,920 --> 00:01:14,400
+MS 800 ila 900
+
+38
+00:01:14,400 --> 00:01:17,520
+yılları arasında bir yerde yaşayan Zachariah al-razi,
+
+39
+00:01:17,520 --> 00:01:19,759
+ölümünden kısa bir süre önce, en sevdiği
+
+40
+00:01:19,759 --> 00:01:21,520
+öğrencilerinden birine ithaf edilmiş bir kitap
+
+41
+00:01:21,520 --> 00:01:24,240
+yazmıştı; kitabın adı Kitabü'l-Asar veya
+
+42
+00:01:24,240 --> 00:01:26,320
+sırlar kitabıydı ve bu kitapta yer alması gerekiyordu.
+
+43
+00:01:26,320 --> 00:01:28,080
+Kitapta simya teknikleri ve süreçleri
+
+44
+00:01:28,080 --> 00:01:30,000
+konusunda bir
+
+45
+00:01:30,000 --> 00:01:31,840
+rehber görevi görüyor, simya ekipmanlarının nasıl yapılacağını
+
+46
+00:01:31,840 --> 00:01:33,920
+ve kullanılacağını anlatıyor, ancak
+
+47
+00:01:33,920 --> 00:01:35,600
+bundan daha fazlası gerçek simyacı
+
+48
+00:01:35,600 --> 00:01:38,000
+tarzında malzemelerin nasıl yapılacağını anlatıyor.
+
+49
+00:01:38,000 --> 00:01:40,240
+bu tarifi sanatçının kili olarak adlandırdığı
+
+50
+00:01:40,240 --> 00:01:42,560
+ekipmanı yapıyor ve diğer tüm
+
+51
+00:01:42,560 --> 00:01:45,280
+killerden üstün olduğunu iddia ediyor. Kendi
+
+52
+00:01:45,280 --> 00:01:46,960
+kili üzerinde kullandığı simyasal dönüşümün
+
+53
+00:01:46,960 --> 00:01:49,040
+benimkini çalışabilir hale getirmeye yeterli
+
+54
+00:01:49,040 --> 00:01:51,600
+olup olmayacağını ve nasıl olacağını merak ediyorum.
+
+55
+00:01:51,600 --> 00:01:53,439
+günümüz çömlekçilerinden öğrendiğim tipik yolla
+
+56
+00:01:53,439 --> 00:01:55,759
+yapılmış kil ile karşılaştırılacak,
+
+57
+00:01:55,759 --> 00:01:57,840
+tıpkı son kazdığımda yaptığım tuğlalarla
+
+58
+00:01:57,840 --> 00:01:59,600
+olduğu gibi, simyacı kili
+
+59
+00:01:59,600 --> 00:02:01,360
+ile karşılaştırmak için kontrol
+
+60
+00:02:01,360 --> 00:02:03,119
+olarak normal kili yaparak başlayacağım
+
+61
+00:02:03,119 --> 00:02:05,680
+killi toprak ve kumlu veya siltli
+
+62
+00:02:05,680 --> 00:02:08,000
+alanlardan kaçınıyorum, ne şans ki
+
+63
+00:02:08,000 --> 00:02:09,520
+toprak biraz nemli olduğunda
+
+64
+00:02:09,520 --> 00:02:12,160
+ikisi arasındaki fark oldukça açıktır
+
+65
+00:02:12,160 --> 00:02:13,840
+kum, uğraşacağımız ana kirliliktir hem
+
+66
+00:02:13,840 --> 00:02:16,080
+kum hem de kil silikattır
+
+67
+00:02:16,080 --> 00:02:18,640
+Mineral silikatlar, metalleri çözme
+
+68
+00:02:18,640 --> 00:02:20,560
+ve silikatların hangi metalle
+
+69
+00:02:20,560 --> 00:02:22,720
+birleştiğine bağlı olarak onlarla
+
+70
+00:02:22,720 --> 00:02:24,640
+kimyasal olarak bir araya gelme konusunda
+
+71
+00:02:24,640 --> 00:02:26,640
+ilginç bir yeteneğe sahiptir;
+
+72
+00:02:26,640 --> 00:02:28,560
+pencere camı yapımında farklı özellikler kazanabilir.
+
+73
+00:02:28,560 --> 00:02:30,400
+Silikat kumunun sodyum ve kalsiyum
+
+74
+00:02:30,400 --> 00:02:33,440
+metali ile birleştirilmesi işlemi ile camlar halinde
+
+75
+00:02:33,440 --> 00:02:35,040
+sertleştirilebilen daha düşük erime noktalı bir
+
+76
+00:02:35,040 --> 00:02:36,480
+malzeme elde
+
+77
+00:02:36,480 --> 00:02:39,040
+edilir. Silikat kumunun kendi başına metali yoktur, oysa
+
+78
+00:02:39,040 --> 00:02:40,480
+kil büyük oranda metaldir.
+
+79
+00:02:40,480 --> 00:02:42,920
+alüminyum ve silikat kombinasyonu alüminosilikat
+
+80
+00:02:42,920 --> 00:02:45,120
+su ile benzersiz bir
+
+81
+00:02:45,120 --> 00:02:47,920
+şekilde etkileşime girer hidratlanabilir veya esasen su ile
+
+82
+00:02:47,920 --> 00:02:50,239
+hidrojen bağı kurabilir, böylece
+
+83
+00:02:50,239 --> 00:02:52,080
+su her bir parçacığın etrafında ince filmler
+
+84
+00:02:52,080 --> 00:02:54,080
+oluşturabilir, bu da aşağıdakilere yol açar:
+
+85
+00:02:54,080 --> 00:02:56,000
+kilin ıslandığında esnek hale gelme
+
+86
+00:02:56,000 --> 00:02:58,159
+yeteneği, su kil parçacıklarını birbirine yapıştırırken
+
+87
+00:02:58,159 --> 00:03:00,239
+sıvı kalır, bu özellik
+
+88
+00:03:00,239 --> 00:03:01,920
+aynı zamanda kili yabancı maddelerden
+
+89
+00:03:01,920 --> 00:03:03,680
+ayırmamıza da olanak tanır, çünkü
+
+90
+00:03:03,680 --> 00:03:05,040
+su ile bu etkileşim, kil
+
+91
+00:03:05,040 --> 00:03:06,480
+kil, büyük miktarlarda suyla
+
+92
+00:03:06,480 --> 00:03:08,640
+karıştırıldığında oldukça stabil bir
+
+93
+00:03:08,640 --> 00:03:12,239
+süspansiyon oluşturacaktır ve kum gibi
+
+94
+00:03:12,239 --> 00:03:14,239
+batmayacaktır, kil suya iyice
+
+95
+00:03:14,239 --> 00:03:16,159
+karıştırıldığında, tüm kum ve alüvyonun çökelmesi
+
+96
+00:03:16,159 --> 00:03:17,840
+için 15 dakika bekliyorum ve sonra
+
+97
+00:03:17,840 --> 00:03:19,519
+kil süspansiyonunu boşaltın veya dikkatli
+
+98
+00:03:19,519 --> 00:03:21,599
+bir şekilde başka bir kaba
+
+99
+00:03:21,599 --> 00:03:23,519
+dökün, altta siltli kum çamurunu geride
+
+100
+00:03:23,519 --> 00:03:25,440
+bırakın çünkü kil aslında suda
+
+101
+00:03:25,440 --> 00:03:27,360
+çözünmez ve sadece içinde asılı halde
+
+102
+00:03:27,360 --> 00:03:29,840
+bulunursa, yerçekimi yine de neden olacaktır.
+
+103
+00:03:29,840 --> 00:03:32,000
+zamanla çöker, bu yüzden süzme
+
+104
+00:03:32,000 --> 00:03:33,440
+işlemimde yeterince alüvyonu giderdiğimi
+
+105
+00:03:33,440 --> 00:03:35,680
+hissettikten sonra yerçekiminin tüm
+
+106
+00:03:35,680 --> 00:03:37,120
+kili dibe çekmesini beklemem gerekiyor,
+
+107
+00:03:37,120 --> 00:03:39,440
+net
+
+108
+00:03:40,239 --> 00:03:41,920
+bir sınır etkisi görebilirsiniz
+
+109
+00:03:41,920 --> 00:03:43,280
+parmak ucumun altında daha konsantre bir
+
+110
+00:03:43,280 --> 00:03:45,120
+kil süspansiyonu ile üstten
+
+111
+00:03:45,120 --> 00:03:47,360
+su alıyorum bir süre sonra
+
+112
+00:03:47,360 --> 00:03:48,879
+bu kovayı boşaltıyorum ve temiz suyu
+
+113
+00:03:48,879 --> 00:03:50,879
+arkamda kalın bir kil çamuru
+
+114
+00:03:50,879 --> 00:03:52,959
+bırakarak boşaltıyorum şimdi çamuru kile kurutmamız gerekiyor
+
+115
+00:03:52,959 --> 00:03:54,400
+Bunun çoğunu kili ince bir
+
+116
+00:03:54,400 --> 00:03:56,159
+tepsiye yayıp tamamen kuruyana ve kaya
+
+117
+00:03:56,159 --> 00:03:58,000
+gibi sertleşene kadar bekleterek
+
+118
+00:03:58,000 --> 00:04:00,000
+yapacağım, ancak bazılarını daha çabuk kullanabilmek için
+
+119
+00:04:00,000 --> 00:04:02,640
+daha dikkatli kuruması için bu
+
+120
+00:04:02,640 --> 00:04:04,879
+bezin üzerine koydum, asabilmek için bezi bağladım
+
+121
+00:04:04,879 --> 00:04:07,120
+Bu nemli kili bir ağaca
+
+122
+00:04:07,120 --> 00:04:09,360
+asan bir ağaç dalından güneş ve rüzgarın nemi
+
+123
+00:04:09,360 --> 00:04:11,760
+çekmesini sağlar bez bir filtre görevi
+
+124
+00:04:11,760 --> 00:04:14,080
+görür ve temiz suyun damlamasını sağlar
+
+125
+00:04:14,080 --> 00:04:16,000
+ancak birbirine yapışan ve biraz
+
+126
+00:04:16,000 --> 00:04:18,239
+dışarı akmayan kil parçacıklarını hapseder
+
+127
+00:04:18,239 --> 00:04:19,840
+bir süre
+
+128
+00:04:19,840 --> 00:04:21,759
+sonra kanın pıhtılaşması gibi, kumaşın
+
+129
+00:04:21,759 --> 00:04:23,759
+içindeki kil biraz sertleşti, onu soktuğumda şeklini
+
+130
+00:04:23,759 --> 00:04:26,080
+nasıl bir süre daha uzun süre koruduğunu
+
+131
+00:04:26,080 --> 00:04:27,919
+ve benim için yeterince
+
+132
+00:04:27,919 --> 00:04:30,639
+katı olduğunu görebileceğiniz gibi, sertleşemeyecek kadar ıslak
+
+133
+00:04:30,639 --> 00:04:32,800
+ancak yüzeyin çok çabuk kurumasını
+
+134
+00:04:32,800 --> 00:04:34,639
+önlemek için bu nemli beze
+
+135
+00:04:34,639 --> 00:04:36,639
+sarılmış elementlerden uzakta, içeride
+
+136
+00:04:36,639 --> 00:04:38,639
+daha düzgün bir şekilde kuruyacaktır.
+
+137
+00:04:38,639 --> 00:04:41,520
+biraz daha sonra nihayet kili işleyebilirim
+
+138
+00:04:41,520 --> 00:04:43,360
+dağılımı eşitlemek için ona ihtiyacım var
+
+139
+00:04:43,360 --> 00:04:45,600
+bunun kama olmadığını not etmek önemlidir
+
+140
+00:04:45,600 --> 00:04:48,240
+kama elle kil inşa
+
+141
+00:04:48,240 --> 00:04:50,800
+etmek için kesinlikle gerekli değildir ve
+
+142
+00:04:50,800 --> 00:04:52,960
+yalnızca hızlı bir çömlekçi çarkı
+
+143
+00:04:52,960 --> 00:04:55,040
+kullanmayı düşünüyorsanız gerçekten gereklidir, şimdi
+
+144
+00:04:55,040 --> 00:04:56,800
+öfkeyi eklemek için iyi bir zaman olabilir
+
+145
+00:04:56,800 --> 00:04:58,560
+az miktarda kum veya toprak veya çömlek
+
+146
+00:04:58,560 --> 00:05:00,560
+parçaları gibi, tüm
+
+147
+00:05:00,560 --> 00:05:02,800
+bunları kaldırmış olmamız mantığa
+
+148
+00:05:02,800 --> 00:05:04,800
+aykırı görünebilir, ancak plastik
+
+149
+00:05:04,800 --> 00:05:07,199
+olmayan ortamın bir kısmı
+
+150
+00:05:07,199 --> 00:05:09,120
+kilin çok fazla büzülmesini engelleyecektir.
+
+151
+00:05:09,120 --> 00:05:11,440
+kili esnek hale getiren su kurudukça
+
+152
+00:05:11,440 --> 00:05:13,280
+parçacıklar arasında yer kaplar ve
+
+153
+00:05:13,280 --> 00:05:15,440
+su buharlaştıkça kil bir
+
+154
+00:05:15,440 --> 00:05:17,520
+nevi kendi üzerine çöker ve büzülür,
+
+155
+00:05:17,520 --> 00:05:19,840
+eğer bu çok fazla veya çok
+
+156
+00:05:19,840 --> 00:05:21,600
+hızlı olursa kilin çökmesine neden olabilir.
+
+157
+00:05:21,600 --> 00:05:23,840
+biraz kurudukça çatlar veya parçalanır,
+
+158
+00:05:23,840 --> 00:05:26,639
+sanki yavaş yavaş kendi içine
+
+159
+00:05:26,639 --> 00:05:28,960
+doğru patlıyormuş gibi suyla
+
+160
+00:05:28,960 --> 00:05:31,199
+etkileşime girmeyen maddeler bu
+
+161
+00:05:31,199 --> 00:05:32,639
+şekilde büzülmeyecektir, dolayısıyla
+
+162
+00:05:32,639 --> 00:05:34,800
+bu malzemenin kildeki yüzdesini artırarak,
+
+163
+00:05:34,800 --> 00:05:37,120
+aynı prensip pişirme sırasında yardımcı
+
+164
+00:05:37,120 --> 00:05:39,440
+olur, sıcaklık değişimleriyle birlikte kil genişler
+
+165
+00:05:39,440 --> 00:05:40,639
+ve büzülür. yüksek
+
+166
+00:05:40,639 --> 00:05:43,520
+derecede temperlenmiş kil ısıya oldukça
+
+167
+00:05:43,520 --> 00:05:45,680
+dayanıklıdır ancak daha kırılgandır
+
+168
+00:05:45,680 --> 00:05:48,080
+ve fiziksel olarak daha zayıftır.
+
+169
+00:05:48,080 --> 00:05:49,680
+bununla kilinizde ne kadar çok temper
+
+170
+00:05:49,680 --> 00:05:52,160
+varsa o kadar az işlenebilir
+
+171
+00:05:52,160 --> 00:05:53,440
+ve esnek
+
+172
+00:05:53,440 --> 00:05:55,840
+olur bu nedenle temperi bu kilden
+
+173
+00:05:55,840 --> 00:05:58,240
+dışarıda bıraktım bu da kil
+
+174
+00:05:58,240 --> 00:06:00,720
+topunun muhtemelen ateşlenemeyeceği anlamına gelir ama
+
+175
+00:06:00,720 --> 00:06:02,960
+doğal kilimin en plastik hali hakkında bana iyi
+
+176
+00:06:02,960 --> 00:06:08,080
+bir fikir verecek bu 20 gramlık saf
+
+177
+00:06:08,080 --> 00:06:10,319
+kaldırılmış kil örneği benim kontrolüm
+
+178
+00:06:10,319 --> 00:06:12,800
+olacak ve yaptığım diğer her şeyi bununla
+
+179
+00:06:12,800 --> 00:06:14,800
+karşılaştıracağım bir kilin ne kadar
+
+180
+00:06:14,800 --> 00:06:16,880
+işlenebilir olduğunu anlamak için ortak bir test
+
+181
+00:06:16,880 --> 00:06:19,280
+kaynak küçük bir bobin yapmak ve onu
+
+182
+00:06:19,280 --> 00:06:21,280
+parmağınızın etrafına sarmak, ne kadar çok
+
+183
+00:06:21,280 --> 00:06:23,680
+çatlarsa o kadar az işlenebilir
+
+184
+00:06:23,680 --> 00:06:25,680
+kiliniz bu yöntem mükemmel değil ama
+
+185
+00:06:25,680 --> 00:06:28,080
+iyi bir temel olacaktır onu bir
+
+186
+00:06:28,080 --> 00:06:30,160
+prizmaya sıkıştırıp parmağımın etrafına sarıyorum sonuçlar
+
+187
+00:06:30,160 --> 00:06:32,319
+harika değil, çünkü dış kenar boyunca çok
+
+188
+00:06:32,319 --> 00:06:34,319
+fazla çatlak görebiliyorsunuz, bunun ham
+
+189
+00:06:34,319 --> 00:06:36,319
+topraktan çok daha esnek olduğunu söylüyorlar,
+
+190
+00:06:36,319 --> 00:06:39,120
+dolayısıyla arıtma kesinlikle işe yaradı,
+
+191
+00:06:39,120 --> 00:06:41,280
+ancak bunun uygun kil olarak
+
+192
+00:06:41,280 --> 00:06:43,440
+kabul edilmeyeceğinden oldukça eminim.
+
+193
+00:06:43,440 --> 00:06:48,280
+çoğu çömlekçiye el yapımı
+
+194
+00:06:48,720 --> 00:06:50,800
+çömlekler bundan sonra neye benzeyeceğine dair bir
+
+195
+00:06:50,800 --> 00:06:52,479
+fikir edinmek için aynı kili temperlemeyi denemek
+
+196
+00:06:52,479 --> 00:06:55,039
+istiyorum. iyice yoğurulduktan sonra tercihim olarak
+
+197
+00:06:55,039 --> 00:06:57,199
+öğütülmüş kömür tozu kullanıyorum. iyice
+
+198
+00:06:57,199 --> 00:06:59,039
+yoğrulduktan sonra 20 tane daha ölçtüm.
+
+199
+00:06:59,039 --> 00:07:01,280
+gram ve tahmin edildiği gibi bir test
+
+200
+00:07:01,280 --> 00:07:03,039
+yaptım, saflaştırılmış kilden daha fazla
+
+201
+00:07:03,039 --> 00:07:06,880
+çatlıyor bu rahatsız edici ama
+
+202
+00:07:06,880 --> 00:07:09,360
+bu sonuçlarla tamamen beklenmedik
+
+203
+00:07:09,360 --> 00:07:11,360
+değil, şimdi tüm umutlarımı bana işlenebilir
+
+204
+00:07:11,360 --> 00:07:13,919
+kil vermesi için Alvarez'in kitabına bağlıyorum
+
+205
+00:07:13,919 --> 00:07:17,440
+Projelerime devam edebilmek için simyacının tarifinin
+
+206
+00:07:17,440 --> 00:07:19,280
+ilk kısmı basit ve
+
+207
+00:07:19,280 --> 00:07:20,880
+saflaştırılmış kilimin bir kısmını
+
+208
+00:07:20,880 --> 00:07:23,199
+almamı, kemik kuruyana kadar beklememi ve sonra
+
+209
+00:07:23,199 --> 00:07:25,919
+toz haline getirmemi ve ince
+
+210
+00:07:25,919 --> 00:07:30,199
+bir toz haline getirmemi gerektiriyor.
+
+211
+00:07:30,720 --> 00:07:32,560
+kili çakıl büyüklüğünde parçalara ayırdıktan sonra,
+
+212
+00:07:32,560 --> 00:07:34,560
+saf kil tozundan güzel, ince
+
+213
+00:07:34,560 --> 00:07:36,560
+bir toz elde etmek için krank
+
+214
+00:07:36,560 --> 00:07:39,440
+değirmenimde birkaç kez çalıştırıyorum,
+
+215
+00:07:39,440 --> 00:07:42,160
+şimdi pirinci fazla suyla pişiriyorum,
+
+216
+00:07:42,160 --> 00:07:44,479
+pirincin kendisi yemek için ama su
+
+217
+00:07:44,479 --> 00:07:46,639
+pirinci pişirdikten sonra arta kalan
+
+218
+00:07:46,639 --> 00:07:49,280
+kil için hafta boyunca birkaç kez pirinç yedim
+
+219
+00:07:49,280 --> 00:07:50,879
+ve her seferinde yeterli miktarda
+
+220
+00:07:50,879 --> 00:07:53,360
+su topladığımda suyu topladım elimden gelenin
+
+221
+00:07:53,360 --> 00:07:55,440
+en iyisini yapmaya çalıştıktan sonra kil
+
+222
+00:07:55,440 --> 00:07:57,360
+tozunu nemlendirmek için kullandım
+
+223
+00:07:57,360 --> 00:07:59,280
+suyu iyice ekleyip
+
+224
+00:07:59,280 --> 00:08:01,440
+biraz yoğurun kili bezin altında bir süre
+
+225
+00:08:01,440 --> 00:08:05,199
+bekletin ve nemlendirin, bir
+
+226
+00:08:06,560 --> 00:08:08,479
+süre dinlendirdikten sonra onunla
+
+227
+00:08:08,479 --> 00:08:09,919
+oynamaya başladım ve fark
+
+228
+00:08:09,919 --> 00:08:12,479
+hemen belli oldu.
+
+229
+00:08:12,479 --> 00:08:14,960
+Kil, saf numuneye göre çok daha
+
+230
+00:08:14,960 --> 00:08:17,360
+az yumuşaktı, ellerimde veya çalışma
+
+231
+00:08:17,360 --> 00:08:19,360
+yüzeyinde çalıştığım kadar fazla pislik bırakmıyor,
+
+232
+00:08:19,360 --> 00:08:22,160
+20 gram ölçtüm ve bir bobin
+
+233
+00:08:22,160 --> 00:08:24,560
+testi yaptım ve gerçekten de bırakmadığı
+
+234
+00:08:24,560 --> 00:08:26,720
+sonuç karşısında hayrete düştüm.
+
+235
+00:08:26,720 --> 00:08:29,120
+hiç çatlamadı ve çok daha esnek
+
+236
+00:08:29,120 --> 00:08:31,360
+hissettim biraz pirinç suyunun neler
+
+237
+00:08:31,360 --> 00:08:33,839
+yapabileceği şaşırtıcı bu
+
+238
+00:08:33,839 --> 00:08:36,479
+teknik garip görünebilir ama gerçekten
+
+239
+00:08:36,479 --> 00:08:38,560
+çok zekice burada size göstermek
+
+240
+00:08:38,560 --> 00:08:40,800
+için pirinç suyunu kaynattığım küçük bir klip
+
+241
+00:08:40,800 --> 00:08:43,039
+Bu suyun neden pirinç
+
+242
+00:08:43,039 --> 00:08:45,200
+nişastasındaki nişastaları çözdüğü bir karbonhidrat
+
+243
+00:08:45,200 --> 00:08:47,680
+polimer zinciridir ve pirinç pişerken
+
+244
+00:08:47,680 --> 00:08:49,519
+suda ısıtıldığında bu zincirler nişasta
+
+245
+00:08:49,519 --> 00:08:51,760
+olarak nişasta jelatinleşmesi adı verilen
+
+246
+00:08:51,760 --> 00:08:54,080
+bir süreçte çözülür.
+
+247
+00:08:54,080 --> 00:08:56,880
+moleküller çözülür ve genişler, birbirlerine
+
+248
+00:08:56,880 --> 00:08:58,959
+dolanırlar ve birbirine kenetlenen polimer
+
+249
+00:08:58,959 --> 00:09:01,360
+zincirlerinden oluşan ağlar oluştururlar, bu
+
+250
+00:09:01,360 --> 00:09:03,600
+nedenle sosları koyulaştırmak için un gibi
+
+251
+00:09:03,600 --> 00:09:05,760
+nişastalar kullanılır ve bu kaynatmada
+
+252
+00:09:05,760 --> 00:09:07,680
+nişasta kaynatılarak koyulaştırılmış su kullanılır.
+
+253
+00:09:07,680 --> 00:09:09,600
+Benzersiz desen Çok fazla sos
+
+254
+00:09:09,600 --> 00:09:12,480
+veya jöle yapıyorsanız, muhtemelen kili
+
+255
+00:09:12,480 --> 00:09:14,720
+bu suyla nemlendirerek sonunda
+
+256
+00:09:14,720 --> 00:09:16,320
+serbest kalana kadar tutkal altında
+
+257
+00:09:16,320 --> 00:09:19,120
+sıkışıp kalmış gibi görünen
+
+258
+00:09:19,120 --> 00:09:21,200
+kabarcıkların bu hızlı kaynamasına aşinasınızdır.
+
+259
+00:09:21,200 --> 00:09:23,040
+kil parçacıkları bu
+
+260
+00:09:23,040 --> 00:09:24,800
+nişasta polimerleriyle iç
+
+261
+00:09:24,800 --> 00:09:27,120
+içe geçerek kilin plastisitesini biraz
+
+262
+00:09:27,120 --> 00:09:28,720
+artırır, tıpkı simyacımızın
+
+263
+00:09:28,720 --> 00:09:30,880
+tarifinin bitmediğini söyleyen moleküler
+
+264
+00:09:30,880 --> 00:09:33,519
+seviyede birbirine bağlanması gibi.
+
+265
+00:09:33,519 --> 00:09:35,760
+işte bu güven artışıyla devam ettim
+
+266
+00:09:35,760 --> 00:09:38,160
+bu tarifin bir sonraki kısmı bu
+
+267
+00:09:38,160 --> 00:09:40,240
+kili sertleştirmekle ilgili gibi görünüyor ama
+
+268
+00:09:40,240 --> 00:09:42,560
+biraz bozuk bir sonraki malzemenin
+
+269
+00:09:42,560 --> 00:09:44,320
+öğütülmüş pirinç unu olduğundan oldukça
+
+270
+00:09:44,320 --> 00:09:46,800
+eminim bu yüzden içine biraz pirinç öğüttüm
+
+271
+00:09:46,800 --> 00:09:49,760
+pudranın yanında büyük aziz bir avuç
+
+272
+00:09:49,760 --> 00:09:53,440
+ince kıyılmış hayvan kılı ekle
+
+273
+00:09:53,440 --> 00:09:55,519
+diyor ne yazık ki
+
+274
+00:09:55,519 --> 00:09:57,760
+şu anda çiftlik hayvanım yok bu yüzden
+
+275
+00:09:57,760 --> 00:10:00,000
+saçımı kestirdim ve kendi başımın
+
+276
+00:10:00,000 --> 00:10:02,160
+yanlarından kesilen kırpıntıların bir kısmını ekledim
+
+277
+00:10:02,160 --> 00:10:03,920
+Bu proje üzerinde çalışırken, eğer
+
+278
+00:10:03,920 --> 00:10:05,360
+yeterince biriktirirseniz, kurutucu lifi gibi
+
+279
+00:10:05,360 --> 00:10:07,680
+diğer lifli malzemelerin de
+
+280
+00:10:07,680 --> 00:10:10,000
+işe yarayabileceğini düşündüm, sonunda kıvam
+
+281
+00:10:10,000 --> 00:10:12,560
+istiyor, bu yüzden ince öğütülmüş
+
+282
+00:10:12,560 --> 00:10:15,600
+kömür karışımımdan daha fazlasını kullandım
+
+283
+00:10:15,600 --> 00:10:18,079
+bu karışımı karıştırdım ve kilin
+
+284
+00:10:18,079 --> 00:10:20,079
+içine katladım, işlenmesi biraz zordu, bu
+
+285
+00:10:20,079 --> 00:10:22,079
+yüzden kili biraz daha nemlendirdim ve
+
+286
+00:10:22,079 --> 00:10:23,920
+oldukça tekdüze görünene kadar
+
+287
+00:10:23,920 --> 00:10:26,240
+çalışmaya devam ettim, en zor
+
+288
+00:10:26,240 --> 00:10:28,480
+kısım topaklanmayı seven saçlardı ama
+
+289
+00:10:28,480 --> 00:10:30,720
+eğer albersi'nin iddiaları gerçekten doğruysa
+
+290
+00:10:30,720 --> 00:10:33,839
+buna değer
+
+291
+00:10:34,720 --> 00:10:36,640
+olabilir kilden bir kap yapmayı denedim ve
+
+292
+00:10:36,640 --> 00:10:38,720
+bir kez daha hemen
+
+293
+00:10:38,720 --> 00:10:40,880
+havaya uçtu sanki kilin temperlenmesi
+
+294
+00:10:40,880 --> 00:10:43,279
+onun plastikliğini etkilememiş gibiydi
+
+295
+00:10:43,279 --> 00:10:45,120
+tüm kil çatlamadan her türlü
+
+296
+00:10:45,120 --> 00:10:47,040
+şekilde bükülebilirdi ve onu sıkılaştırmak
+
+297
+00:10:47,040 --> 00:10:49,040
+için harcadığım kısa sürede oldukça
+
+298
+00:10:49,040 --> 00:10:51,519
+aşık oldum, sakladığım orijinal
+
+299
+00:10:51,519 --> 00:10:53,519
+rafine ve temperlenmemiş kilden
+
+300
+00:10:53,519 --> 00:10:55,519
+bir kap daha yaptım
+
+301
+00:10:55,519 --> 00:10:57,680
+sulandırılmış kilin, simyacımın kiline kıyasla
+
+302
+00:10:57,680 --> 00:10:59,839
+oldukça fazla çatlama yaptığını görebilirsiniz,
+
+303
+00:10:59,839 --> 00:11:02,399
+bir başka stres testi
+
+304
+00:11:02,399 --> 00:11:04,720
+de onları kaseler halinde sağlamlaştırmaktır
+
+305
+00:11:04,720 --> 00:11:07,120
+kaseler, kenarlarındaki ağırlıktan dolayı kilin
+
+306
+00:11:07,120 --> 00:11:08,880
+üzerine şaşırtıcı miktarda baskı uygulayabilir
+
+307
+00:11:08,880 --> 00:11:11,360
+simyacı kili operasyonu kusursuz
+
+308
+00:11:11,360 --> 00:11:14,000
+bir şekilde gerçekleştirirken, normal kil
+
+309
+00:11:14,000 --> 00:11:16,079
+gerçekten zayıflığını göstermeye başlarken kenar
+
+310
+00:11:16,079 --> 00:11:18,079
+yarılıyor ve tabanında derin çatlaklar oluşturuyor
+
+311
+00:11:18,079 --> 00:11:20,720
+yine bunun temperlenmemiş saf kil ile bir
+
+312
+00:11:20,720 --> 00:11:23,200
+karşılaştırma olduğunu vurgulamak istiyorum
+
+313
+00:11:23,200 --> 00:11:25,920
+iyi huylu simyacılara
+
+314
+00:11:25,920 --> 00:11:28,560
+karşı, aynı kil yatağından aynı kil
+
+315
+00:11:28,560 --> 00:11:31,200
+toprağıyla yapılan kilin bu simyacı
+
+316
+00:11:31,200 --> 00:11:34,000
+kilinin bu kadar iyi bir şey
+
+317
+00:11:34,000 --> 00:11:36,000
+yapmaya hakkı yok ve bu gerçekten sihir
+
+318
+00:11:36,000 --> 00:11:38,000
+gibi görünüyor, bilgim yok ya da
+
+319
+00:11:38,000 --> 00:11:39,519
+Bunun en iyi kil ile
+
+320
+00:11:39,519 --> 00:11:42,079
+gerçekten rekabetçi olup olmadığını veya hatta
+
+321
+00:11:42,079 --> 00:11:45,040
+vahşi kil çömlekçileriyle karşılaştırıldığında nasıl bir
+
+322
+00:11:45,040 --> 00:11:47,040
+şey olduğunu söyleyecek
+
+323
+00:11:47,040 --> 00:11:48,800
+deneyimim var, ama başladığımdan çok daha
+
+324
+00:11:48,800 --> 00:11:50,800
+iyi, kesinlikle bunu yapacağımı düşünüyorum
+
+325
+00:11:50,800 --> 00:11:52,079
+çömleklerden daha önce yaptığımdan daha
+
+326
+00:11:52,079 --> 00:11:54,320
+büyük ve daha karmaşık tasarımlar
+
+327
+00:11:54,320 --> 00:11:56,560
+oluşturabileceğim, bu da bana birçok olasılık
+
+328
+00:11:56,560 --> 00:11:58,880
+dünyasının kapısını açacak ve eski
+
+329
+00:11:58,880 --> 00:12:00,480
+yem deneylerime devam etmemi sağlayacak
+
+330
+00:12:00,480 --> 00:12:03,040
+bunu izlediğiniz için teşekkürler
+
+331
+00:12:03,040 --> 00:12:04,880
+Yaptığım sadece üçüncü video ve daha
+
+332
+00:12:04,880 --> 00:12:06,959
+fazlasını yapmaya devam etmek istiyorum, eğer bunu
+
+333
+00:12:06,959 --> 00:12:08,399
+beğendiyseniz bu benim için çok şey ifade
+
+334
+00:12:08,399 --> 00:12:10,079
+eder, abone olup bu videoyu
+
+335
+00:12:10,079 --> 00:12:12,240
+arkadaşlarınızla paylaşırsanız tekrar teşekkürler ve
+
+336
+00:12:12,240 --> 00:12:14,399
+hoşçakalın

@@ -1,0 +1,443 @@
+1
+00:00:00,000 --> 00:00:03,000
+Tarih boyunca kendimizi yeniden inşa etme arayışımızda,
+
+2
+00:00:03,000 --> 00:00:07,000
+Demir Çağı'nın eşiğinden henüz geçmeye başladık.
+
+3
+00:00:07,000 --> 00:00:12,000
+Demir, işlenmesi ve kullanışlı aletlere dönüştürülmesi zor bir metal.
+
+4
+00:00:12,000 --> 00:00:16,000
+Ama kökeni demirden daha eskiye dayanan ve bu kanalın başından beri
+
+5
+00:00:16,000 --> 00:00:19,000
+beni en çok zorlayan başka bir malzeme daha var:
+
+6
+00:00:19,000 --> 00:00:22,000
+Cam. İki yıl önce, ham madde arayışlarıyla geçen
+
+7
+00:00:22,000 --> 00:00:26,000
+birçok yolculuğun ve sayısız denemenin ardından,
+
+8
+00:00:26,000 --> 00:00:30,000
+sıfırdan şeffaf cam yapmanın sırrını nihayet çözmüştüm.
+
+9
+00:00:30,000 --> 00:00:34,000
+Bu çoğunlukla doğru teknikleri ve modern aletleri bulma,
+
+10
+00:00:34,000 --> 00:00:38,000
+en etkili kimyasal bileşenleri tedarik etme meselesiydi;
+
+11
+00:00:38,000 --> 00:00:43,000
+ancak yine de elektrikli fırına ve günümüzün modern araçlarına bağımlıydı.
+
+12
+00:00:43,000 --> 00:00:47,000
+Fakat şimdi kanalı sıfırlayıp kapsamını değiştirdiğimiz için
+
+13
+00:00:47,000 --> 00:00:53,000
+bu zorlu malzemenin ilk nasıl keşfedildiğini ve ustalaşıldığını bulma mücadelesi yeniden başlıyor.
+
+14
+00:00:53,000 --> 00:00:58,000
+Öyleyse bu yolculuğa en baştan başlayalım. Kullandığımız her şey
+
+15
+00:00:58,000 --> 00:01:00,000
+8.000 nesillik ortak bir inovasyon ve keşfin ürünü.
+
+16
+00:01:00,000 --> 00:01:05,000
+Peki sıradan bir insan Taş Devri'nden günümüze kadar
+
+17
+00:01:05,000 --> 00:01:08,000
+tüm bunları kendi başına çözebilir mi? Her hafta bu soruyu araştırıyoruz.
+
+18
+00:01:08,000 --> 00:01:12,000
+Ben Andy ve burası "How To Make Everything".
+
+19
+00:01:12,000 --> 00:01:16,000
+Yolculuğun bir sonraki adımını kaçırmamak için abone olup bildirimleri açmayı unutmayın.
+
+20
+00:01:16,000 --> 00:01:20,000
+Ama önce, konu camdan açılmışken, günümüzün sponsoru Warby Parker'dan bahsedelim;
+
+21
+00:01:20,000 --> 00:01:26,000
+camın keşfiyle ortaya çıkan en harika icatlardan biri olan gözlükleri sunuyorlar.
+
+22
+00:01:26,000 --> 00:01:32,000
+Warby Parker; numaralı gözlükler, güneş gözlükleri, göz muayeneleri ve lenslerle hizmet veriyor.
+
+23
+00:01:34,000 --> 00:01:38,000
+Gözlükler numaralı camlar dahil 95 dolardan başlıyor; güneş gözlüğü, progresif ve mavi ışık camları da var.
+
+24
+00:01:40,000 --> 00:01:46,000
+Testleriyle size en uygun çerçeveyi seçmek çok kolay; birkaç soruyu yanıtlamanız yeterli.
+
+25
+00:01:46,000 --> 00:01:52,000
+Uygulamalarında yüzümde denedim ve beş farklı çerçeveyi eve sipariş ettim;
+
+26
+00:01:52,000 --> 00:01:59,000
+arkadaşlarıma gösterip en yakışanı seçtim. Kargo ve iade tamamen ücretsiz.
+
+27
+00:02:04,000 --> 00:02:08,000
+Ekstra dardan ekstra genişe kadar her yüz şekline uygun modelleri var.
+
+28
+00:02:13,000 --> 00:02:18,000
+warbyparker.com/htme adresinden evde beş gözlüğü ücretsiz deneyebilirsiniz.
+
+29
+00:02:21,000 --> 00:02:27,000
+İlk kanıtları yaklaşık 5.000 yıl öncesine dayanan camın uzun bir geçmişi var.
+
+30
+00:02:27,000 --> 00:02:32,000
+Önceki denemelerim çoğunlukla optik olarak şeffaf cam üretmek üzerineydi ama bu çok daha geç bir gelişme.
+
+31
+00:02:32,000 --> 00:02:38,000
+Camın ilk örnekleri çok daha opak ve bulanıktı. İlk hedefimiz bu tür bir malzeme olacak.
+
+32
+00:02:38,000 --> 00:02:44,000
+Camın kökeni muhtemelen seramik veya metal işçiliği sırasında tesadüfen keşfedilmesine dayanıyor.
+
+33
+00:02:44,000 --> 00:02:53,000
+Bazı erken dönem sırlar cam yapımına çok benzer ve seramiklerin dışında camımsı bir tabaka oluşturur; bu da zamanla bağımsız cam yapımına evrilmiş olabilir.
+
+34
+00:02:53,000 --> 00:03:02,000
+Cam aynı zamanda metal üretiminin bir yan ürünüdür; cevherdeki kum gibi safsızlıklar genellikle camsı bir cürufa dönüşebilir.
+
+35
+00:03:02,000 --> 00:03:06,000
+Genel olarak camın iki ana bileşeni vardır: silika kumu ve eritken (flux).
+
+36
+00:03:06,000 --> 00:03:10,000
+Eritken, camın erime sıcaklığını düşürerek kumun daha kolay erimesini ve işlenmesini sağlar.
+
+37
+00:03:10,000 --> 00:03:15,000
+Kumu bulmak nispeten kolaydır ama eritkeni bulmak biraz zor olabilir.
+
+38
+00:03:15,000 --> 00:03:20,000
+Tarihsel bir eritken için Meksika Körfezi'ne gittik ve bu amaçla kullanılan bir bitki aradık.
+
+39
+00:03:20,000 --> 00:03:28,000
+Teksas kıyılarındaki tuz bataklıklarındayız ve "cam otu" (glasswort) veya "tuz otu" (saltwort) denilen bitkiyi arıyoruz.
+
+40
+00:03:28,000 --> 00:03:37,000
+Tuzlu su yakınında yetişir; yaktığınızda külleri sodyum karbonat üretir, biz de bunu cam yapımında eritken olarak kullanırız.
+
+41
+00:03:41,000 --> 00:03:48,000
+Şu an sular çekilmiş durumda, muhtemelen köklerinin gelgitte ıslandığı şu kenar boyunca yetişiyordur.
+
+42
+00:03:54,000 --> 00:04:01,000
+Bu olabilir, en azından çok benziyor. Kullanılabilecek pek çok tuz otu çeşidi var.
+
+43
+00:04:08,000 --> 00:04:16,000
+Yılanlardan endişelenmeli miyiz? Muhtemelen evet; tabelada timsahlar ve zehirli yılanlar yazıyordu, bizim yaptığımızı yapmayın.
+
+44
+00:04:18,000 --> 00:04:25,000
+Tamam, sanırım burada biraz tuz otu var. Yaprakları daha düz ve meyvesi de var.
+
+45
+00:04:25,000 --> 00:04:32,000
+Körü körüne yiyip bizi öldürüp öldürmediğine bakalım. Aynı ortamda yetiştiğine göre büyük ihtimalle işe yarayacaktır.
+
+46
+00:04:32,000 --> 00:04:43,000
+Şu arkadaş kesinlikle cam otu, ya da kızardığı için kırmızı cam otu olarak da bilinen yerel bir türü.
+
+47
+00:04:43,000 --> 00:04:46,000
+Bunları yakmak cam için soda külü elde etmemizi sağlamalı.
+
+48
+00:05:30,000 --> 00:05:35,000
+Bu Andy'nin Teksas'ta topladığı cam otu. Soda külü arıyoruz ve bunları çoktan yaktık.
+
+49
+00:05:35,000 --> 00:05:40,000
+Yaktıktan sonra suda bekletiyoruz, süzüyoruz ve kaynatıyoruz; geriye kalan şey soda külü oluyor.
+
+50
+00:05:45,000 --> 00:05:48,000
+Büyücülük gibi!
+
+51
+00:06:01,000 --> 00:06:08,000
+Su buharlaştığında, camda eritken olarak kullanılabilecek nispeten saf bir soda külü kalmalı.
+
+52
+00:06:08,000 --> 00:06:15,000
+Önceki yolculuğumda şeffaf cam yapmanın anahtarı olan bir diğer faydalı eritken de Kaliforniya'da topladığımız borakstı.
+
+53
+00:06:15,000 --> 00:06:21,000
+Boraksın erime noktası daha da düşüktür, bu da cam üretimini çok daha kolaylaştırır.
+
+54
+00:06:21,000 --> 00:06:28,000
+Tarihsel olarak boraks mevcut olsa da camda kullanımı çok daha sonradır; ama ilk denemelerimde bu bilgiyi avantaj olarak kullanacağım.
+
+55
+00:06:28,000 --> 00:06:34,000
+Önce boraksla başarıya ulaşıp sonra tarihsel olarak daha doğru bir cam yapmaya çalışacağım.
+
+56
+00:06:34,000 --> 00:06:41,000
+Önceki deneylerimde bu üç malzemenin yaklaşık bire bir oranının en iyi sonucu verdiğini gördüm.
+
+57
+00:06:41,000 --> 00:06:49,000
+Malzemeler erimeye hazır. Sıradaki zorluk ideal sıcaklığa, yani yaklaşık 1100 ila 1300 dereceye (2000-2400°F) ulaşmak.
+
+58
+00:06:49,000 --> 00:06:56,000
+İlk demir eritme denememizde kurduğumuz çamur fırın (bloomery) kabaca aynı sıcaklık aralığında çalışıyor.
+
+59
+00:06:56,000 --> 00:07:01,000
+Onu bir cam fırınına dönüştürüp dönüştüremeyeceğimize bakacağız.
+
+60
+00:07:24,000 --> 00:07:32,000
+Demir eritmeden sonra fırını kurtarıp biraz daha fırın tipine çevirdik; içinde kömürlere açılan küçük bir hazne var.
+
+61
+00:07:32,000 --> 00:07:41,000
+Küçük bir potada kum ve soda külü karışımımız var. Külün içine kaçıp camı siyaha boyamaması için ateşin yakınına koyacağız.
+
+62
+00:07:43,000 --> 00:07:50,000
+Çelik kadar sıcak olması gerekmiyor ama oldukça yakın; sanırım 1150 derece (2100°F) her şeyi eritmek için idealdir.
+
+63
+00:07:50,000 --> 00:07:59,000
+Antik çağlarda cam yapımı genelde iki aşamalıydı: önce camı üretmek, sonra şekillendirmek. Şimdi körükle ilk aşamaya başlıyoruz.
+
+64
+00:08:04,000 --> 00:08:08,000
+Bir süredir çalışıyor, içine bakalım.
+
+65
+00:08:13,000 --> 00:08:23,000
+Sanırım kaynaşmış... Kısmen oluşmuş cam var ama potanın yarısı neredeyse eriyip dağılmış, pek iyi değil.
+
+66
+00:08:26,000 --> 00:08:34,000
+Büyük bir potayla tekrar deneyelim. Üstte tutalım ki kömürün doğrudan ısısına maruz kalmasın.
+
+67
+00:08:34,000 --> 00:08:42,000
+Yavaş yavaş ısıtırsak belki tam bir fiyasko olmaz; en kötü ihtimalle alttan biraz cam ayıklarız.
+
+68
+00:08:42,000 --> 00:08:51,000
+Önceki potanın tabanını kül kaçmasın diye kapak gibi kullanıp tekrar ateşleyelim. Umarım devrilmez.
+
+69
+00:09:17,000 --> 00:09:28,000
+Yapışkan, kısmen oluşmuş bir cam; camın öncülü olan sır benzeri bir şey elde etmişiz. Neredeyse parlak bir tezek gibi.
+
+70
+00:09:34,000 --> 00:09:40,000
+Cam ama içinde bir sürü safsızlık var. Yaklaştık ama tam olarak orada değiliz.
+
+71
+00:09:40,000 --> 00:09:50,000
+İlk başarısızlığın sebebi, ısının potalara doğrudan ve dengesiz vurmasıydı; açıkta kalan taraf çatlayıp kırılırken diğer taraf yeterince ısınmadı.
+
+72
+00:09:50,000 --> 00:10:03,000
+Bir sonraki tasarımda, potayı ısının doğrudan üzerinde ama bir miktar mesafeyle konumlandıracağım; aynı bu ızgaralı kubbe fırın çizimi gibi.
+
+73
+00:10:03,000 --> 00:10:07,000
+İçine neden balık koyduklarından emin değilim.
+
+74
+00:10:07,000 --> 00:10:16,000
+Maalesef ikinci ateşlemeden sonra fırın kurtarılamaz hale geldi. Bu yüzden daha dayanıklı yeni bir yapı malzemesi icat etmeye karar verdim: tuğla.
+
+75
+00:10:17,000 --> 00:10:24,000
+Lauren bir kalıp kullanarak kilden 120 adet tuğla yaptı.
+
+76
+00:10:38,000 --> 00:10:41,000
+Çatlamayı önlemek için dışlarına şamot adı verilen öğütülmüş pişmiş kil uygulandı.
+
+77
+00:10:48,000 --> 00:10:50,000
+Ardından beş gün kurumaya bırakıldılar.
+
+78
+00:10:56,000 --> 00:11:06,000
+Tuğlalar biraz yamuk oldu, bu yüzden bıçakla pürüzlü kenarlarını tıraşlıyorum ki üst üste dizdiğimizde daha sıkı kapansın.
+
+79
+00:11:23,000 --> 00:11:28,000
+Şimdi onları pişirme ve fırını inşa etme zamanı.
+
+80
+00:11:28,000 --> 00:11:37,000
+Küçük bir ateş yakıp etrafını çiğ tuğlalarla çevirdim ve ateşi yavaş yavaş daha da büyüttüm.
+
+81
+00:11:51,000 --> 00:11:55,000
+Sonunda üzerini kapatıp gece boyunca yanmaya bıraktım.
+
+82
+00:11:59,000 --> 00:12:08,000
+Sabah birkaç kayıp vermiş olsak da bir yüzü pişmiş tuğlalarımız oldu. Şimdi pişmiş yüzleri dışa gelecek şekilde fırını örüyorum.
+
+83
+00:12:14,000 --> 00:12:20,000
+Harç olarak kum ve kil karışımı kullanarak fırını yavaş yavaş yükseltiyorum.
+
+84
+00:12:29,000 --> 00:12:38,000
+Izgara rafı için, daha önce bronz eritmede kullanmayı düşünüp vazgeçtiğimiz yuvarlak bir rafımız vardı; sonunda işe yaradı.
+
+85
+00:13:03,000 --> 00:13:11,000
+Alt kısımda ateş ve yakıt/hava girişi olan bir hazne, üst kısımda ise potaların duracağı bölüm olacak şekilde fırını kurdum.
+
+86
+00:13:11,000 --> 00:13:17,000
+Tuğlaların iç kısmını da pişirmek için küçük bir ateş yakıp tekrar gece boyunca kapalı bırakacağım.
+
+87
+00:13:36,000 --> 00:13:44,000
+Her şey hazır olduğuna göre tekrar küçük bir ateş yaktım, potaları yerleştirdim ve ısıyı yavaşça yükselttim.
+
+88
+00:14:00,000 --> 00:14:07,000
+Hazne içi yaklaşık 260 derecenin (500°F) altında; potaları ısıtmaya başlamak için harika bir zaman.
+
+89
+00:14:29,000 --> 00:14:36,000
+Fırın kuruldu ve ısındı. Şimdilik sadece odun ateşiyle iki potayı ısıtıyoruz.
+
+90
+00:14:40,000 --> 00:14:51,000
+Yavaş yavaş ısındıkça kapatıp kömüre ve körüklü havaya geçeceğiz, böylece 1100 derece (2000°F) civarına çıkaracağız.
+
+91
+00:14:51,000 --> 00:15:01,000
+En büyük zorluk potaların bu sefer çatlamaması ve yapının çökmemesi; birkaç çatlak var ama yine de deneyeceğiz.
+
+92
+00:15:04,000 --> 00:15:07,000
+Umarım bu sefer potaların içinde hatırı sayılır miktarda cam elde edebiliriz.
+
+93
+00:15:44,000 --> 00:15:54,000
+Evet, tuğladan ikinci fırınımızı tamamladık; birkaç sorun yaşadık ama tuğlalarımız olduğu için artık daha kalıcı ve geliştirilebilir bir yapımız var.
+
+94
+00:15:54,000 --> 00:16:05,000
+Yaparken bazı tasarım hataları fark ettim: Kömür eklemek için daha yukarıda bir delik ve kapatılabilir kapaklar olabilirdi.
+
+95
+00:16:05,000 --> 00:16:13,000
+Farklı yönlerden gelen birden fazla hava üfleme borusu (tüyer) olsaydı maksimum hava akışı sağlayabilirdik.
+
+96
+00:16:16,000 --> 00:16:28,000
+Arka tarafta açılan büyük delikten kömür ve odun eklemek sıcaklığı artırdı ama ısının ve alevlerin kaçmasına da yol açıp verimliliği düşürdü.
+
+97
+00:16:28,000 --> 00:16:35,000
+Dışarı fışkıran dev alevler havalı görünüyor ama pek verimli değil.
+
+98
+00:16:35,000 --> 00:16:43,000
+Asıl zorluk, camı eritecek kadar yüksek ısıya ulaşmak ama bunu potaları çatlatacak kadar hızlı yapmamak.
+
+99
+00:16:46,000 --> 00:16:56,000
+İlk fırında ısı çok hızlı yükselip potayı yok etmişti. Bu sefer ise potaları sağlam tutmayı başardık.
+
+100
+00:17:00,000 --> 00:17:05,000
+Dışarıdan bakınca tam erimemiş gibi duruyorlar ama bazılarında kesinlikle cam oluşumu başlamış.
+
+101
+00:17:07,000 --> 00:17:15,000
+Hatırlatayım, bunlar camın ilk halleri; şeffaf değil, oldukça bulanık ve renkli olacak. Optik şeffaflık çok daha sonra geldi.
+
+102
+00:17:17,000 --> 00:17:24,000
+Hadi bunları döküp nasıl olduklarına bakalım. Kenarlarda ve dipte cam oluşumu başlamış.
+
+103
+00:17:28,000 --> 00:17:37,000
+Bu küçük olan biraz daha yüksek sıcaklığa ulaşmış ve dibinde çok daha fazla camsı madde eriyip birleşmiş.
+
+104
+00:17:37,000 --> 00:17:50,000
+Çıkarması zor ama şu oldukça bulanık cam parçasına bakın! İçinde biraz eritken kalmış olsa da üzerinde çalışılabilir. Kesinlikle başarı sayılır!
+
+105
+00:17:56,000 --> 00:18:05,000
+- Lauren ne yapıyorsun? - Instagram için fotoğraf çekiyorum, bizi Instagram'da takip etmeyi unutmayın!
+
+106
+00:18:10,000 --> 00:18:20,000
+Önümüzdeki en büyük engel kalıcı bir alanımızın olmamasıydı, yaptığımız her şey yok oluyordu. Artık tuğlalarla her seferinde sıfırdan başlamadan ilerleyebiliriz.
+
+107
+00:18:28,000 --> 00:18:38,000
+Cam yapacak sıcaklığa kıl payı ulaştığımıza göre, bir sonraki adımda daha yüksek ve kontrollü ısı sağlayıp cam şekillendirme aletleri yapacağım.
+
+108
+00:18:38,000 --> 00:18:46,000
+Bu ilk adıma katıldığınız için teşekkürler. Bunun gibi zorlu projeleri Patreon destekçilerimiz mümkün kılıyor.
+
+109
+00:18:46,000 --> 00:18:51,000
+Projenin devamını görmek isterseniz destek olmayı düşünebilirsiniz. İzlediğiniz için teşekkürler.
+
+110
+00:18:55,000 --> 00:19:01,000
+Videoyu beğendiyseniz abone olmayı ve diğer içeriklerimize göz atmayı unutmayın.
+
+111
+00:19:01,000 --> 00:19:10,000
+Seriyi sürdürebilmemiz için izleyicilerimizin desteğine güveniyoruz. Patreon'dan destek olabilirsiniz. İzlediğiniz için teşekkürler!

@@ -1,6 +1,14 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
+echo Uzak depo degisiklikleri kontrol ediliyor (git pull --rebase)...
+git pull --rebase
+if errorlevel 1 (
+    echo [HATA] git pull --rebase sirasinda cakisma veya baglanti hatasi olustu.
+    pause
+    exit /b 1
+)
+echo.
 echo Saha El Kitabi yeniden derleniyor...
 echo.
 python build_handbook.py

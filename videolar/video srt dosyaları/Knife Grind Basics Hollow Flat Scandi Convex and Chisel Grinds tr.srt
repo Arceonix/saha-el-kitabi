@@ -1,0 +1,911 @@
+1
+00:00:00,449 --> 00:00:03,636
+Merhaba Walter Sorrels, bıçak yapımcısına daha fazla
+
+2
+00:00:03,660 --> 00:00:07,012
+ipucuyla geri dönüyor. Bugün eziyetlerden bahsediyoruz.
+
+3
+00:00:23,000 --> 00:00:25,559
+Bıçakları, içi boş bilemeleri, düz bilemeleri,
+
+4
+00:00:25,583 --> 00:00:28,412
+yetersiz bilemeleri, farklı türde bıçaklarla
+
+5
+00:00:28,425 --> 00:00:30,664
+sonuçlanan tüm bu farklı bileme
+
+6
+00:00:30,688 --> 00:00:33,412
+stratejilerini bilemenin çeşitli farklı yolları vardır.
+
+7
+00:00:34,049 --> 00:00:37,553
+Geçenlerde bana yazan bir izleyicim vardı ve farklı eziyet
+
+8
+00:00:37,577 --> 00:00:41,412
+türlerinin artıları ve eksileri hakkında değerlendirmeler istiyordu.
+
+9
+00:00:41,799 --> 00:00:45,055
+Bir süre önce bu farklı öğütme türlerinin öğütülmesinin
+
+10
+00:00:45,079 --> 00:00:48,412
+bazı temellerini gösterdiğim bir video yapmıştım.
+
+11
+00:00:48,649 --> 00:00:53,400
+Ama burada yapmaya çalışacağım şey, bu videoyu biraz takip etmek, aynı zamanda farklı
+
+12
+00:00:53,499 --> 00:00:58,400
+öğütme türleri ve bunların artıları ve eksileri hakkında da konuşmak.
+
+13
+00:00:58,849 --> 00:01:02,400
+Bir kullanıcının bakış açısından çok, bıçak üreticisinin bakış açısından daha fazlası.
+
+14
+00:01:02,649 --> 00:01:08,400
+O halde hızlı bir şekilde bıçaklar için bazı temel öğütme yöntemlerinin neler olduğunu anlatayım.
+
+15
+00:01:09,099 --> 00:01:11,137
+Bunları üç genel kategoriye ayırmak isterseniz,
+
+16
+00:01:11,161 --> 00:01:13,412
+içi boş taşlamalar,
+
+17
+00:01:13,413 --> 00:01:16,388
+dışbükey taşlamalar ve farklı türde düz
+
+18
+00:01:16,412 --> 00:01:19,412
+taşlamalardan oluşan bir aileye sahipsiniz.
+
+19
+00:01:20,400 --> 00:01:24,306
+Tipik olarak kesici kenardan omurgaya
+
+20
+00:01:24,330 --> 00:01:28,412
+kadar uzanan temel bir düz taşlama vardır.
+
+21
+00:01:28,749 --> 00:01:32,400
+Tipik olarak bantlı öğütücüde düz bir plaka üzerinde düz bir şekilde öğütülür,
+
+22
+00:01:32,401 --> 00:01:36,400
+ancak aynı zamanda bir eğe veya taş veya başka bir şeyle de yapılabilir.
+
+23
+00:01:36,649 --> 00:01:40,341
+Ayrıca kılıç bileme adı verilen ve
+
+24
+00:01:40,365 --> 00:01:44,412
+omurganın tepesine kadar taşlanmayan bir çeşidi vardır, böylece bıçaktan aşağı
+
+25
+00:01:44,499 --> 00:01:49,400
+doğru uzunlamasına uzanan bir bileme hattına sahip olursunuz.
+
+26
+00:01:51,449 --> 00:01:55,333
+Yine başka bir değişken, kılıç bilemesine
+
+27
+00:01:55,357 --> 00:01:59,400
+benzer, daha da sığ bir eğim olan
+
+28
+00:01:59,401 --> 00:02:06,400
+yetersiz bilemedir, ancak buradaki fark, kılıç bileme ve standart düz
+
+29
+00:02:06,449 --> 00:02:09,765
+bileme ile bıçağın tamamen aşağı inmesi ve
+
+30
+00:02:09,789 --> 00:02:13,412
+en sonunda bıçağın gerçek kesici kenarını
+
+31
+00:02:13,725 --> 00:02:15,400
+oluşturan ikincil bir eğimin olmasıdır.
+
+32
+00:02:15,900 --> 00:02:19,751
+Yetersiz bir bileme ile bıçak gerçekten
+
+33
+00:02:19,775 --> 00:02:23,400
+gider veya eğim kesici kenara kadar uzanır.
+
+34
+00:02:23,401 --> 00:02:26,400
+Bu çok keskin bir bıçak sağlar.
+
+35
+00:02:26,450 --> 00:02:30,216
+Son olarak, bıçağın yalnızca bir yüzeyinde kesilen
+
+36
+00:02:30,240 --> 00:02:34,400
+bir eğim olan keski bileme işlemimiz var.
+
+37
+00:02:34,401 --> 00:02:37,780
+Yine, yetersiz bileme gibi, tipik
+
+38
+00:02:37,804 --> 00:02:41,412
+olarak bıçağın kesici kenarına kadar uzanır.
+
+39
+00:02:42,500 --> 00:02:45,680
+Şimdi, içi boş taşlamalar söz konusu olduğunda, temel olarak
+
+40
+00:02:45,704 --> 00:02:48,412
+tek bir standart oyuk taşlama vardır.
+
+41
+00:02:48,850 --> 00:02:54,400
+İlk önce içi boş taşlamanın avantajı imalat açısındandır.
+
+42
+00:02:54,600 --> 00:02:59,400
+Çatal bıçak endüstrisinin ilk günlerinde bunları büyük tekerlekler üzerinde yapabilirsiniz.
+
+43
+00:02:59,900 --> 00:03:02,983
+19. yüzyılda bantlı taşlama makineleri
+
+44
+00:03:03,007 --> 00:03:06,412
+yerine büyük, büyük döner çarklar kullanılıyordu.
+
+45
+00:03:09,000 --> 00:03:12,717
+elbette bantlı taşlama makineleri yoktu, dolayısıyla döner çarklar
+
+46
+00:03:12,741 --> 00:03:16,412
+oyuk taşlamayı kullanarak bıçak üretmenin doğal bir yoluydu.
+
+47
+00:03:17,000 --> 00:03:20,057
+O dönemde düz taşlama için
+
+48
+00:03:20,081 --> 00:03:23,412
+kullanılan yöntemlere göre süreci hızlandırdı.
+
+49
+00:03:25,600 --> 00:03:29,335
+İçi boş taşlamanın üretim avantajlarının
+
+50
+00:03:29,359 --> 00:03:33,412
+ötesinde, bıçağın kenarını bu yarıçapa getirerek,
+
+51
+00:03:36,550 --> 00:03:40,554
+bıçağın son küçük kenarını çok çok ince hale getirebilirsiniz, bu
+
+52
+00:03:40,578 --> 00:03:44,412
+da keskinliğe ve üstün kesme yeteneğine dönüşür.
+
+53
+00:03:45,000 --> 00:03:48,688
+Bu açıdan oyuk taşlamanın
+
+54
+00:03:48,712 --> 00:03:52,411
+dezavantajı keskinliğin bir bedeli olmasıdır.
+
+55
+00:03:57,500 --> 00:04:01,216
+Kenar çok iyi desteklenmediğinden daha
+
+56
+00:04:01,240 --> 00:04:05,412
+kırılgan, talaşlanması kolay bir kenardır.
+
+57
+00:04:06,600 --> 00:04:10,615
+Av bıçağı olabilecek diğer bıçaklar, keskinliğin önemli olduğu ve gerçekten
+
+58
+00:04:10,639 --> 00:04:14,412
+sağlam bir kesici kenara ihtiyaç duymadığınız yerlerde kullanılacak bıçaklar.
+
+59
+00:04:16,400 --> 00:04:20,011
+Yani dışbükey öğütme, açıkçası, içi boş öğütmenin tam tersidir.
+
+60
+00:04:20,035 --> 00:04:24,412
+Eğimler kesme kenarına doğru ilerledikçe aşağı doğru ilerlerken bir miktar dışarı doğru eğilir.
+
+61
+00:04:27,400 --> 00:04:31,360
+Elbette bu, kenarın çok iyi desteklendiği anlamına gelir ve bu nedenle son
+
+62
+00:04:31,384 --> 00:04:35,412
+derece sağlam olması gereken bıçaklarda dışbükey taşlamalar çok yaygın olarak kullanılır.
+
+63
+00:04:39,650 --> 00:04:43,490
+Yarışma helikopterleri, Japon Katanaları ve diğer örnekler. Dışbükey
+
+64
+00:04:43,514 --> 00:04:47,412
+taşlamanın bir başka özelliği de tipik olarak kesme kenarına kadar taşlanmasıdır.
+
+65
+00:04:54,500 --> 00:04:58,296
+Orada ikinci bir eğim yok. Bunun anlamı, dışbükey taşlamanın geometrisinin
+
+66
+00:04:58,320 --> 00:05:02,412
+başlangıçta çok keskin olmadığı göz önüne alındığında oldukça keskin olmalarıdır.
+
+67
+00:05:03,400 --> 00:05:07,232
+Tamam, böylece çeşitli öğütmelerin küçük bir özetini çıkardık.
+
+68
+00:05:07,256 --> 00:05:11,412
+Eğer böyle söylemek isterseniz, onların üretici yeteneklerine dönelim.
+
+69
+00:05:11,600 --> 00:05:14,555
+Burada yapacağım şey, bu çeşitli öğütme
+
+70
+00:05:14,579 --> 00:05:17,412
+türlerini nasıl öğüttüğüme girmek.
+
+71
+00:05:20,475 --> 00:05:24,445
+Yani buradaki amaç, tüm bu farklı öğütme stillerinin öğütülmesindeki her adımı göstermek
+
+72
+00:05:24,469 --> 00:05:28,412
+değil, farklı öğütme türlerinin öğütülmesi arasındaki bazı nüansları ve farklılıkları göstermektir.
+
+73
+00:05:29,400 --> 00:05:34,200
+Öyleyse öğütmenin temellerini konuşalım. Öncelikle nereye gitmek istediğinize dair net bir fikriniz olsun.
+
+74
+00:05:34,224 --> 00:05:37,412
+Her zaman bir kalem kullanarak eziyetimin merkezini işaretliyorum.
+
+75
+00:05:40,550 --> 00:05:44,332
+Kılıç tipi bir öğütme yapıyorsam, genellikle hedeflediğim eğimin yüksekliğini de işaretliyorum. Bu,
+
+76
+00:05:44,356 --> 00:05:48,412
+taşlama çizgilerini eşit ve kesme kenarına paralel tutmanıza gerçekten yardımcı olur.
+
+77
+00:05:53,500 --> 00:05:57,475
+Her şey işaretlendikten sonra öğütücüye gidiyorum. Sonunda ulaşacağım açıdan daha dik bir açıyla
+
+78
+00:05:57,499 --> 00:06:01,619
+kenar boyunca keserek başlayacağım. Bu, tüm temel düz öğütme çeşitleri için aynı olacaktır.
+
+79
+00:06:02,400 --> 00:06:06,500
+Gerçekten sığ bir taşlama yaptığınız diğer tarafa giderseniz,
+
+80
+00:06:06,524 --> 00:06:10,412
+taşlamanın sizden uzaklaşması ve kenardan çok yukarılara tırmanması kolaydır.
+
+81
+00:06:15,975 --> 00:06:19,657
+Bakın, herhangi bir düz taşlamada yapmak istemeyeceğiniz tek hata burasıdır.
+
+82
+00:06:19,681 --> 00:06:23,881
+Bıçağı tuttuğunuz açı hedeflediğiniz açıyı aşarsa kemeri omurgaya kadar çalıştıracaksınız.
+
+83
+00:06:35,550 --> 00:06:39,488
+Bu, ya omurgadan bir oyuk çıkarabilir ya da temiz bir taşlama çizgisi oluşturma şansınızı mahvedebilir ve potansiyel olarak bıçağın hurdaya çıkmasına neden olabilir.
+
+84
+00:06:39,512 --> 00:06:45,512
+Yani ister omurgaya kadar uzanan klasik düz, ister taraklı, keski, kılıç, her neyse, eğimimi biteceği yerden bir saç tel daha dik başlatmak istiyorum.
+
+85
+00:06:46,400 --> 00:06:50,412
+Oradan, o düzlüğü güzel bulmaya devam edeceğim ve nerede olduğunu nazikçe algılayacağım,
+
+86
+00:06:50,436 --> 00:06:54,412
+ardından başparmağım veya parmaklarımla o eğimi omurgaya doğru ilerletmek için baskı uygulayacağım.
+
+87
+00:07:01,550 --> 00:07:05,463
+Şimdi ricasso veya dalma çizgisinden başlamayı ve gecenin sonuna doğru ilerlemeyi seviyorum. Bu açıya çok dikkat
+
+88
+00:07:05,487 --> 00:07:09,412
+ediyorum ve onu koruyarak uca doğru düzgün ve temiz bir şekilde hareket ediyorum.
+
+89
+00:07:11,400 --> 00:07:15,461
+Bugünkü videonun sponsorluğunun Combat Abrasives tarafından yapıldığını belirtmek için buraya geçeyim.
+
+90
+00:07:15,485 --> 00:07:19,412
+Bunlar, geniş bir kayış yelpazesi sunan, aile tarafından işletilen Amerikalı bir üreticidir.
+
+91
+00:07:21,400 --> 00:07:25,412
+Artık seramik, alüminyum oksit ve zirkonyum dahil pek çok kemerini kullandım.
+
+92
+00:07:25,436 --> 00:07:29,412
+Fiyatlar iyi ve özellikle bıçak yapımı topluluğuna odaklanıyorlar.
+
+93
+00:07:36,400 --> 00:07:40,448
+Temel alüminyum oksit kayışları iyi bir fiyata geliyor ve geçmişte kullandığım bazı ucuz kayışlardan çok daha uzun süre dayanıyor.
+
+94
+00:07:40,472 --> 00:07:45,376
+Beni gerçekten heyecanlandıran bir diğer şey de 4060 ve 120 kum aralığında kaba işlemeye yönelik seramik bantları.
+
+95
+00:07:45,400 --> 00:07:49,288
+Performansları büyük üreticilerle neredeyse yarı fiyatına oldukça
+
+96
+00:07:49,312 --> 00:07:53,412
+rekabetçi. Açıklamadaki bağlantıya tıklayarak çevrimiçi mağazalarına göz atın.
+
+97
+00:07:57,400 --> 00:08:01,364
+Şimdi burada, ince taşlama ve keski taşlama ile ilgili çok önemli bir nokta var.
+
+98
+00:08:01,388 --> 00:08:05,412
+Bıçağı plakaya temas ettirdiğimde, hiçbir zaman önce omurga tarafına temas etmem.
+
+99
+00:08:05,850 --> 00:08:09,703
+Bıçağı tutan kenarı çok nazikçe öpüyorum, sonra bıçağın plakaya
+
+100
+00:08:09,727 --> 00:08:13,412
+düz bir şekilde oturduğunu hissedene kadar tüyü içeri doğru itiyorum.
+
+101
+00:08:20,750 --> 00:08:24,548
+Bu biraz pratik ve hassasiyet gerektirir, ancak ayak kaydırıcısını geri atmayı veya dakika duvarlarını oynamayı öğrenmeye benzemez.
+
+102
+00:08:24,572 --> 00:08:29,692
+Bıçağı oraya çarpmanıza gerek olmadığını ve doğru açıyı bulmayı ummanıza gerek olmadığını anladığınızda, bunu oldukça hızlı bir şekilde yapabilirsiniz.
+
+103
+00:08:35,649 --> 00:08:39,479
+Şimdi omurgaya kadar öğütmek ile kılıçla öğütmek arasındaki farktan bahsedelim. Açıkçası işlevsel açıdan bakıldığında, kılıç
+
+104
+00:08:39,503 --> 00:08:44,183
+bilemesi daha güçlü bir bıçak sağlayacaktır ancak her şey eşit olduğunda daha az iyi kesecektir.
+
+105
+00:08:52,699 --> 00:08:56,523
+Peki öğütmedeki farka ne dersiniz? Düz taşlama daha kolay gibi görünebilir çünkü güzel, düz ve hoş bir taşlama
+
+106
+00:08:56,547 --> 00:09:01,907
+çizgisine sahip olmanıza gerek yoktur. Bu doğru ama bu, omurgaya kadar taşlamanın da tuzaklar olmadığı anlamına gelmiyor.
+
+107
+00:09:05,400 --> 00:09:09,407
+Düz yüzeyleri taşlarken her zaman yaptığım en önemli şey, sonraki taşlamaya hazırlanmaktır. Bununla ne demek
+
+108
+00:09:09,431 --> 00:09:13,471
+istiyorum? Tipik olarak düzlüğü çok ağır bir bantla, örneğin 40 veya 60'lık bir bantla kabaca kabalaştırırsınız.
+
+109
+00:09:25,400 --> 00:09:29,437
+Şimdi seramikleri bu aşamada seviyorum çünkü çok agresifler ve uzun süre dayanıyorlar. Daha sonra daha yüksek kumlu kayışlara geçeceksiniz. Eğer düz bir şekilde damgalamaya gidersen
+
+110
+00:09:29,461 --> 00:09:35,861
+kaba işleme bandınızla son taşlama hattınıza ulaşırsanız, kendinize fazla manevra alanı bırakmamış olursunuz. Bu, daha yüksek kumlu kemerle uğraşmak için kod odasıdır.
+
+111
+00:09:40,599 --> 00:09:44,523
+Tartışma adına diyelim ki burada 400'lük kum kuşağına çıkmayı planlıyoruz. Eğer 40'la buraya kadar
+
+112
+00:09:44,547 --> 00:09:48,907
+gidersek, artık bu çizgiyi hiç hareket ettirmeden geçebileceğim 60, 120, 220 ve 400'üm var.
+
+113
+00:09:59,524 --> 00:10:03,500
+Eğer iyiysen, bu çizgiye oldukça yakın tutabilirsin ama ya biraz karışırsan? Yani, klasik düz taşlamayı omurgaya kadar çalıştırıyorsanız,
+
+114
+00:10:03,524 --> 00:10:09,724
+muhtemelen bu küçük boşluğu bıçağınızın omurgayla buluştuğu yerden alırsınız. Bu hiç iyi değil. Sorunsuz bir şekilde akmasını istiyorsunuz.
+
+115
+00:10:17,400 --> 00:10:21,325
+Yani kaba geçişimde yaptığım şey, en küçük öğütme çizgisini tepede bırakmak. Belki bir inçin 16'sı, birkaç milimetre, ihtiyacın olan tek şey bu.
+
+116
+00:10:21,349 --> 00:10:26,469
+Daha sonra daha yüksek kumlu bantlardan yukarı doğru ilerledikçe, bu çizgiyi aşağı doğru yontabilirim ve sonunda bu duruma gelebilirim.
+
+117
+00:10:39,474 --> 00:10:43,402
+Peki ya kılıç eziyetleri? Burada da aynı prensip işe yaradı. Bileme işlemimi bıçaktan bir inç kadar ilerletmek istediğimi biliyorsam, o zaman kaba işlemeyi bir an önce bırakmam gerekir
+
+118
+00:10:43,426 --> 00:10:50,306
+bundan biraz utangaç. Kaba geçişimi %100 mükemmel yapmaya çalışmıyorum, ancak tam tersine, sonsuza kadar sürecek olan 400 kum ile o çizgiyle sonsuza kadar uğraşmak istemiyorum.
+
+119
+00:10:51,499 --> 00:10:55,460
+Bu yüzden hattı 120'ye kadar kapatmayı düşünüyorum. O zaman, nerede bırakmak istersem, o
+
+120
+00:10:55,484 --> 00:10:59,412
+hattı hiç rahatsız etmeme gerek kalmıyor. Sadece daha yüksek kumlu kayışlarla düzeltiyorum.
+
+121
+00:11:00,449 --> 00:11:04,400
+Tamam, taramalar çok popüler hale geldi, o yüzden kısaca onlardan bahsedelim.
+
+122
+00:11:06,400 --> 00:11:10,469
+Birinci nokta şu. Günün sonunda, kılıç ve düz öğütmeyle tamamen aynı
+
+123
+00:11:10,493 --> 00:11:14,412
+prensipleri kullanan bir tarama yapılır. Sadece bir yakalama var.
+
+124
+00:11:20,400 --> 00:11:24,388
+Kenarı keskinleştirirken çok açgözlü olursanız bu olur. Hortumunuza zaten ısıl işlem uyguladıktan sonra
+
+125
+00:11:24,412 --> 00:11:28,852
+bu şekilde maviye dönerse, öfkelenmiş, kenarı yumuşatmış ve ısıl işleme geri dönmüş olursunuz.
+
+126
+00:11:35,400 --> 00:11:39,370
+Bu arada, scandie taşlamalar hakkında söylediğim her şey keski taşlamalar için de geçerli. Bu son parçayı
+
+127
+00:11:39,394 --> 00:11:43,475
+çıkarmanın zorluğu, çoğu Japon kesicinin bıçaklarını taşlamak için neden büyük, su soğutmalı döner taşlar kullandığını açıklıyor.
+
+128
+00:11:43,499 --> 00:11:47,377
+Ancak neredeyse hiçbir batılı bıçak üreticisi bunlara sahip değil. Peki
+
+129
+00:11:47,401 --> 00:11:51,407
+bunu nasıl aşabilirsiniz? Keşke kolay bir cevap olsaydı ama değil.
+
+130
+00:11:51,408 --> 00:11:54,861
+Her şeyden önce sabırlı olmanız yeterli. Isıl işlemden sonra
+
+131
+00:11:54,885 --> 00:11:58,412
+bu kenarı son küçük parçaya kadar inceltmek zorunda kalacaksınız.
+
+132
+00:11:59,400 --> 00:12:03,522
+Sıfıra kadar taşlanmış bir kenara ısıl işlem uygularsanız, kesici kenarın küçük bir
+
+133
+00:12:03,546 --> 00:12:07,412
+kısmını neredeyse kesinlikle karbondan arındırırsınız ve onu yumuşak ve zayıf bırakırsınız.
+
+134
+00:12:08,400 --> 00:12:12,255
+Peki bu ne anlama geliyor? El taşında mı bitirmek zorundasın? Hayır ama
+
+135
+00:12:12,279 --> 00:12:16,407
+sabırlı olmalı, yavaş gitmeli ve bıçağı su kovanıza batırmaya devam etmelisiniz.
+
+136
+00:12:16,408 --> 00:12:19,860
+Artık harika bir sis sistemim var. İlk aldığımda çok
+
+137
+00:12:19,884 --> 00:12:23,412
+kullandım ama çok dağınık olduğundan her bıçakta kullanmıyorum.
+
+138
+00:12:23,949 --> 00:12:27,195
+Ancak tarayıcılar gibi ince bıçaklar için çok yararlı olabilir.
+
+139
+00:12:27,219 --> 00:12:31,412
+Çok fazla tarama yapıyorsunuz, bu tür bir sistem işinize çok yarayabilir.
+
+140
+00:12:31,849 --> 00:12:34,965
+Bir başka yararlı nokta da, kum ne kadar ince olursa,
+
+141
+00:12:34,989 --> 00:12:38,412
+sürtünme o kadar fazla olur ve o kadar fazla ısı oluşumuyla karşılaşırsınız.
+
+142
+00:12:38,449 --> 00:12:42,314
+Bu nedenle, ısıl işlemden önce 220 veya 320 kuma kadar
+
+143
+00:12:42,338 --> 00:12:46,400
+veya her ne olursa olsun, tarama veya keski taşlama yapılmasını önermiyorum.
+
+144
+00:12:46,401 --> 00:12:50,457
+Isıl işlemden sonra bıçağı nispeten kaba bir kum (örneğin 60)
+
+145
+00:12:50,481 --> 00:12:54,400
+üzerinde sıfıra kadar inceltin, ardından daha yüksek kumlu çanlarınıza dönün.
+
+146
+00:12:54,401 --> 00:12:58,467
+İşte bu sıfır kenarlarla ilgili başka bir sorun daha var.
+
+147
+00:12:58,491 --> 00:13:02,412
+Bıçağı kemere her yerleştirdiğinizde, kesici kenara küçük bir eğim veya oyuk koyarsınız.
+
+148
+00:13:05,400 --> 00:13:09,248
+Nasıl göründüğünü gördün mü? Şimdi bu gerçekten normal düz öğütmelerde bir sorun değil
+
+149
+00:13:09,272 --> 00:13:13,412
+çünkü sonunda hala yeterli etiniz kaldı ve kenarlarınızı yakma konusunda çok fazla endişelenmeden onunla oynayabilirsiniz.
+
+150
+00:13:15,400 --> 00:13:19,342
+Ancak avantajınız sıfıra indiğinde bu potansiyel olarak büyük bir sorundur. Bundan nasıl kaçınırsınız?
+
+151
+00:13:19,366 --> 00:13:23,412
+Tekrar ediyorum, keşke kolay bir cevap olsaydı, ama kısa cevap şu ki, bilmiyorsunuz.
+
+152
+00:13:23,413 --> 00:13:27,487
+Sadece çok ama çok dikkatli olmanız ve altın veya son geçişin bu
+
+153
+00:13:27,511 --> 00:13:31,412
+kenarı güzel ve temiz bir şekilde elde etmek olacağının farkına varmanız gerekir.
+
+154
+00:13:32,599 --> 00:13:36,560
+Bu, son geçişe zaman ayırmanız gerektiği anlamına gelir. Son olarak, eğer değişken
+
+155
+00:13:36,584 --> 00:13:40,412
+hızlı bir öğütücünüz varsa, daha yüksek kumlara döndüğünüzde bu hızı biraz azaltın.
+
+156
+00:13:42,599 --> 00:13:46,440
+Pekala, keski taşlamalarıyla ilgili birkaç not. İlk nokta, keski taşlamanın ya sol
+
+157
+00:13:46,464 --> 00:13:50,412
+elle ya da sağ elle yapılmasıdır. Hangisini hedeflediğinizi bildiğinizden emin olun.
+
+158
+00:13:53,400 --> 00:13:57,317
+Sağ elinizi kullanıyorsanız, bıçağınızla keserken eğimin bıçağınızın sağ tarafında
+
+159
+00:13:57,341 --> 00:14:01,412
+olmasını istersiniz, bu da merdanenin sol tarafından taşlanması gerektiği anlamına gelir.
+
+160
+00:14:05,400 --> 00:14:09,302
+Tamam, şimdi içi boş öğütmelere geçeceğiz. İçi boş öğütmelerin önerebileceği çok şey var ama aynı
+
+161
+00:14:09,326 --> 00:14:13,412
+zamanda birçok sınırlamaları da var. Söylediğimiz gibi diğer öğütmelere göre daha keskin ama daha zayıf olma eğilimindedirler.
+
+162
+00:14:19,549 --> 00:14:23,480
+Ancak üretimle ilgili de bir takım sınırlamalar var, o yüzden hadi bunlara geçelim. İşte ilki. Boşluklu
+
+163
+00:14:23,504 --> 00:14:27,904
+taşlama yaptığınızda, temas çarkınızın veya taşlama çarkınızın yarıçapı ne olursa olsun, sıkışıp kaldığınız yarıçap budur.
+
+164
+00:14:30,574 --> 00:14:34,421
+Şimdi bunun ne önemi var? Çünkü bu yarıçap, hangi boyuttaki
+
+165
+00:14:34,445 --> 00:14:38,412
+bıçağı taşlayabileceğinizi belirler. Geniş bir bıçağı taşlamak için küçük yarıçaplı bir çark kullanılamaz.
+
+166
+00:14:44,149 --> 00:14:47,951
+Eğer denersen, olacak olan budur. Bıçağın tam ortasından yiyeceksin. Veya alternatif olarak,
+
+167
+00:14:47,975 --> 00:14:51,412
+bıçağı çok keskin olmayan çok çok kısa bir eğimle taşlamanız gerekecektir.
+
+168
+00:14:52,249 --> 00:14:55,138
+Yani içi boş taşlamanın ilk kuralı, yapmayı
+
+169
+00:14:55,162 --> 00:14:58,407
+düşündüğünüz taşlama işlemine uygun taşlara ihtiyacınız olmasıdır.
+
+170
+00:14:58,408 --> 00:15:02,388
+Bu küçük çarkı kullanıyor olmam, çok fazla oyuk taşlama
+
+171
+00:15:02,412 --> 00:15:06,412
+yapmadığımı gösteriyor. Eğer öyle olsaydı kesinlikle 12 veya 14 inç olurdum.
+
+172
+00:15:14,449 --> 00:15:18,343
+Yani, ilk nokta, eğer içi boş öğütme fanatiğiyseniz, ön taraftaki öğütücüyü düşünün. Burr King gibi iki çarklı taşlama makinesi,
+
+173
+00:15:18,367 --> 00:15:23,007
+Bader ve KMG gibi üç tekerlekli taşlama makinesine kıyasla doğası gereği daha büyük temaslı çarkları alma kapasitesine sahiptir.
+
+174
+00:15:27,400 --> 00:15:31,350
+Şimdi işin en önemli kısmına geçelim. Düz taşlamalarda olduğu gibi, içi boş bir taşlamanın serbest elle
+
+175
+00:15:31,374 --> 00:15:35,425
+başarılı bir şekilde taşlanması da hissedilir. Düz bir taşlamayla hissetmek istediğiniz şey, bıçağın eğiminin, o plaka üzerinde düz bir şekilde oturma hissidir.
+
+176
+00:15:35,449 --> 00:15:38,842
+Benzer şekilde, bıçağınızın üzerindeki oyukla eşit bir temas
+
+177
+00:15:38,866 --> 00:15:42,412
+hissederek, tekerleğe sıkı bir şekilde oturmak istersiniz.
+
+178
+00:15:46,400 --> 00:15:50,264
+Bu amaçla ilk geçişimde güzel, agresif, hatta oyuk bir taşlama yapmaya çalışıyorum.
+
+179
+00:15:50,288 --> 00:15:54,412
+Eğer biraz düşünürseniz, bıçaklarsanız ve dürterseniz bu tür şeylerin gerçekleşmesini sağlarsınız.
+
+180
+00:15:56,099 --> 00:15:59,075
+O zaman hissedecek hiçbir şey kalmaz, bu sadece büyük bir
+
+181
+00:15:59,099 --> 00:16:02,412
+karmaşadır ve iyi bir iş çıkarmanın neredeyse imkansız olduğunu göreceksiniz.
+
+182
+00:16:03,999 --> 00:16:07,810
+Şimdi düz bileme kısmında bıçağın nereye doğru gittiğini
+
+183
+00:16:07,834 --> 00:16:11,412
+yani eğimlerinizin ne kadar geniş olacağını bilmek istediğinizden bahsetmiştim.
+
+184
+00:16:15,400 --> 00:16:19,406
+Ancak bu, içi boş bir taşlamanın genişliğini keyfi olarak tanımlayabileceğiniz anlamına gelmez. İçi boş
+
+185
+00:16:19,430 --> 00:16:23,670
+taşlama açısının hem tekerleğin yarıçapına hem de çeliğin kalınlığına bağlı olan optimal bir uzunluğu vardır.
+
+186
+00:16:24,499 --> 00:16:28,489
+Eğer çok yükseğe oyuk taşlama yaparsanız, bıçağın kenarı daha kalın olacak ve
+
+187
+00:16:28,513 --> 00:16:32,412
+ilk etapta oyuk taşlama yaparak elde ettiğiniz avantaj boşa gidecektir.
+
+188
+00:16:39,400 --> 00:16:43,456
+Son taşlama dışbükey. Dışbükey bilemenin avantajı, söylediğimiz gibi, size sağlam bir bıçak vermesidir, ancak ikincil bir
+
+189
+00:16:43,480 --> 00:16:48,000
+eğiminiz yoksa ve bilemeyi kenara kadar çalıştırırsanız, yine de iyi kesen bir şey elde edersiniz.
+
+190
+00:16:53,400 --> 00:16:57,346
+Dışbükey taşlamaların dezavantajı hem kullanıcı hem de yapımcı için benzerdir; özellikle
+
+191
+00:16:57,370 --> 00:17:01,412
+tutarlı, temiz bir dışbükey kenarı taşlamak biraz zordur ve bu da keskinleştirmeyi zorlaştırır.
+
+192
+00:17:03,400 --> 00:17:07,466
+İşte bazı ipuçları. İlk olarak, dışbükey bir kenarı ilk kez taşlarken,
+
+193
+00:17:07,490 --> 00:17:11,412
+dışbükey ihtiyacı konusunda endişelenmeyin, ona düz zeminli bir bıçak gibi davranın.
+
+194
+00:17:11,649 --> 00:17:16,400
+İnsanların bir bıçağın dışbükeyliğini abartması olağandışı bir durum değildir.
+
+195
+00:17:22,400 --> 00:17:26,388
+Bu dışbükeyliğin sadece birazına ihtiyacınız var. Bazı insanlar doğrudan kenara kadar tutarlı bir eğri
+
+196
+00:17:26,412 --> 00:17:30,412
+çizerken, diğerleri az çok düzleşir ve ardından kenarın hemen önünde küçük bir dışbükey bölüm bulunur.
+
+197
+00:17:42,799 --> 00:17:46,543
+Kişisel tercih. Yapım perspektifinden bakıldığında zorluk her iki durumda da aynıdır; tutarlılık. Şimdi, tipik fikir, dışbükey kanatların gevşek bir yüzey üzerinde yapıldığıdır.
+
+198
+00:17:46,567 --> 00:17:53,407
+taşlama kurulumu. Bunun gibi. Gevşek taşlamayla ilgili sorun, eğer daha önce denediyseniz, aslında bıçağın üstünden altına kadar tutarlı bir şekilde taşlamamasıdır.
+
+199
+00:17:58,449 --> 00:18:02,428
+Tam kesici kenarda çok sert taşlama eğilimi gösterir ve omurgaya doğru biraz daha az taşlama yapar ve bıçağın
+
+200
+00:18:02,452 --> 00:18:07,492
+ortasında neredeyse hiç taşlama yapmaz. Tutarlı bir kesim istiyorsanız baskıdan geri adım atmanız gerekir ve bu da süreci yavaşlatır.
+
+201
+00:18:09,400 --> 00:18:13,465
+Yani bazı ipuçları. İlk olarak, gevşek bir kayış kurulumunda dışbükey taşlamalar yapmanıza
+
+202
+00:18:13,489 --> 00:18:17,412
+hiç gerek yok. Bunları tekerlek üzerinde yapabilirsiniz. Bazı adamlar tekerleğin üst kısmını kullanacak.
+
+203
+00:18:18,400 --> 00:18:22,469
+Bu en kolayı ama göğsüme bıçak fırlatma
+
+204
+00:18:22,493 --> 00:18:26,412
+ihtimalinden dolayı hoşuma gitmiyor. Böylece tekerleğin altına da gidebilirsiniz.
+
+205
+00:18:31,549 --> 00:18:35,384
+Aynı şekilde düz bir merdane kullanabilirsiniz. Daha önce söylediğim gibi, dışbükey taşlanmış
+
+206
+00:18:35,408 --> 00:18:39,448
+bıçağa, dışbükeyliği düzeltmek istediğiniz noktaya kadar, ilk taşlama için düzmüş gibi davranın.
+
+207
+00:18:43,400 --> 00:18:47,368
+Bu noktada birkaç seçeneğiniz var. Düz plaka üzerinde ileri geri sallayabilirsiniz. Çok kısa bir
+
+208
+00:18:47,392 --> 00:18:51,432
+bıçak yapmadığınız sürece bu konuda iyi şanslar. Bıçakta küçük kanallar kazmak çok kolaydır.
+
+209
+00:18:51,849 --> 00:18:55,598
+Sonunda her şeyi düzeltmeniz gereken bir noktaya ulaşacaksınız.
+
+210
+00:18:55,622 --> 00:18:58,412
+Ve burası gevşek kemer kurulumunun gerçekten güzel olduğu yer.
+
+211
+00:19:11,599 --> 00:19:15,409
+Benim bader'ımın özel bir gevşek kemer düzeni var, ama sen bir tane ayarlayabilir misin? Elbette, kesinlikle. Burada yapabilir misin? Evet. Karar vermek için
+
+212
+00:19:15,433 --> 00:19:21,473
+ayakta durmanızı öneririm, ancak boğaza saplanan bir bıçak göğüse saplanan bir bıçaktan daha da kötü olabilir. Burada yapabilir misin? Evet. Burada? Evet. Tekerleklere çarpmamaya dikkat ederseniz.
+
+213
+00:19:29,400 --> 00:19:33,403
+Bakın her öğütücü farklıdır. Yarı düz, yarı gevşek kurulumlar ve yapabileceğiniz her türlü şeyi alabilirsiniz. Diğer bir nokta da kayışların
+
+214
+00:19:33,427 --> 00:19:38,507
+çeşitli ağırlıklarda mevcut olmasıdır; X ve Y ağırlıkları olarak adlandırılan ağırlıklar daha serttir ve bu nedenle daha eşit basınç uygulama eğilimindedirler.
+
+215
+00:19:48,400 --> 00:19:52,401
+Bu J esnek kayış gibi daha esnek kayışlar, yumuşak dalma çizgileri oluşturmak için mükemmeldir, ancak kenarlara gerçekten sert bir şekilde girme ve
+
+216
+00:19:52,425 --> 00:19:58,465
+bıçağın ortasını neredeyse hiç kesmeme eğilimindedirler. Bu nedenle cephanenizde ne kadar çok kayış varsa, belirli taşlama sorunlarını çözmek o kadar kolay olur.
+
+217
+00:20:02,400 --> 00:20:06,388
+Son bir nokta, eğer her şey başarısız olursa, güzel bir Japon su taşının pek çok farklı şeyi bitirmek için nasıl
+
+218
+00:20:06,412 --> 00:20:11,132
+kullanılabileceğine şaşıracaksınız, örneğin keskin taşlanmış bir bıçağa son bir kenar koymak veya dışbükey bir bıçağı düzleştirmek gibi.
+
+219
+00:20:25,400 --> 00:20:29,409
+Tamam, yani keski bilemesi, yetersiz, kılıç bilemesi, hepsinin yeri var. Bunları deneyin, kullanın ve hangilerinin işinize yaradığını görün. Tamam, bu konuyu tamamlıyor. Umarım bir şeyler çıkarmışsındır
+
+220
+00:20:29,433 --> 00:20:36,673
+bundan. Bilirsiniz, buradaki asıl amaç size tüm bu farklı eziyetlerin her bir nüansını vermek değildi. Elbette bu öğütmelerin hepsini günlük işlerimde kendim kullanmıyorum.
+
+221
+00:20:40,400 --> 00:20:44,315
+Bilirsiniz, buradaki temel fikir size bir tür genel bakış sunmak ve
+
+222
+00:20:44,339 --> 00:20:48,412
+bir eziyetten diğerine geçerken karşılaşabileceğiniz bazı zorluklar hakkında fikir vermektir.
+
+223
+00:20:50,400 --> 00:20:54,388
+İzlediğiniz için teşekkürler arkadaşlar. Bu videodan bir şeyler aldığınızı düşünüyorsanız abone
+
+224
+00:20:54,412 --> 00:20:58,412
+olmayı unutmayın. Ayrıca kanala geri vermenin harika bir yolu için Patreon bağlantısına tıklayın.
+
+225
+00:21:06,449 --> 00:21:10,354
+Ayrıca, açıklamadaki bağlantılardan Instagram, Facebook, Twitter'da bana göz atın. Keskin ve sivri uçlu bir şey istiyorsanız, belki kendinize veya
+
+226
+00:21:10,378 --> 00:21:15,818
+hayatınızdaki havalı insanlardan birine bir hediye istiyorsanız, Tactics Armory web siteme göz atın ve taktik veya açık hava bıçaklarımızdan birini alın.
+
+227
+00:21:22,499 --> 00:21:26,500
+Ve son olarak, amon veya Japon kılıçları yapmayı öğrenmek istiyorsanız, WalterSoralsBlades.com'a göz atın; burada nasıl amon yaptığımın
+
+228
+00:21:26,524 --> 00:21:31,484
+yanı sıra Japon kılıçlarının dövülmesi, montajı, cilalanması ve bağlantı parçalarıyla ilgili videolar bulabilirsiniz. Teşekkürler ve yakında görüşürüz.

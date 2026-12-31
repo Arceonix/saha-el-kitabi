@@ -1,6 +1,15 @@
-# Büyük medya dosyaları ve kaynak belgeler (GitHub Pages boyut sınırı için hariç tutulur)
-videolar/
+# Büyük medya dosyaları ve yerel indirme kayıtları (yalnızca SRT altyazıları ve transkriptler repoya dahil edilir)
+videolar/*
+!videolar/video srt dosyaları/
+!videolar/video transkriptleri/
+videolar/*.mp4
+videolar/*.webm
+videolar/*.mkv
+videolar/*.mov
+videolar/gemini notebook videoları/
 
+# Geçici Word kilit dosyaları
+~$*.docx
 
 # Gizli anahtarlar ve ortam dosyaları
 .env
