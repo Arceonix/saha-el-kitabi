@@ -80,6 +80,47 @@ Birden fazla farklı başlığa ekleme gerekiyorsa birden fazla `[[EKLEME_HEDEF:
 
 TARGET_MARKER_RE = re.compile(r"^\[\[EKLEME_HEDEF:\s*(.+?)\s*\]\]$", re.IGNORECASE)
 
+_LATEX_REPLACEMENTS: list[tuple[str, str]] = [
+    (r"\rightarrow", "→"), (r"\to", "→"), (r"\leftarrow", "←"),
+    (r"\leftrightarrow", "⇌"), (r"\approx", "≈"), (r"\leq", "≤"), (r"\le", "≤"),
+    (r"\geq", "≥"), (r"\ge", "≥"), (r"\times", "×"), (r"\cdot", "·"),
+    (r"\pm", "±"), (r"\degree", "°"), (r"\circ", "°"),
+    (r"\alpha", "α"), (r"\beta", "β"), (r"\gamma", "γ"), (r"\Delta", "Δ"),
+    (r"\epsilon", "ε"), (r"\varepsilon", "ε"), (r"\sigma", "σ"),
+    (r"\lambda", "λ"), (r"\mu", "μ"), (r"\rho", "ρ"), (r"\theta", "θ"),
+]
+_SUP_MAP = str.maketrans("0123456789+-=()", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾")
+_SUB_MAP = str.maketrans("0123456789+-=()", "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎")
+
+
+def _latex_expr_to_unicode(expr: str) -> str:
+    """Tekil $...$ veya $$...$$ içindeki yaygın LaTeX ifadelerini Unicode metne çevirir."""
+    s = expr.strip()
+    s = re.sub(r"\\text\{([^}]*)\}", r"\1", s)
+    s = re.sub(r"\\mathrm\{([^}]*)\}", r"\1", s)
+    for cmd, uni in _LATEX_REPLACEMENTS:
+        s = s.replace(cmd, uni)
+    s = re.sub(r"\^\{([0-9+\-=()]+)\}", lambda m: m.group(1).translate(_SUP_MAP), s)
+    s = re.sub(r"\^([0-9+\-])", lambda m: m.group(1).translate(_SUP_MAP), s)
+    s = re.sub(r"_\{([0-9+\-=()]+)\}", lambda m: m.group(1).translate(_SUB_MAP), s)
+    s = re.sub(r"_([0-9+\-])", lambda m: m.group(1).translate(_SUB_MAP), s)
+    return s.replace("\\", "").strip()
+
+
+def sanitize_latex_formulas(md_text: str) -> tuple[str, int]:
+    """Model çıktısındaki $$...$$ ve tekil $...$ kalıplarını temizleyip Unicode'a çevirir."""
+    count = 0
+
+    def repl(match: re.Match) -> str:
+        nonlocal count
+        count += 1
+        inner = match.group(1)
+        return _latex_expr_to_unicode(inner)
+
+    cleaned = re.sub(r"\$\$(.+?)\$\$", repl, md_text, flags=re.DOTALL)
+    cleaned = re.sub(r"(?<!\$)\$(?!\s)([^$\n]{1,120}?)(?<!\s)\$(?!\$)", repl, cleaned)
+    return cleaned, count
+
 
 def heading_level_from_paragraph(p: Paragraph) -> int | None:
     """Paragrafın başlık seviyesini (1-6) döndürür; başlık değilse None."""
@@ -636,6 +677,10 @@ def main() -> int:
         max_output_tokens=32768,
     )
     print(f"Üretimi tamamlayan model: {used_model}")
+
+    md_addition, cleaned_count = sanitize_latex_formulas(md_addition)
+    if cleaned_count:
+        print(f"[UYARI] Model çıktısında {cleaned_count} adet $...$/LaTeX ifadesi yakalanıp Unicode/düz metne çevrildi.")
 
     placement_log = apply_enrichment_to_docx(doc, md_addition, date_label)
     doc.save(target_path)

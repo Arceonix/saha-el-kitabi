@@ -31,7 +31,6 @@ Dönem Finali: Ateş ve Ocak Tasarım Değerlendirmesi
 Gece Gök Navigasyonu: Polaris ile Enlem Hesabı ve Takımyıldız Referansları
 Güherçile (KNO3) Kaynakları, Azot Döngüsü ve Oluşum Mantığı
 Odun Külü ve Azotlu Topraktan Güherçile Kristalleştirme ve Kav Mantarı Nitratlama
-Doğal Liflerden ve Kumaşlardan Bitkisel Boyama (Kökboya / Ceviz Kabuğu) ve Renk Sabitleme
 Doğada Düğüm Fiziği (Knot Efficiency) ve Yük Dağılımı
 Hayvan Kemik ve Boynuzlarının Yapısal Özellikleri ve Hazırlanması
 Hayvan Kemik ve Boynuzlarının Buharla Yumuşatılıp Şekillendirilmesi (Termoplastik İşleme)

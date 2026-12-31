@@ -483,6 +483,35 @@ def get_image_dimensions(data: bytes) -> tuple[int, int] | None:
     return None
 
 
+def optimize_image_for_html(data: bytes, mime: str, max_width: int = 1024, quality: int = 78) -> tuple[bytes, str, tuple[int, int] | None]:
+    """Derleme sırasında base64 görselleri max 1024px WebP olarak sıkıştırır (orijinal .docx'e dokunmaz)."""
+    if mime == "image/svg+xml":
+        return data, mime, get_image_dimensions(data)
+    try:
+        import io
+        from PIL import Image, ImageOps
+
+        with Image.open(io.BytesIO(data)) as img:
+            img = ImageOps.exif_transpose(img)
+            w, h = img.size
+            if w > max_width:
+                new_h = max(1, int(round(h * (max_width / w))))
+                img = img.resize((max_width, new_h), Image.Resampling.LANCZOS)
+                w, h = img.size
+            if img.mode in ("RGBA", "LA") or (img.mode == "P" and "transparency" in img.info):
+                save_img = img.convert("RGBA")
+            else:
+                save_img = img.convert("RGB")
+            buf = io.BytesIO()
+            save_img.save(buf, format="WEBP", quality=quality, method=4)
+            webp_data = buf.getvalue()
+            if len(webp_data) < len(data):
+                return webp_data, "image/webp", (w, h)
+            return data, mime, (w, h)
+    except Exception:
+        return data, mime, get_image_dimensions(data)
+
+
 def load_embedded_image(zf: zipfile.ZipFile, target: str) -> dict[str, Any] | None:
     clean = target.lstrip("/")
     if not clean.startswith("word/"):
@@ -502,8 +531,8 @@ def load_embedded_image(zf: zipfile.ZipFile, target: str) -> dict[str, Any] | No
             ".bmp": "image/bmp",
             ".svg": "image/svg+xml",
         }.get(ext, "image/png")
+    data, mime, dims = optimize_image_for_html(data, mime)
     b64 = base64.b64encode(data).decode("ascii")
-    dims = get_image_dimensions(data)
     return {
         "uri": f"data:{mime};base64,{b64}",
         "width": dims[0] if dims else None,
@@ -517,7 +546,7 @@ def render_embedded_figure(img_info: dict[str, Any]) -> str:
         dim_attrs = f' width="{img_info["width"]}" height="{img_info["height"]}"'
     return (
         f'<figure class="doc-fig">'
-        f'<img src="{img_info["uri"]}" alt="Belge görseli"{dim_attrs} decoding="async" onclick="openLightbox(this.src)">'
+        f'<img src="{img_info["uri"]}" alt="Belge görseli"{dim_attrs} loading="lazy" decoding="async" onclick="openLightbox(this.src)">'
         f"</figure>"
     )
 
