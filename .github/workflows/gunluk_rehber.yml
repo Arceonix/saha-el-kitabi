@@ -1,0 +1,69 @@
+name: Günlük Otomatik Saha Rehberi
+
+on:
+  schedule:
+    # Her gün 04:00 UTC = 07:00 Türkiye saati (TSİ, UTC+3)
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  uretim:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Python kurulumu
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Bağımlılıkları yükle
+        run: pip install --upgrade pip python-docx google-genai
+
+      - name: ayarlar.json aktiflik kontrolü
+        id: check_active
+        run: |
+          python -c '
+          import json, os, pathlib
+          cfg = json.loads(pathlib.Path("ayarlar.json").read_text(encoding="utf-8"))
+          aktif = bool(cfg.get("aktif", True))
+          print(f"aktif={aktif}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"aktif={str(aktif).lower()}\n")
+          '
+
+      - name: Günlük rehberi üret (.docx)
+        if: steps.check_active.outputs.aktif == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python otomatik_rehber.py
+
+      - name: Saha El Kitabını derle (HTML & PWA)
+        if: steps.check_active.outputs.aktif == 'true'
+        run: python build_handbook.py
+
+      - name: Değişiklikleri commit ve push et
+        if: steps.check_active.outputs.aktif == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -- '*.docx' index.html sw.js konular.json ayarlar.json
+          if ! git check-ignore -q saha_el_kitabi.html; then
+            git add -- saha_el_kitabi.html
+          fi
+
+          if git diff --cached --quiet; then
+            echo "Commit edilecek değişiklik yok."
+            exit 0
+          fi
+
+          BUGUN=$(date -u +%Y-%m-%d)
+          git commit -m "Otomatik günlük rehber güncellemesi ($BUGUN)"
+          git push

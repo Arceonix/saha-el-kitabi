@@ -2,29 +2,33 @@
 # -*- coding: utf-8 -*-
 """
 Tam otonom saha el kitabı rehber üreticisi.
-1. GEMINI_API_KEY ortam değişkenini okur.
-2. Konu başlığını argüman veya kullanıcı girişi olarak alır.
-3. gemini-4-neon (varsayılan, thinking_level=medium) ile teknik, detaylı ve saha
-   kullanımına uygun Türkçe rehber üretir; 503/429 hatalarında sırasıyla
-   gemini-3.8-flash ve gemini-3.5-flash-lite modellerine otomatik düşer.
-4. Başlık, madde, tablolar ve sıfırlanan numaralı listeleri formatlayarak .docx kaydeder.
-5. build_handbook.py çalıştırıp saha_el_kitabi.html ve index.html dosyalarını günceller.
-6. Değişiklikleri GitHub Pages'e (git add . / commit / push) gönderir.
+1. ayarlar.json dosyasını kontrol eder; aktif == false ise temizce çıkar.
+2. GEMINI_API_KEY ortam değişkenini okur (koda gömülmez).
+3. prompt_sablonu.txt sistem promptunu yükler.
+4. Argüman verilmediyse konular.json içinden durumu "bekliyor" olan ilk konuyu seçer;
+   tüm konular tamamlandıysa mevcut .docx listesine bakıp yeni bir konu belirler.
+5. Gemini API ile teknik rehber üretir (503/429 hatalarında yedek modele geçer).
+6. Vurgulu Saha Özet Kutusu, başlıklar, tablolar ve sıfırlanan listelerle
+   Gun_XX_Konu_Adi.docx formatında kök dizine kaydeder.
+7. konular.json içinde ilgili günü "tamamlandi" işaretler ve ayarlar.json'u günceller.
+8. İsteğe bağlı olarak (--build / --push) build_handbook.py ve git push çalıştırır.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 from docx import Document
-from docx.oxml import OxmlElement
-from docx.oxml.ns import qn
-from docx.shared import Pt
+from docx.oxml import OxmlElement, parse_xml
+from docx.oxml.ns import nsdecls, qn
+from docx.shared import Pt, RGBColor
 from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types
@@ -33,44 +37,70 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parent
+TOPICS_FILE = ROOT / "konular.json"
+SETTINGS_FILE = ROOT / "ayarlar.json"
+PROMPT_FILE = ROOT / "prompt_sablonu.txt"
+
 DEFAULT_MODEL = "gemini-4-neon"
 DEFAULT_THINKING = "medium"
 FALLBACK_MODELS = ["gemini-4-helium", "gemini-3.8-flash", "gemini-3.5-flash-lite"]
 
-SYSTEM_PROMPT = """Sen kıdemli bir saha mühendisi, bushcraft/hayatta kalma uzmanı ve uygulamalı doğa kimyası yazarısın.
-Görevin, internetin olmadığı saha koşullarında telefon ekranından doğrudan uygulanabilecek düzeyde net, derinlemesine teknik, ölçülü ve güvenli bir Türkçe saha el kitabı bölümü yazmaktır.
-
-Yazım ve Biçim Kuralları:
-- Yalnızca standart Markdown kullan:
-  - Ana başlık için `# ...`, alt bölümler için `## ...`, detay başlıkları için `### ...`
-  - Madde listeleri için `- ...`, sıralı adımlar için `1. ...`
-  - Vurgular için `**kalın**`
-  - En az 2 adet Markdown tablosu (`| Sütun 1 | Sütun 2 |` ve `| --- | --- |`) ekle (malzeme/alternatif karşılaştırması ve özet referans tablosu).
-- KESİNLİKLE LaTeX (`\\frac`, `\\rightarrow`, `\\text` vb.) veya `$` / `$$` işareti KULLANMA.
-- Kimyasal formülleri ve tepkimeleri yalnızca Unicode alt/üst simgelerle (ör. H₃PO₄, ZnCl₂, H₂SO₄, Ca(OH)₂, K₂CO₃, CO₂, H₂O, Fe₂O₃) veya düz metinle yaz; ok işareti için `→`, derece için `°C`, yaklaşık için `≈` kullan.
-- Uzunluk ve Teknik Derinlik:
-  - Rehber **en az 1200 kelime** uzunluğunda, yüzeysel geçmeyen, gerçek saha uygulaması için eksiksiz teknik ayrıntı sunan bir metin olmalıdır.
-  - Kimyasal ve fiziksel mekanizmaları (neden öyle davrandığını) açıkla.
-  - Hammadde ve malzeme alternatiflerini karşılaştır (ör. hangi ağaç türünün/hammaddenin neden daha verimli olduğu, kül/tanen/reçine/karbon oranı farkları, alternatif ikameler).
-  - Sayısal oranları (ağırlıkça/hacimce yüzde, gram/litre), sıcaklık aralıklarını (°C), süreleri ve görsel/duyusal kontrol ipuçlarını (renk, koku, kıvam, ses, pH) mutlaka belirt.
-  - Saha koşullarında en sık yapılan kritik hataları, bunların sonuçlarını ve nasıl önleneceğini adım adım açıkla.
-- Yazım/dil bilgisi tutarlılığı yüksek, profesyonel, tekrarsız ve telefonda hızlı taranabilir bir Türkçe kullan.
-
-Zorunlu Bölüm Sırası:
-1. `# <Konu Başlığı>`
-2. `## Saha Özet Kutusu` (tek bakışta: amaç, temel oran/sıcaklık, tahmini süre, ana hammaddeler, en kritik güvenlik uyarısı)
-3. `## 1. Amaç ve Kimyasal / Fiziksel Mekanizma`
-4. `## 2. Hammaddeler, Sayısal Oranlar ve Saha Alternatifleri` (karşılaştırma tablosu dahil)
-5. `## 3. Adım Adım Saha Uygulama Protokolü`
-6. `## 4. Saha Koşullarında Kritik Hatalar, Riskler ve Önleme Yöntemleri`
-7. `## 5. Özet Saha Kontrol Listesi ve Referans Tablosu`
-- Gereksiz giriş/çıkış sohbeti yazma; doğrudan `# <Konu Başlığı>` ile başla."""
+TR_SLUG_MAP = str.maketrans({
+    "İ": "I", "I": "I", "ı": "i",
+    "Ş": "S", "ş": "s",
+    "Ğ": "G", "ğ": "g",
+    "Ç": "C", "ç": "c",
+    "Ö": "O", "ö": "o",
+    "Ü": "U", "ü": "u",
+    "Â": "A", "â": "a",
+    "Î": "I", "î": "i",
+    "Û": "U", "û": "u",
+})
 
 
-def safe_filename(topic: str) -> str:
-    cleaned = re.sub(r'[<>:"/\\|?*]+', "", topic).strip()
-    cleaned = re.sub(r"\s+", " ", cleaned)
-    return (cleaned[:90] or "Yeni Saha Rehberi") + ".docx"
+def load_json(path: Path, default):
+    if not path.exists():
+        return default
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def save_json(path: Path, data) -> None:
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def load_system_prompt() -> str:
+    if not PROMPT_FILE.exists():
+        raise FileNotFoundError(f"Sistem prompt dosyası bulunamadı: {PROMPT_FILE}")
+    return PROMPT_FILE.read_text(encoding="utf-8").strip()
+
+
+def slug_for_filename(topic: str) -> str:
+    """Gun_XX_Konu_Adi.docx biçimi için güvenli, okunaklı dosya adı parçası üretir."""
+    ascii_topic = topic.translate(TR_SLUG_MAP)
+    cleaned = re.sub(r"[^A-Za-z0-9]+", "_", ascii_topic).strip("_")
+    cleaned = re.sub(r"_+", "_", cleaned)
+    return cleaned[:70].strip("_") or "Yeni_Rehber"
+
+
+def next_day_number(topics: list[dict]) -> int:
+    max_topic_day = max((int(t.get("gun", 0)) for t in topics), default=0)
+    max_file_day = 0
+    for f in ROOT.glob("Gun_*.docx"):
+        m = re.match(r"^Gun_(\d+)_", f.name)
+        if m:
+            max_file_day = max(max_file_day, int(m.group(1)))
+    return max(max_topic_day, max_file_day) + 1
+
+
+def build_docx_filename(day_num: int, topic: str) -> str:
+    return f"Gun_{day_num:02d}_{slug_for_filename(topic)}.docx"
+
+
+def existing_docx_titles() -> list[str]:
+    return sorted(
+        f.stem for f in ROOT.glob("*.docx")
+        if f.is_file() and not f.name.startswith("~$")
+    )
 
 
 def add_inline_runs(paragraph, text: str) -> None:
@@ -113,7 +143,6 @@ def create_restarted_num_id(doc: Document) -> int | None:
         if not nums:
             return None
 
-        # List Number stilinin kullandığı abstractNumId değerini bulmaya çalış
         target_abstract_id = None
         list_num_style = doc.styles["List Number"]
         style_num_pr = list_num_style.element.find(f".//{qn('w:numPr')}")
@@ -134,7 +163,11 @@ def create_restarted_num_id(doc: Document) -> int | None:
                 return None
             target_abstract_id = first_abs.get(qn("w:val"))
 
-        existing_ids = [int(n.get(qn("w:numId"))) for n in nums if (n.get(qn("w:numId")) or "").isdigit()]
+        existing_ids = [
+            int(n.get(qn("w:numId")))
+            for n in nums
+            if (n.get(qn("w:numId")) or "").isdigit()
+        ]
         new_num_id = max(existing_ids, default=0) + 1
 
         new_num = OxmlElement("w:num")
@@ -175,6 +208,54 @@ def apply_num_id(paragraph, num_id: int) -> None:
     num_id_el.set(qn("w:val"), str(num_id))
 
 
+def add_callout_box(doc: Document, title: str, lines: list[str]) -> None:
+    """Word belgesinde vurgulu 'Saha Özet Kutusu' oluşturur."""
+    tbl = doc.add_table(rows=1, cols=1)
+    tbl.style = "Table Grid"
+    cell = tbl.rows[0].cells[0]
+    tc_pr = cell._tc.get_or_add_tcPr()
+
+    shd = parse_xml(f'<w:shd {nsdecls("w")} w:fill="FFF4E0"/>')
+    tc_pr.append(shd)
+
+    borders = parse_xml(
+        f'<w:tcBorders {nsdecls("w")}>'
+        '<w:top w:val="single" w:sz="4" w:space="0" w:color="E09F3E"/>'
+        '<w:left w:val="single" w:sz="24" w:space="0" w:color="C97B12"/>'
+        '<w:bottom w:val="single" w:sz="4" w:space="0" w:color="E09F3E"/>'
+        '<w:right w:val="single" w:sz="4" w:space="0" w:color="E09F3E"/>'
+        '</w:tcBorders>'
+    )
+    tc_pr.append(borders)
+
+    margins = parse_xml(
+        f'<w:tcMar {nsdecls("w")}>'
+        '<w:top w:w="120" w:type="dxa"/>'
+        '<w:left w:w="180" w:type="dxa"/>'
+        '<w:bottom w:w="120" w:type="dxa"/>'
+        '<w:right w:w="160" w:type="dxa"/>'
+        '</w:tcMar>'
+    )
+    tc_pr.append(margins)
+
+    p_title = cell.paragraphs[0]
+    r_title = p_title.add_run(title)
+    r_title.bold = True
+    r_title.font.size = Pt(12)
+    r_title.font.color.rgb = RGBColor(0x7A, 0x43, 0x00)
+
+    for raw in lines:
+        item = re.sub(r"^[-*+]\s+", "", raw.strip())
+        if not item:
+            continue
+        p = cell.add_paragraph()
+        p.paragraph_format.space_before = Pt(2)
+        p.paragraph_format.space_after = Pt(2)
+        add_inline_runs(p, "• " + item)
+
+    doc.add_paragraph()
+
+
 def markdown_to_docx(md_text: str, out_path: Path, fallback_title: str) -> None:
     doc = Document()
     normal_style = doc.styles["Normal"]
@@ -195,7 +276,6 @@ def markdown_to_docx(md_text: str, out_path: Path, fallback_title: str) -> None:
             i += 1
             continue
 
-        # Yatay çizgi (---) varsa atla ve numaralı listeyi sıfırla
         if re.fullmatch(r"[-*_]{3,}", line):
             in_ordered_list = False
             current_ol_num_id = None
@@ -209,6 +289,24 @@ def markdown_to_docx(md_text: str, out_path: Path, fallback_title: str) -> None:
             current_ol_num_id = None
             level = min(len(h_match.group(1)), 3)
             heading_text = h_match.group(2).strip()
+
+            # Saha Özet Kutusu -> vurgulu kutu olarak ekle
+            if level == 2 and "saha özet kutusu" in heading_text.lower():
+                i += 1
+                box_lines: list[str] = []
+                while i < len(lines):
+                    nxt = lines[i].strip()
+                    if re.match(r"^#{1,4}\s+", nxt) or re.fullmatch(r"[-*_]{3,}", nxt):
+                        break
+                    if nxt:
+                        box_lines.append(nxt)
+                    i += 1
+                if box_lines:
+                    add_callout_box(doc, heading_text, box_lines)
+                else:
+                    doc.add_heading(heading_text, level=2)
+                continue
+
             if level == 1:
                 if not has_h1:
                     doc.add_heading(heading_text, level=1)
@@ -284,7 +382,6 @@ def markdown_to_docx(md_text: str, out_path: Path, fallback_title: str) -> None:
 
 
 def is_retryable_model_error(exc: Exception) -> bool:
-    """503 (yoğunluk) veya 429 (kota/hız limiti) hatalarında yedek modele geçişe izin verir."""
     if isinstance(exc, genai_errors.APIError):
         code = getattr(exc, "code", None)
         if code in (429, 503):
@@ -301,34 +398,27 @@ def build_model_chain(primary_model: str) -> list[str]:
     return chain
 
 
-def generate_guide(
-    topic: str,
-    api_key: str,
-    model_name: str = DEFAULT_MODEL,
-    thinking_level: str = DEFAULT_THINKING,
+def call_gemini(
+    client: genai.Client,
+    prompt: str,
+    system_instruction: str,
+    model_name: str,
+    thinking_level: str,
+    max_output_tokens: int = 8192,
+    temperature: float = 0.35,
 ) -> tuple[str, str]:
-    client = genai.Client(api_key=api_key)
-    prompt = (
-        f"Konu başlığı: {topic}\n\n"
-        "Bu konu hakkında sahada internetsiz ortamda doğrudan uygulanabilecek, "
-        "en az 1200 kelimelik, kimyasal/fiziksel mekanizmaları, hammadde alternatiflerini, "
-        "sayısal ölçü/oranları ve kritik hata önlemlerini içeren kapsamlı bir Türkçe teknik rehber hazırla. "
-        "LaTeX ve $ işareti kesinlikle kullanma; kimyasal formülleri Unicode alt simgeyle yaz."
-    )
-
     config = types.GenerateContentConfig(
-        system_instruction=SYSTEM_PROMPT,
-        temperature=0.35,
-        max_output_tokens=8192,
+        system_instruction=system_instruction,
+        temperature=temperature,
+        max_output_tokens=max_output_tokens,
         thinking_config=types.ThinkingConfig(thinking_level=thinking_level),
     )
-
-    last_error: Exception | None = None
     models_to_try = build_model_chain(model_name)
+    last_error: Exception | None = None
 
     for idx, candidate in enumerate(models_to_try):
         try:
-            print(f"{candidate} (thinking={thinking_level}) ile rehber üretiliyor: {topic}")
+            print(f"{candidate} (thinking={thinking_level}) ile üretim yapılıyor...")
             response = client.models.generate_content(
                 model=candidate,
                 contents=prompt,
@@ -352,6 +442,58 @@ def generate_guide(
     raise RuntimeError(f"Hiçbir model yanıt vermedi. Son hata: {last_error}")
 
 
+def propose_new_topic(
+    client: genai.Client,
+    existing_titles: list[str],
+    model_name: str,
+) -> str:
+    """Tüm planlı konular bittiğinde henüz işlenmemiş yeni bir konu başlığı önerir."""
+    titles_str = "\n".join(f"- {t}" for t in existing_titles)
+    prompt = (
+        "Aşağıdaki mevcut saha el kitabı rehberleri listesinde YER ALMAYAN, "
+        "ilkel teknoloji, ateş teknolojisi, termal sistemler veya uygulamalı doğa/malzeme kimyası "
+        "alanında tek bir yeni, teknik, özgün Türkçe rehber başlığı öner.\n"
+        "Refrakter kil, şamot, tüyer, körük ve çukur pişirimi konularını önerme.\n"
+        "Yalnızca tek satırlık yalın konu başlığını yaz, başka hiçbir açıklama ekleme.\n\n"
+        f"Mevcut rehberler:\n{titles_str}"
+    )
+    text, _ = call_gemini(
+        client,
+        prompt=prompt,
+        system_instruction="Kıdemli ilkel teknoloji ve malzeme kimyası mühendisi olarak tek satırlık yeni konu başlığı üret.",
+        model_name=model_name,
+        thinking_level="low",
+        max_output_tokens=128,
+        temperature=0.7,
+    )
+    topic = text.splitlines()[0].strip().strip("#-*\"' ")
+    return topic or "Ahşap Külü ve Silikat Esaslı Yüksek Sıcaklık Harçları"
+
+
+def generate_guide(
+    topic: str,
+    api_key: str,
+    system_prompt: str,
+    model_name: str = DEFAULT_MODEL,
+    thinking_level: str = DEFAULT_THINKING,
+) -> tuple[str, str]:
+    client = genai.Client(api_key=api_key)
+    prompt = (
+        f"Konu başlığı: {topic}\n\n"
+        "Bu konu hakkında sistem kurallarına birebir uyarak sahada internetsiz ortamda uygulanabilecek, "
+        "kapsamlı, teknik ve ölçülü bir Türkçe rehber hazırla. "
+        "LaTeX, oMath ve $ işareti kesinlikle kullanma; tüm kimyasal formülleri Unicode alt/üst simgeyle yaz. "
+        "En sonunda konuyla doğrudan ilgili en az 1 gerçek YouTube kaynağı öner."
+    )
+    return call_gemini(
+        client,
+        prompt=prompt,
+        system_instruction=system_prompt,
+        model_name=model_name,
+        thinking_level=thinking_level,
+    )
+
+
 def run_step(cmd: list[str], desc: str) -> None:
     print(f"\n--> {desc}: {' '.join(cmd)}")
     subprocess.run(cmd, cwd=ROOT, check=True)
@@ -359,7 +501,7 @@ def run_step(cmd: list[str], desc: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=f"{DEFAULT_MODEL} ile otomatik saha rehberi üretici")
-    parser.add_argument("topic", nargs="*", help="Üretilecek rehberin konu başlığı")
+    parser.add_argument("topic", nargs="*", help="Manuel konu başlığı (boş bırakılırsa konular.json kullanılır)")
     parser.add_argument(
         "--model",
         default=DEFAULT_MODEL,
@@ -371,33 +513,73 @@ def main() -> int:
         default=DEFAULT_THINKING,
         help=f"Düşünme düzeyi (varsayılan: {DEFAULT_THINKING})",
     )
-    parser.add_argument("--no-push", action="store_true", help="Git commit/push adımını atla")
+    parser.add_argument("--force", action="store_true", help="ayarlar.json içinde aktif=false olsa bile çalıştır")
+    parser.add_argument("--build", action="store_true", help="Üretimden sonra build_handbook.py çalıştır")
+    parser.add_argument("--push", action="store_true", help="Üretimden sonra git commit & push yap")
     args = parser.parse_args()
 
+    # 1. ayarlar.json kontrolü
+    settings = load_json(SETTINGS_FILE, {"aktif": True, "saat_utc": "04:00", "son_uretilen_tarih": ""})
+    if not args.force and not settings.get("aktif", True):
+        print("[BİLGİ] ayarlar.json içinde 'aktif' false olarak ayarlanmış. Üretim yapılmadan çıkılıyor.")
+        return 0
+
+    # 2. API anahtarı sadece ortam değişkeninden okunur
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         print(
             "[HATA] GEMINI_API_KEY ortam değişkeni tanımlı değil.\n"
-            "Windows PowerShell'de geçici ayarlamak için:\n"
-            '  $env:GEMINI_API_KEY = "API_ANAHTARINIZ"\n'
-            "Kalıcı ayarlamak için (CMD / PowerShell):\n"
-            '  setx GEMINI_API_KEY "API_ANAHTARINIZ"',
+            "GitHub Actions için repo Settings > Secrets and variables > Actions bölümüne ekleyin.\n"
+            "Yerel PowerShell için:\n"
+            '  $env:GEMINI_API_KEY = "API_ANAHTARINIZ"',
             file=sys.stderr,
         )
         return 1
 
-    topic = " ".join(args.topic).strip()
-    if not topic:
-        topic = input("Rehber konu başlığını girin: ").strip()
-    if not topic:
-        print("[HATA] Konu başlığı boş olamaz.", file=sys.stderr)
-        return 1
-
+    system_prompt = load_system_prompt()
+    topics = load_json(TOPICS_FILE, [])
     active_model = args.model.strip() or DEFAULT_MODEL
-    out_docx = ROOT / safe_filename(topic)
+
+    manual_topic = " ".join(args.topic).strip()
+    selected_entry: dict | None = None
+    day_num: int
+
+    if manual_topic:
+        topic = manual_topic
+        day_num = next_day_number(topics)
+        print(f"Manuel konu seçildi (Gün {day_num:02d}): {topic}")
+    else:
+        for entry in topics:
+            if str(entry.get("durum", "")).strip().lower() == "bekliyor":
+                selected_entry = entry
+                break
+
+        if selected_entry is not None:
+            topic = str(selected_entry["konu"]).strip()
+            day_num = int(selected_entry.get("gun", next_day_number(topics)))
+            print(f"Takvimden sıradaki konu seçildi — Gün {day_num:02d} ({selected_entry.get('tarih', '')}): {topic}")
+        else:
+            print("[BİLGİ] konular.json içindeki tüm planlı konular tamamlanmış. Yeni konu belirleniyor...")
+            client = genai.Client(api_key=api_key)
+            topic = propose_new_topic(client, existing_docx_titles(), active_model)
+            day_num = next_day_number(topics)
+            today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+            selected_entry = {
+                "tarih": today_str,
+                "gun": day_num,
+                "konu": topic,
+                "durum": "bekliyor",
+            }
+            topics.append(selected_entry)
+            print(f"Yeni otomatik konu belirlendi (Gün {day_num:02d}): {topic}")
+
+    out_name = build_docx_filename(day_num, topic)
+    out_docx = ROOT / out_name
+
     md_content, used_model = generate_guide(
         topic,
         api_key,
+        system_prompt=system_prompt,
         model_name=active_model,
         thinking_level=args.thinking,
     )
@@ -406,10 +588,26 @@ def main() -> int:
     markdown_to_docx(md_content, out_docx, topic)
     print(f"Kaydedildi: {out_docx.name}")
 
-    run_step([sys.executable, "build_handbook.py"], "El kitabı HTML derleniyor")
+    # konular.json ve ayarlar.json güncelle
+    today_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if selected_entry is not None:
+        selected_entry["durum"] = "tamamlandi"
+        selected_entry["dosya"] = out_docx.name
+        save_json(TOPICS_FILE, topics)
+        print(f"konular.json güncellendi: Gün {day_num:02d} -> tamamlandi")
 
-    if not args.no_push:
-        run_step(["git", "add", "."], "Değişiklikler Git'e ekleniyor")
+    settings["son_uretilen_tarih"] = today_iso
+    save_json(SETTINGS_FILE, settings)
+    print(f"ayarlar.json güncellendi: son_uretilen_tarih = {today_iso}")
+
+    if args.build:
+        run_step([sys.executable, "build_handbook.py"], "El kitabı HTML derleniyor")
+
+    if args.push:
+        run_step(
+            ["git", "add", "--", out_docx.name, "index.html", "sw.js", "konular.json", "ayarlar.json"],
+            "Değişiklikler Git'e ekleniyor",
+        )
         status = subprocess.run(
             ["git", "status", "--porcelain"],
             cwd=ROOT,
@@ -420,11 +618,9 @@ def main() -> int:
         if not status.stdout.strip():
             print("Git'te gönderilecek yeni değişiklik yok.")
             return 0
-        run_step(["git", "commit", "-m", f"Yeni rehber eklendi: {topic}"], "Commit alınıyor")
-        run_step(["git", "push"], "GitHub Pages'e gönderiliyor")
-        print("\nTamamlandı! Yeni rehber el kitabına eklendi ve GitHub Pages'e gönderildi.")
-    else:
-        print("\nTamamlandı! (--no-push kullanıldığı için GitHub'a gönderilmedi)")
+        run_step(["git", "commit", "-m", f"Gün {day_num:02d}: {topic}"], "Commit alınıyor")
+        run_step(["git", "push"], "GitHub'a gönderiliyor")
+        print("\nTamamlandı! Yeni rehber GitHub'a gönderildi.")
 
     return 0
 

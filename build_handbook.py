@@ -353,7 +353,11 @@ def human_size(num_bytes: int) -> str:
 
 def guess_category_from_name(filename: str) -> str:
     low = norm_tr(filename)
-    if any(k in low for k in ("barinak", "ates", "termodinamik", "kamp", "quinzee", "shelter", "hut")):
+    if any(k in low for k in (
+        "barinak", "ates", "termodinamik", "kamp", "quinzee", "shelter", "hut",
+        "yanma", "piroliz", "ocak", "komur", "kav", "kivilcim", "termal",
+        "yalitim", "briket", "biyogaz", "baca", "dakota", "roket", "kor ",
+    )):
         return "ates-barinak"
     if any(k in low for k in ("su ", "filtre", "sabun", "kul", "lye", "soap")):
         return "su-hijyen"
@@ -1960,6 +1964,69 @@ mark {
   color: var(--text-muted);
 }
 
+/* Yeni rehber bildirim şeridi */
+.new-guide-banner {
+  position: fixed;
+  top: calc(var(--topbar-h) + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, calc(100% - 24px));
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent);
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-size: 14px;
+}
+.new-guide-banner[hidden] { display: none !important; }
+.new-guide-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.new-guide-badge {
+  background: var(--accent);
+  color: #14120f;
+  font-weight: 700;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.new-guide-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.new-guide-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.new-guide-banner .btn {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.new-guide-close {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+.new-guide-close:hover { color: var(--text); }
+
 /* Mobil */
 .menu-btn { display: none; }
 @media (max-width: 900px) {
@@ -2011,6 +2078,8 @@ mark {
   </div>
 </header>
 <div class="read-progress" id="readProgress"></div>
+
+<div class="new-guide-banner" id="newGuideBanner" role="status" aria-live="polite" hidden></div>
 
 <div class="backdrop" id="backdrop"></div>
 
@@ -3419,6 +3488,120 @@ mark {
     routeFromLocationHash();
   });
 
+  // Yeni rehber bildirimi ve PWA rozeti
+  function checkNewGuideNotification() {
+    const SEEN_IDS_KEY = "saha_seen_doc_ids";
+    const SEEN_VER_KEY = "saha_seen_version";
+    const NOTIFIED_VER_KEY = "saha_notified_version";
+    const banner = document.getElementById("newGuideBanner");
+    if (!banner || !Array.isArray(DATA.docs) || !DATA.docs.length) return;
+
+    const currentIds = DATA.docs.map(d => d.id);
+    const currentVer = String(DATA.generatedAt || "") + "|" + currentIds.length;
+
+    let seenIds = null;
+    try {
+      const raw = localStorage.getItem(SEEN_IDS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) seenIds = new Set(parsed);
+      }
+    } catch (_) {
+      seenIds = null;
+    }
+
+    // İlk ziyarette mevcut rehberleri görülmüş olarak kaydet
+    if (!seenIds) {
+      localStorage.setItem(SEEN_IDS_KEY, JSON.stringify(currentIds));
+      localStorage.setItem(SEEN_VER_KEY, currentVer);
+      return;
+    }
+
+    const newDocs = DATA.docs.filter(d => !seenIds.has(d.id));
+    if (!newDocs.length) {
+      localStorage.setItem(SEEN_VER_KEY, currentVer);
+      return;
+    }
+
+    const newest = newDocs[newDocs.length - 1];
+    const markAllSeen = () => {
+      localStorage.setItem(SEEN_IDS_KEY, JSON.stringify(currentIds));
+      localStorage.setItem(SEEN_VER_KEY, currentVer);
+      banner.hidden = true;
+    };
+
+    const label = newDocs.length === 1
+      ? `Yeni rehber eklendi: ${newest.title}`
+      : `${newDocs.length} yeni rehber eklendi: ${newest.title}`;
+
+    const canAskNotif = typeof Notification !== "undefined" && Notification.permission === "default";
+    banner.innerHTML = `
+      <div class="new-guide-main" id="newGuideOpen" title="Rehberi aç">
+        <span class="new-guide-badge">YENİ</span>
+        <span class="new-guide-text">${escapeHtml(label)}</span>
+      </div>
+      <div class="new-guide-actions">
+        ${canAskNotif ? `<button type="button" class="btn" id="newGuideNotifBtn" title="Tarayıcı bildirimlerini aç">🔔</button>` : ""}
+        <button type="button" class="new-guide-close" id="newGuideClose" aria-label="Kapat">×</button>
+      </div>
+    `;
+    banner.hidden = false;
+
+    const openEl = document.getElementById("newGuideOpen");
+    if (openEl) {
+      openEl.onclick = () => {
+        markAllSeen();
+        openDoc(newest.id, "");
+      };
+    }
+    const closeEl = document.getElementById("newGuideClose");
+    if (closeEl) {
+      closeEl.onclick = markAllSeen;
+    }
+    const notifBtn = document.getElementById("newGuideNotifBtn");
+    if (notifBtn) {
+      notifBtn.onclick = (e) => {
+        e.stopPropagation();
+        Notification.requestPermission().then(perm => {
+          notifBtn.remove();
+          if (perm === "granted") {
+            try {
+              const n = new Notification("Saha El Kitabı", {
+                body: label,
+                icon: "./icon-192.png",
+              });
+              n.onclick = () => {
+                window.focus();
+                markAllSeen();
+                openDoc(newest.id, "");
+                n.close();
+              };
+            } catch (_) {}
+          }
+        }).catch(() => {});
+      };
+    }
+
+    // İzin zaten verilmişse her sürüm için bir kez sistem bildirimi göster
+    if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+      if (localStorage.getItem(NOTIFIED_VER_KEY) !== currentVer) {
+        localStorage.setItem(NOTIFIED_VER_KEY, currentVer);
+        try {
+          const n = new Notification("Saha El Kitabı", {
+            body: label,
+            icon: "./icon-192.png",
+          });
+          n.onclick = () => {
+            window.focus();
+            markAllSeen();
+            openDoc(newest.id, "");
+            n.close();
+          };
+        } catch (_) {}
+      }
+    }
+  }
+
   // Başlat
   applyTheme();
   applyFont();
@@ -3426,6 +3609,7 @@ mark {
   if (!routeFromLocationHash()) {
     render();
   }
+  checkNewGuideNotification();
 
   // PWA Service Worker kaydı (yalnızca http/https üzerinde çalışır)
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
