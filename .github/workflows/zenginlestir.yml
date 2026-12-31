@@ -1,0 +1,60 @@
+name: Rehber Zenginleştir (Manuel)
+
+on:
+  workflow_dispatch:
+    inputs:
+      dosya_adi:
+        description: "Genişletilecek .docx dosya adı (birebir, uzantısıyla birlikte)"
+        required: true
+        type: string
+      talimat:
+        description: "Eklenecek / genişletilecek teknik içerik talimatı"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  zenginlestir:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Python kurulumu
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Bağımlılıkları yükle
+        run: pip install --upgrade pip python-docx google-genai
+
+      - name: Rehberi zenginleştir ve siteyi derle
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DOSYA_ADI: ${{ inputs.dosya_adi }}
+          TALIMAT: ${{ inputs.talimat }}
+        run: python zenginlestir.py "$DOSYA_ADI" "$TALIMAT" --build
+
+      - name: Değişiklikleri commit ve push et
+        env:
+          DOSYA_ADI: ${{ inputs.dosya_adi }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -- "$DOSYA_ADI" index.html sw.js
+          if ! git check-ignore -q saha_el_kitabi.html; then
+            git add -- saha_el_kitabi.html
+          fi
+
+          if git diff --cached --quiet; then
+            echo "Commit edilecek değişiklik yok."
+            exit 0
+          fi
+
+          git commit -m "Rehber zenginleştirildi: $DOSYA_ADI"
+          git push
