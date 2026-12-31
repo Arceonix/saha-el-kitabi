@@ -1,9 +1,36 @@
 {
-  "description": "Saha El Kitabı 32 video dosyası için doğrulanmış YouTube ID, tam başlık ve süre (saniye) eşleştirmesi (gemini notebook videoları/ alt klasörü hariç).",
+  "description": "Saha El Kitabı 50 video dosyası için doğrulanmış YouTube ID, tam başlık ve süre (saniye) eşleştirmesi (gemini notebook videoları/ alt klasörü hariç).",
   "excluded_subfolders": [
     "gemini notebook videoları"
   ],
   "videos": {
+    "Are Fire Reflectors really useless.mp4": {
+      "id": "8emPDtCgVcU",
+      "youtubeId": "8emPDtCgVcU",
+      "title": "Are Fire Reflectors really useless?",
+      "duration": 437,
+      "durationSec": 437,
+      "source": "yt_dlp_metadata",
+      "category": "ates-barinak"
+    },
+    "Birch bark tar – on a day trip (Bushcraft).mp4": {
+      "id": "VfiaNmkxQQM",
+      "youtubeId": "VfiaNmkxQQM",
+      "title": "Birch bark tar – on a day trip (Bushcraft)",
+      "duration": 551,
+      "durationSec": 551,
+      "source": "yt_dlp_metadata",
+      "category": "yapistirici-kimya"
+    },
+    "Bushcraft - Mors Kochanski On Fire Reflectors.mp4": {
+      "id": "6TYNiMx8tMA",
+      "youtubeId": "6TYNiMx8tMA",
+      "title": "Bushcraft - Mors Kochanski On Fire Reflectors",
+      "duration": 585,
+      "durationSec": 585,
+      "source": "yt_dlp_metadata",
+      "category": "ates-barinak"
+    },
     "Bushcraft Knife Techniques I The Chest Lever Grip.mp4": {
       "id": "6REOxham8y4",
       "youtubeId": "6REOxham8y4",
@@ -21,6 +48,24 @@
       "durationSec": 252,
       "source": "indirilenler.json",
       "category": "metal-alet"
+    },
+    "Bushcraft SHELTER! Build a Life-Saving Debris Hut Solo Survival Camping.mp4": {
+      "id": "TgtcM4CXKpc",
+      "youtubeId": "TgtcM4CXKpc",
+      "title": "Bushcraft SHELTER! Build a Life-Saving Debris Hut | Solo Survival Camping",
+      "duration": 1656,
+      "durationSec": 1656,
+      "source": "yt_dlp_metadata",
+      "category": "ates-barinak"
+    },
+    "DIY Water Filter Charcoal & Sand Method (Emergency Purification).mp4": {
+      "id": "kLgdEsQMFfg",
+      "youtubeId": "kLgdEsQMFfg",
+      "title": "DIY Water Filter: Charcoal & Sand Method (Emergency Purification)",
+      "duration": 575,
+      "durationSec": 575,
+      "source": "yt_dlp_metadata",
+      "category": "su-hijyen"
     },
     "Every Survival Shelter Explained.mp4": {
       "id": "C6PxodKJCus",
@@ -61,6 +106,15 @@
       "source": "indirilenler.json",
       "category": "deri-ip"
     },
+    "How To Make a Coil Pot (the Easy Way).mp4": {
+      "id": "H2LwH1jzBgs",
+      "youtubeId": "H2LwH1jzBgs",
+      "title": "How To Make a Coil Pot (the Easy Way)",
+      "duration": 858,
+      "durationSec": 858,
+      "source": "yt_dlp_metadata",
+      "category": "seramik-cam"
+    },
     "How to Build a Debris Hut _ The Survival Summit.mp4": {
       "id": "4hbUYciSuL0",
       "youtubeId": "4hbUYciSuL0",
@@ -71,6 +125,15 @@
       "method": "title+duration",
       "category": "ates-barinak"
     },
+    "How to Make Activated Charcoal at Home Step-by-Step DIY Activated Charcoal.mp4": {
+      "id": "DhOp6S9OZfc",
+      "youtubeId": "DhOp6S9OZfc",
+      "title": "How to Make Activated Charcoal at Home | Step-by-Step DIY Activated Charcoal",
+      "duration": 377,
+      "durationSec": 377,
+      "source": "yt_dlp_metadata",
+      "category": "su-hijyen"
+    },
     "How to Make Black Walnut Dye.mp4": {
       "id": "Fm8M67w2Uvk",
       "youtubeId": "Fm8M67w2Uvk",
@@ -79,6 +142,24 @@
       "durationSec": 170,
       "source": "indirilenler.json",
       "category": "deri-ip"
+    },
+    "How to Make Potash aka Caustic Potash from Wood Ash.mp4": {
+      "id": "kvSex-DCzrk",
+      "youtubeId": "kvSex-DCzrk",
+      "title": "How to Make Potash aka  Caustic Potash from Wood Ash",
+      "duration": 699,
+      "durationSec": 699,
+      "source": "yt_dlp_metadata",
+      "category": "su-hijyen"
+    },
+    "How to Make a Water Filter in the Wild (Easy to Source Materials) PrimitiveWIL EP 4.mp4": {
+      "id": "LYXFERERJ7Q",
+      "youtubeId": "LYXFERERJ7Q",
+      "title": "How to Make a Water Filter in the Wild (Easy to Source Materials) | PrimitiveWIL EP:4",
+      "duration": 1164,
+      "durationSec": 1164,
+      "source": "yt_dlp_metadata",
+      "category": "su-hijyen"
     },
     "How to make a pottery glaze from recycled wood ash with 3 simple ingredients + water.mp4": {
       "id": "7p30IBt1POI",
@@ -128,6 +209,24 @@
       "method": "title+duration",
       "category": "deri-ip"
     },
+    "Let’s Talk About Knife Grinds! Convex, Saber, Full Flat, Scandi.mp4": {
+      "id": "mT9KDY4L_8s",
+      "youtubeId": "mT9KDY4L_8s",
+      "title": "Let’s Talk About Knife Grinds! Convex, Saber, Full Flat, Scandi",
+      "duration": 965,
+      "durationSec": 965,
+      "source": "yt_dlp_metadata",
+      "category": "metal-alet"
+    },
+    "Making Deer Leather using Acorns and Oak Bark!.mp4": {
+      "id": "-cJwDG4doYQ",
+      "youtubeId": "-cJwDG4doYQ",
+      "title": "Making Deer Leather using Acorns and Oak Bark!",
+      "duration": 1066,
+      "durationSec": 1066,
+      "source": "yt_dlp_metadata",
+      "category": "deri-ip"
+    },
     "Mors Kochanski Super Shelter Build - Winter SURVIVAL Overnight Camping Challenge (NO SLEEPING BAG).mp4": {
       "id": "EJtIfkK-jfA",
       "youtubeId": "EJtIfkK-jfA",
@@ -165,6 +264,33 @@
       "source": "indirilenler.json",
       "category": "seramik-cam"
     },
+    "Primitive Pine Pitch Glue - Basic Wilderness Survival Episode 1.mp4": {
+      "id": "LERrEJXTQ9g",
+      "youtubeId": "LERrEJXTQ9g",
+      "title": "Primitive Pine Pitch Glue - Basic Wilderness Survival Episode 1",
+      "duration": 606,
+      "durationSec": 606,
+      "source": "yt_dlp_metadata",
+      "category": "yapistirici-kimya"
+    },
+    "Primitive Technology Charcoal.mp4": {
+      "id": "GzLvqCTvOQY",
+      "youtubeId": "GzLvqCTvOQY",
+      "title": "Primitive Technology: Charcoal",
+      "duration": 330,
+      "durationSec": 330,
+      "source": "yt_dlp_metadata",
+      "category": "su-hijyen"
+    },
+    "Primitive Technology Pottery and Stove.mp4": {
+      "id": "_YDuLCIzbN4",
+      "youtubeId": "_YDuLCIzbN4",
+      "title": "Primitive Technology: Pottery and Stove",
+      "duration": 606,
+      "durationSec": 606,
+      "source": "yt_dlp_metadata",
+      "category": "seramik-cam"
+    },
     "Reverse Wrap - How to Reverse wrap cordage.mp4": {
       "id": "azoSNAACyvM",
       "youtubeId": "azoSNAACyvM",
@@ -173,6 +299,24 @@
       "durationSec": 457,
       "source": "indirilenler.json",
       "category": "deri-ip"
+    },
+    "STROPS FROM SCRATCH #6 Tanning the Deer Skin in Oak Bark, Solution, Layering, Leather.mp4": {
+      "id": "ZKjxbcwRhxk",
+      "youtubeId": "ZKjxbcwRhxk",
+      "title": "STROPS FROM SCRATCH #6: Tanning the Deer Skin in Oak Bark, Solution, Layering, Leather",
+      "duration": 2265,
+      "durationSec": 2265,
+      "source": "yt_dlp_metadata",
+      "category": "deri-ip"
+    },
+    "Scandi Grind vs Sabre Grind Full Comparison for Bushcraft & Outdoor Use.mp4": {
+      "id": "U1jbptrbpVo",
+      "youtubeId": "U1jbptrbpVo",
+      "title": "Scandi Grind vs Sabre Grind: Full Comparison for Bushcraft & Outdoor Use",
+      "duration": 1633,
+      "durationSec": 1633,
+      "source": "yt_dlp_metadata",
+      "category": "metal-alet"
     },
     "Soapmaking from Scratch_ Woodash Lye.mp4": {
       "id": "B5KLWPSMot8",
@@ -193,6 +337,15 @@
       "source": "indirilenler.json",
       "category": "ates-barinak"
     },
+    "Survival Shelter - 15 Minute Debris Lean-To.mp4": {
+      "id": "DPKTMVGLfBw",
+      "youtubeId": "DPKTMVGLfBw",
+      "title": "Survival Shelter - 15 Minute Debris Lean-To",
+      "duration": 229,
+      "durationSec": 229,
+      "source": "yt_dlp_metadata",
+      "category": "ates-barinak"
+    },
     "The Magic Ingredients That Turn Skin Into Leather, Barks, Roots and Leaves for Natural Hide Tan.mp4": {
       "id": "gbD2h3g0_Nc",
       "youtubeId": "gbD2h3g0_Nc",
@@ -201,6 +354,15 @@
       "durationSec": 732,
       "source": "indirilenler.json",
       "category": "deri-ip"
+    },
+    "This Homemade Glue Is Stronger Than Epoxy!.mp4": {
+      "id": "Q2aBagsVUG8",
+      "youtubeId": "Q2aBagsVUG8",
+      "title": "This Homemade Glue Is Stronger Than Epoxy!",
+      "duration": 565,
+      "durationSec": 565,
+      "source": "yt_dlp_metadata",
+      "category": "yapistirici-kimya"
     },
     "You Might Have The Wrong Bushcraft Knife!.mp4": {
       "id": "siC2wqh_2t0",
