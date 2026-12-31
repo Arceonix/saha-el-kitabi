@@ -38,6 +38,26 @@ ROOT = Path(__file__).resolve().parent.parent
 GUIDES_DIR = ROOT / "rehberler"
 DATA_DIR = ROOT / "veri"
 VIDEOS_DIR = ROOT / "videolar"
+AUDIO_DIR = ROOT / "sesler"
+CARDS_FILE = DATA_DIR / "ozet_kartlar.json"
+
+_AUDIO_TR_MAP = str.maketrans({
+    "İ": "i", "I": "i", "ı": "i",
+    "Ş": "s", "ş": "s",
+    "Ğ": "g", "ğ": "g",
+    "Ç": "c", "ç": "c",
+    "Ö": "o", "ö": "o",
+    "Ü": "u", "ü": "u",
+    "Â": "a", "â": "a",
+    "Î": "i", "î": "i",
+    "Û": "u", "û": "u",
+})
+
+
+def slug_for_audio(stem: str) -> str:
+    s = stem.translate(_AUDIO_TR_MAP).lower()
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    return re.sub(r"-+", "-", s)[:90].strip("-") or "rehber"
 TRANSCRIPTS_DIR = VIDEOS_DIR / "video transkriptleri"
 SRT_DIR = VIDEOS_DIR / "video srt dosyaları"
 OUTPUT_HTML = ROOT / "saha_el_kitabi.html"
@@ -1040,6 +1060,13 @@ def build_handbook() -> None:
     all_tags: set[str] = set()
     total_images = 0
 
+    summary_cards_map: dict[str, Any] = {}
+    if CARDS_FILE.exists():
+        try:
+            summary_cards_map = json.loads(CARDS_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            summary_cards_map = {}
+
     for fp in docx_files:
         print(f"İşleniyor: {fp.name}")
         meta = DOC_META.get(fp.name, {})
@@ -1060,6 +1087,10 @@ def build_handbook() -> None:
         words = len(parsed["text"].split())
         read_min = max(1, round(words / 180))
 
+        audio_slug = slug_for_audio(fp.stem)
+        audio_path = AUDIO_DIR / f"{audio_slug}.mp3"
+        audio_url = f"sesler/{audio_slug}.mp3" if audio_path.exists() and audio_path.stat().st_size > 10240 else ""
+
         docs.append({
             "id": "doc-" + slugify(fp.stem)[:48],
             "filename": fp.name,
@@ -1074,6 +1105,8 @@ def build_handbook() -> None:
             "plainText": parsed["text"],
             "videoIds": linked_video_ids,
             "sourceUrl": rel_url(fp),
+            "audioUrl": audio_url,
+            "summaryCards": summary_cards_map.get(fp.name),
         })
 
     cat_order = {c["id"]: i for i, c in enumerate(CATEGORIES)}
@@ -1173,6 +1206,87 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   --mark-bg: #f6c453;
   --mark-fg: #1f1b16;
   --shadow: 0 6px 20px rgba(31, 27, 22, 0.08);
+}
+
+/* Sesli Kitap & Hızlı Tekrar / Quiz Kartları */
+.audio-player-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin: 14px 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.audio-player-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.audio-player-title {
+  font-weight: 650;
+  color: var(--accent);
+  font-size: 14px;
+}
+.audio-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.audio-controls button {
+  background: var(--bg-elev);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.audio-controls button:hover { background: var(--bg-hover); }
+.audio-controls button.active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.audio-player-card audio {
+  width: 100%;
+  height: 36px;
+}
+.study-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin: 22px 0;
+}
+.study-section summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--accent);
+  list-style: none;
+}
+.study-section ul { margin: 10px 0 0; padding-left: 18px; }
+.study-section li { margin-bottom: 6px; line-height: 1.5; }
+.quiz-item {
+  border-top: 1px solid var(--border);
+  padding: 8px 0 2px;
+  margin-top: 8px;
+}
+.quiz-item summary {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+}
+.quiz-answer {
+  margin: 6px 0 4px 12px;
+  color: var(--sage);
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -3178,6 +3292,38 @@ mark {
         </details>`
       : "";
 
+    const audioHtml = d.audioUrl
+      ? `<div class="audio-player-card" id="audioPlayerCard">
+          <div class="audio-player-top">
+            <span class="audio-player-title">🎧 Sesli Dinle</span>
+            <div class="audio-controls">
+              <button type="button" id="audioBackBtn" title="15 saniye geri">↺ -15 sn</button>
+              <button type="button" id="audioPlayBtn" title="Oynat / Duraklat">▶ Oynat</button>
+              <button type="button" id="audioFwdBtn" title="15 saniye ileri">+15 sn ↻</button>
+              <button type="button" class="active" data-audio-rate="1">1x</button>
+              <button type="button" data-audio-rate="1.25">1.25x</button>
+              <button type="button" data-audio-rate="1.5">1.5x</button>
+            </div>
+          </div>
+          <audio id="guideAudioEl" controls preload="none" src="${escapeHtml(d.audioUrl)}"></audio>
+        </div>`
+      : "";
+
+    const sc = d.summaryCards;
+    const studyCardsHtml = sc && ((sc.ozet && sc.ozet.length) || (sc.quiz && sc.quiz.length))
+      ? `${sc.ozet && sc.ozet.length ? `<details class="study-section" open>
+            <summary>⚡ Hızlı Saha Özeti (${sc.ozet.length} madde)</summary>
+            <ul>${sc.ozet.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+          </details>` : ""}
+         ${sc.quiz && sc.quiz.length ? `<details class="study-section">
+            <summary>🧠 Kendini Test Et (${sc.quiz.length} soru)</summary>
+            ${sc.quiz.map((q, qi) => `<details class="quiz-item">
+              <summary>${qi + 1}. ${escapeHtml(q.soru)}</summary>
+              <div class="quiz-answer">✅ ${escapeHtml(q.cevap)}</div>
+            </details>`).join("")}
+          </details>` : ""}`
+      : "";
+
     const videosHtml = linkedVideos.length
       ? `<div class="section-title"><h2>🎬 İlgili Videolar (${linkedVideos.length})</h2></div>
          <div class="video-panel">${linkedVideos.map(v => renderVideoCard(v, "")).join("")}</div>`
@@ -3215,10 +3361,12 @@ mark {
       </div>
 
       ${hlNotice}
+      ${audioHtml}
       ${tocHtml}
 
       <article class="doc-body" id="docBody">${d.html}</article>
 
+      ${studyCardsHtml}
       ${videosHtml}
 
       <div class="doc-nav-footer">
@@ -3237,6 +3385,33 @@ mark {
       renderDoc(d.id);
     };
     document.getElementById("printBtn").onclick = () => window.print();
+
+    // Sesli kitap oynatıcı kontrolleri
+    const audioEl = document.getElementById("guideAudioEl");
+    const audioPlayBtn = document.getElementById("audioPlayBtn");
+    const audioBackBtn = document.getElementById("audioBackBtn");
+    const audioFwdBtn = document.getElementById("audioFwdBtn");
+    if (audioEl && audioPlayBtn) {
+      const syncPlayBtn = () => {
+        audioPlayBtn.textContent = audioEl.paused ? "▶ Oynat" : "⏸ Duraklat";
+      };
+      audioPlayBtn.onclick = () => {
+        if (audioEl.paused) audioEl.play().catch(() => {});
+        else audioEl.pause();
+      };
+      audioEl.addEventListener("play", syncPlayBtn);
+      audioEl.addEventListener("pause", syncPlayBtn);
+      audioEl.addEventListener("ended", syncPlayBtn);
+      if (audioBackBtn) audioBackBtn.onclick = () => { audioEl.currentTime = Math.max(0, audioEl.currentTime - 15); };
+      if (audioFwdBtn) audioFwdBtn.onclick = () => { audioEl.currentTime = Math.min(audioEl.duration || 1e9, audioEl.currentTime + 15); };
+      mainEl.querySelectorAll("[data-audio-rate]").forEach(btn => {
+        btn.onclick = () => {
+          const r = parseFloat(btn.dataset.audioRate || "1");
+          audioEl.playbackRate = r;
+          mainEl.querySelectorAll("[data-audio-rate]").forEach(b => b.classList.toggle("active", b === btn));
+        };
+      });
+    }
 
     // Rehber içindeki YouTube <a> linklerini gömülü video kartlarına (çevrimdışı PWA uyumlu) çevir
     const docBodyEl = document.getElementById("docBody");

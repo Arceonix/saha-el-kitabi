@@ -1,0 +1,420 @@
+{
+  "Bitkisel Deri Tabaklama (Meşe Palamudu Taneni ile Sepileme).docx": {
+    "ozet": [
+      "Tanen moleküllerindeki fenolik hidroksil grupları, kolajen ile çoklu hidrojen bağları kurarak deriyi suya ve çürümeye karşı dirençli hale getirir.",
+      "Derinin doğrudan güçlü tanen banyosuna atılması dış yüzeyi kapatarak iç kısmın çiğ kalmasına (case hardening) yol açar; bu yüzden banyo kademeli olarak güçlendirilmelidir.",
+      "Alkali banyosundan çıkan derinin tanenleri emebilmesi için delinme ve nötralizasyon aşamasıyla pH seviyesinin 4.5–5.5 aralığına düşürülmesi gerekir.",
+      "Tabaklama sonrası henüz hafif nemli durumdaki deriye yağlama ve balmumu karışımı uygulanarak liflerin yapışması önlenir ve esneklik kazandırılır."
+    ],
+    "quiz": [
+      {
+        "soru": "Ham kolajen normalde kaç °C sıcaklıkta büzülüp jelatine dönüşür?",
+        "cevap": "Yaklaşık 60 °C"
+      },
+      {
+        "soru": "Tanen moleküllerinin kolajen zincirleriyle bağ kurmasını sağlamak için küllü sudan çıkan derinin pH seviyesi hangi aralığa indirilmelidir?",
+        "cevap": "pH 4.5–5.5"
+      },
+      {
+        "soru": "Derinin tanen banyosunu tamamen emip doymaya ulaştığını anlamak için hangi test uygulanır?",
+        "cevap": "Penetrasyon testi (kesit kontrolü)"
+      }
+    ]
+  },
+  "Bıçak Kesit Geometrileri ve Ağız Açısı (Grind).docx": {
+    "ozet": [
+      "İnce ağızlı bıçaklar düşük kesme direnci sunarken yanal darbelere karşı çentiklenme ve kırılma riski taşır.",
+      "Yüksek karbonlu çelikler yüksek tokluk sağlar, sahada kolay bilenir ancak paslanmaya karşı hassastır.",
+      "Paslanmaz çelikler krom oksit tabakasıyla paslanmayı önler ancak karbür yapısından ötürü tokluğu düşüktür.",
+      "Scandi ağızlar taş üzerine tamamen düz yatırılarak, convex ağızlar ise yumuşak zemin üzerindeki zımpara ile bilenir."
+    ],
+    "quiz": [
+      {
+        "soru": "İnce ağızlı bıçakların yanal burkulmalarda ve sert darbelerde karşılaştığı risk nedir?",
+        "cevap": "Plastik deformasyon veya mikro-çatlak riski (chipping) artar."
+      },
+      {
+        "soru": "Yüksek karbonlu çeliklerin paslanma dışındaki en önemli avantajları nelerdir?",
+        "cevap": "Yüksek tokluğa sahip olması, esnemesi, taşla kolay bilenmesi ve ferrodost ile güçlü kıvılcım çıkarmasıdır."
+      },
+      {
+        "soru": "Convex (bombeli) ağız bileme işlemi sert taş yerine hangi yüzeylerde yapılmalıdır?",
+        "cevap": "Deri kemer veya sert tahta üzerine konulan mouse pad/ince deri parçası üzerine serilen zımpara kağıdında yapılmalıdır."
+      }
+    ]
+  },
+  "Doğal Boyarmadde ve Mordan Kimyası.docx": {
+    "ozet": [
+      "Mordan, boya ile lif arasında kimyasal köprü kurarak şelat kompleksi oluşturan metal tuzları veya asidik maddelerdir.",
+      "Kökboya ve soğan kabuğu gibi ajektif boyalar lifle kalıcı bağ kurmak için çok değerlikli metal iyonlarına ihtiyaç duyar.",
+      "Protein lifleri amin ve karboksil grupları sayesinde mordanı kolay tutarken, selüloz lifleri ön tanen banyosu gerektirir.",
+      "Mordanlama işleminde kumaş ağırlığının %10-15'i kadar şap kullanılır ve 70-85 C sıcaklıkta 1 saat bekletilir."
+    ],
+    "quiz": [
+      {
+        "soru": "Mordan nedir ve ne amaçla kullanılır?",
+        "cevap": "Boya ile lif arasında kimyasal köprü kurarak rengin yıkanmada akmasını önleyen metal tuzu veya asidik maddedir."
+      },
+      {
+        "soru": "Pamuk ve keten gibi selüloz lifleri boyamadan önce neden tanen banyosuna ihtiyaç duyar?",
+        "cevap": "Negatif yüzey yüküne sahip oldukları ve boyayı doğrudan zor tuttukları için ön mordanlama ile hazırlanmaları gerekir."
+      },
+      {
+        "soru": "Mordanlama banyosunda sıcaklık ve süre koşulları nasıldır?",
+        "cevap": "Kaynatmadan 70 ila 85 C sıcaklıkta 1 saat bekletilir ve soğuyana kadar sıvı içinde bırakılır."
+      }
+    ]
+  },
+  "Doğal Kömürden Aktif Karbon Üretimi.docx": {
+    "ozet": [
+      "Aktif karbon üretimi, piroliz (450°C - 600°C) ve aktivasyon (800°C - 900°C) olmak üzere iki ana aşamadan oluşur.",
+      "Standart odun kömürünün düşük olan yüzey alanı, aktivasyon ile mikroskobik düzeyde 800 - 1500 m²/gram seviyesine çıkarılır.",
+      "İşlem sırasında salınan karbon monoksit (CO) ve asidik ajanlar nedeniyle çalışma mutlaka açık havada ve rüzgar üstünde yapılmalıdır.",
+      "Üretilen aktif karbonun kalitesi su testi (cızırtı sesi ve dibe çökme) ve renk/berraklık testi ile sahada doğrulanabilir."
+    ],
+    "quiz": [
+      {
+        "soru": "Fiziksel aktivasyon aşamasında karbon ile reaksiyona giren ve nano-boyutta tüneller açan gaz molekülü hangisidir?",
+        "cevap": "Su buharı (H₂O) veya CO₂"
+      },
+      {
+        "soru": "Piroliz aşamasının bittiğini gösteren en net görsel ve fiziksel belirti nedir?",
+        "cevap": "Delikten çıkan beyaz/sarı dumanın kesilip maviye dönen yanıcı gaz (syngas) çıkışının başlaması"
+      },
+      {
+        "soru": "Aşırı ısıtma (950°C üstü) aktif karbon yapısında hangi olumsuz duruma yol açar?",
+        "cevap": "Karbon atomları grafitleşme eğilimine girer ve mikrogözenekler çöker (sinterleşme)"
+      }
+    ]
+  },
+  "Doğal Liflerin Bitkisel Boyanması ve Renk Sabitleme.docx": {
+    "ozet": [
+      "Ceviz kabuğundaki juglon ve tanenler mordan gerektirmeden kovalent ve hidrojen bağlarıyla doğrudan kahve ve siyah tonlar oluşturur.",
+      "Kökboyanın temel maddesi alizarin, şap (Al³⁺) ile koordinasyon bağı kurarak suya dayanıklı kırmızı şelat kompleksi (göl pigmenti) meydana getirir.",
+      "Kökboya banyosu kesinlikle 75–80 °C üzerine çıkarılmamalıdır; aksi takdirde tanenler çözünerek rengi mat kahverengiye dönüştürür.",
+      "Kökboyada ton modifikasyonu için paslı demir ve sirke suyu bordo/kahve, tebeşir tozu veya küllü su ise canlı kızıl tonlar sağlar."
+    ],
+    "quiz": [
+      {
+        "soru": "Ceviz kabuğu ile boyama yaparken renk sabitlemek için harici bir mordan kullanmak gerek mi?",
+        "cevap": "Hayır, ceviz kabuğunda bulunan juglon ve yüksek orandaki doğal tanen maddesi mordan gerektirmeden doğrudan bağlanır."
+      },
+      {
+        "soru": "Kökboya (Rubia tinctorum) banyosu neden 75-80 °C üzerinde kaynatılmamalıdır?",
+        "cevap": "Kaynama noktasında kökteki sarı-kahverengi tanenler hızla çözünerek parlak kırmızıyı mat ve çamurlu bir kahverengiye çevirir."
+      },
+      {
+        "soru": "Kökboya ile yapılan uygulamalarda şap mordanı kullanıldığında alizarin ile lif arasında hangi iyon köprü görevi görür?",
+        "cevap": "Alüminyum (Al³⁺) iyonu."
+      }
+    ]
+  },
+  "Doğal Tanen Ekstraksiyonu (Meşe Palamudu ve Ağaç Kabuğu).docx": {
+    "ozet": [
+      "Ekstraksiyon sıcaklığı asla fokur fokur kaynatılmamalı, ideal aralık 60-75 °C arasında tutulmalıdır.",
+      "Tanen çözeltisi hazırlarken demir veya paslanabilir metal kaplar kesinlikle kullanılmamalıdır, paslanmaz çelik veya cam tercih edilmelidir.",
+      "En yüksek tanen verimi için olgunlaşmamış meşe palamudu veya meşe ağacının iç kabuğu kullanılmalıdır.",
+      "Sıvının yoğunluğu, dilde oluşturduğu şiddetli burukluk ve kuruma hissi (tükürük proteinlerini çöktürme etkisi) ile test edilir."
+    ],
+    "quiz": [
+      {
+        "soru": "Tanen ekstraksiyonu sırasında ideal su sıcaklığı kaç derece olmalıdır?",
+        "cevap": "60-75 °C"
+      },
+      {
+        "soru": "Tanen çözeltisi hazırlarken neden demir kaplar kullanılmamalıdır?",
+        "cevap": "Serem demir iyonlarıyla temas ederek koyu mavi-siyah demir tanat kompleksi oluşturduğu için."
+      },
+      {
+        "soru": "Meşe palamudu ve kabuğundaki tanenler bitki hücre çeperlerinden hangi yöntemle suya geçer?",
+        "cevap": "Sıcak suda difüzyonla"
+      }
+    ]
+  },
+  "Hayatta kalma barınakları.docx": {
+    "ozet": [
+      "Barınaktan önce rüzgârı okuyarak ve su basabilecek çukurlardan kaçınarak güvenli bir alan seçin.",
+      "Bir barınak koruyacak kadar büyük, vücut ısısını tutacak kadar küçük olmalıdır.",
+      "Toprak büyük bir ısı hırsızıdır; bu yüzden uyumadan önce mutlaka 15-20 cm kalınlığında kuru yatak döküntüsü serilmelidir.",
+      "Kapalı barınakların içinde asla ateş yakılmaz, ateş yalnızca açık barınaklara ve yansıtıcı duvarlara uygundur."
+    ],
+    "quiz": [
+      {
+        "soru": "Hayatta kalma barınaklarında uyurken vücut ısısının yüzde kaçı toprağa kaybedilir?",
+        "cevap": "Yüzde 80'e varan kısmı."
+      },
+      {
+        "soru": "Döküntü kulübesi hangi hayvanın yuvası örnek alınarak tasarlanmıştır?",
+        "cevap": "Sincap yuvası."
+      },
+      {
+        "soru": "Tarp barınak kurulumunda gergin sırt ipi gerginliği için hangi düğüm kullanılır?",
+        "cevap": "Trucker's hitch (kamyoncu düğümü)."
+      }
+    ]
+  },
+  "Hayvan Derisi ve Tendonundan Tutkal (Hide Glue) Üretimi.docx": {
+    "ozet": [
+      "Kolajen proteinini çözmek için su sıcaklığı 65–75 °C arasında tutulmalı, asla fokurdatılarak kaynatılmamalıdır.",
+      "Ham maddedeki yağ kalıntıları tutkalın yapışmasını engeller, bu yüzden kıl ve yağlar iyice kazınmalıdır.",
+      "Hazırlanan karışım 4 ila 8 saat demlenmeli, posasından süzülerek gölgede kurutulup saklanabilir.",
+      "Suya ve neme karşı hassastır; kuruduktan sonra mutlaka balmumu veya reçine ile mühürlenmelidir."
+    ],
+    "quiz": [
+      {
+        "soru": "Deri tutkalı üretiminde su sıcaklığı ideal olarak hangi aralıkta tutulmalıdır?",
+        "cevap": "65–75 °C"
+      },
+      {
+        "soru": "Suyu 100 °C'de kaynatmak tutkalın kalitesini neden düşürür?",
+        "cevap": "Protein zincirleri parçalanıp kısalır ve yapıştırma gücü çöker."
+      },
+      {
+        "soru": "Deri tutkalının tek zayıf noktası nedir ve bu nasıl önlenir?",
+        "cevap": "Suda çözünmesidir; kuruduktan sonra balmumu, iç yağı veya çam reçinesi ile mühürlenerek önlenir."
+      }
+    ]
+  },
+  "Huş Ağacından Katran Üretimi.docx": {
+    "ozet": [
+      "Huş katranı, dış kabuktaki triterpenoidlerin (betulin) oksijensiz ortamda (piroliz) 300-400 °C'de termal parçalanmasıyla üretilir.",
+      "Üretim için çift hazneli yeraltı düzeneği kullanılır; üst kapta sıkıştırılmış beyaz kabuk, alt kapta ise yoğuşma odası bulunur.",
+      "İçeriye oksijen girmemesi için kapların birleşim yeri çamurla mühürlenmeli ve yanma 45-90 dakika sürmelidir.",
+      "Elde edilen katran, köz kenarında ısıtılarak su ve hafif yağlardan arındırılıp ideal yapıştırıcı kıvamına getirilir."
+    ],
+    "quiz": [
+      {
+        "soru": "Huş katranının hammaddesini oluşturan ana bileşenler nelerdir?",
+        "cevap": "Betulin ve betulinik asit."
+      },
+      {
+        "soru": "Piroliz sırasında oksijen neden kesinlikle engellenmelidir?",
+        "cevap": "Oksidasyonu (yanmayı) önlemek ve triterpen zincirlerinin bozunarak katrana dönüşmesini sağlamak için."
+      },
+      {
+        "soru": "Üst kap neden sıcakken açılmamalıdır?",
+        "cevap": "Sıcakken açılırsa içerideki yanıcı gazlar havadaki oksijenle temas ederek parlar ve tüm katranı yakar."
+      }
+    ]
+  },
+  "İlkel Cam ve Seramik Sırrı (Ash Glaze).docx": {
+    "ozet": [
+      "Kuvars kumu (SiO2) saf halde 1710 °C'de eridiğinden, odun veya bitki külleri doğal akıtıcı (flux) olarak sistemi 1100–1280 °C aralığına indirger.",
+      "Üçlü cam sisteminde SiO2 cam oluşturucu, kül oksitleri akıtıcı, alümina (Al2O3) ve kalsiyum ise stabilizatör rolü oynar.",
+      "Yıkanmamış kül düşük ısıda erken akıtıcılık sağlarken; yıkanmış kül akmaya dirençli ve daha öngörülebilir seramik sırları üretir.",
+      "Sır soğurken eriyik, silika ve kalsiyum-fosfatça zengin iki ayrı mikro faza ayrılarak opalesan mavi (Chun etkisi) görünüm oluşturabilir."
+    ],
+    "quiz": [
+      {
+        "soru": "Saf kuvars kumu geleneksel odun fırınlarında tek başına neden ergitilemez?",
+        "cevap": "Çünkü saf kuvars kumu yaklaşık 1710 °C'de erir ve tek başına bu sıcaklığa ulaşılamaz."
+      },
+      {
+        "soru": "Yıkanmamış kül ile yıkanmış kül arasındaki temel pratik fark nedir?",
+        "cevap": "Yıkanmamış kül çözünür potasyum/sodyum tuzlarını içerdiği için erken akıtıcıdır; yıkanmış kül ise tuzlardan arındığı için akmaya dirençli ve öngörülebilirdir."
+      },
+      {
+        "soru": "Pirinç kabuğu veya saman gibi bitki küllerinin kalın uygulandığında yarattığı opalesan mavi (Chun etkisi) hangi mekanizmayla oluşur?",
+        "cevap": "Silika ve kalsiyum-fosfatça zengin iki ayrı mikro faza (sıvı-sıvı faz ayrılması) ayrılan damlacıkların ışığı saçmasıyla oluşur."
+      }
+    ]
+  },
+  "İlkel Seramik, Kap Kacak ve Tava Üretimi.docx": {
+    "ozet": [
+      "Düşük sıcaklıkta (750-850 °C) çukur pişirimi ile doğrudan ateşe dayanıklı terakota kaplar üretilebilir.",
+      "Kuruma ve pişme çatlaklarını önlemek için hamura %20-25 oranında şamot veya kalsit gibi inert temper eklenmelidir.",
+      "550-600 °C dehidroksilasyon eşiği ile kaolinit yapısı geri dönüşümsüz seramik fazına (metakaolin) dönüşür.",
+      "Açkılama ve pişme sonrası balmumu/yağ uygulaması ile mikroskobik gözenekler kapatılarak hidrofobik sızdırmazlık sağlanır."
+    ],
+    "quiz": [
+      {
+        "soru": "Kaolinit mineralinin 550-600 °C üzerinde dehidroksilasyon ile dönüştüğü amorf fazın adı nedir?",
+        "cevap": "Metakaolin"
+      },
+      {
+        "soru": "Kalsit (CaCO₃) temper kullanıldığında seramik duvarının parçalanmasına (lime popping) yol açan aşılması yasak kritik sıcaklık sınırı nedir?",
+        "cevap": "750-800 °C"
+      },
+      {
+        "soru": "Kil ve kum içindeki serbest kuvars kristallerinin ani hacim değişimi yaşadığı kritik sıcaklık noktası kaç °C'dir?",
+        "cevap": "573 °C"
+      }
+    ]
+  },
+  "İlkel Çimento ve Beton Üretimi.docx": {
+    "ozet": [
+      "Kireçtaşı 850–1000 °C sıcaklıkta 24–72 saat pişirilerek kalsiyum karbonat (CaCO₃) yapısındaki taş, gözenekli sönmemiş kirece (CaO) dönüştürülür.",
+      "Sönmemiş kireç (CaO) suyla birleştirildiğinde şiddetli ekzotermik tepkimeyle sönmüş kirece (Ca(OH)₂) dönüşür; asla kirecin üzerine su dökülmez, her zaman su kaba konup kireç azar azar eklenir.",
+      "İlkel betonu oluşturan puzolanik reaksiyon için karışıma tuğla tozu veya vulkanik kül gibi reaktif silika ve alümina içeren maddeler eklenerek suda çözünmeyen C-S-H jelleri elde edilir.",
+      "Hidrolik beton karışım hacim oranı 1 kısım sönmüş kireç, 1 ile 1.5 kısım puzolan ve 2 ile 3 kısım temiz agrega (kum/çakıl) şeklinde olmalıdır."
+    ],
+    "quiz": [
+      {
+        "soru": "Kireçtaşının termal parçalanması (kalsinasyonu) hangi sıcaklık aralığında gerçekleşir?",
+        "cevap": "850–1000 °C"
+      },
+      {
+        "soru": "Sönmemiş kireç (CaO) ile suyun tepkimesinde dikkat edilmesi gereken en kritik güvenlik kuralı nedir?",
+        "cevap": "Asla kirecin üzerine su dökülmemelidir; her zaman su kaba konup kireç azar azar suya eklenmelidir."
+      },
+      {
+        "soru": "İlkel çimento ve betonda su altında sertleşmeyi ve yüksek dayanımı sağlayan ana bağlayıcı jel hangisidir?",
+        "cevap": "Kalsiyum silikat hidrat (C-S-H) jeli"
+      }
+    ]
+  },
+  "İzabe Ocağı, Körük ve Tüyer Sistemleri.docx": {
+    "ozet": [
+      "Kil, su ile karıştırıldığında plastisite ve kohezyon kazanarak işlenebilir ve kuruduğunda şeklini koruyan bir malzemedir.",
+      "İzabe ocağı sıvasında 1 ölçü kil, 2 ölçü dere kumu ve 1 ölçü saman/ot karışımı termal büzülmeyi ve çatlamayı önler.",
+      "Tüyer borusu, ocağın tabanından 5-6 cm yukarıda ve 20-30 derece aşağı eğimli monte edilerek erimiş metal tıkanıklığı önlenir.",
+      "Körük sistemlerinde tek yönlü valf (klape) mekanizması ve çift körük kullanımı kesintisiz oksijen akışı sağlar."
+    ],
+    "quiz": [
+      {
+        "soru": "Kilin plastisite ve kohezyon kazanabilmesi için mutlaka hangi sıvı ile karıştırılması gereklidir?",
+        "cevap": "Su"
+      },
+      {
+        "soru": "İzabe ocağı sıva harcında büzülmeyi önleyen iskelet görevi gören malzeme nedir?",
+        "cevap": "Yıkanmış dere kumu (iri kuvars kumu)"
+      },
+      {
+        "soru": "Tüyer borusunun ocağın tabanından kaç cm yukarıda durması gerekir?",
+        "cevap": "5-6 cm"
+      }
+    ]
+  },
+  "Kamp Termodinamiği ve Ateş Geometrisi.docx": {
+    "ozet": [
+      "Açık ateş enerjisinin yaklaşın %80'i konveksiyonla yükselir; kızılötesi ışınım ise ters kare yasasına göre mesafeyle hızla azalır.",
+      "Ateş arkasına kurulan yansıtıcı duvar hem kızılötesi enerjiyi barınağa yönlendirir hem de rüzgarı keserek yanma verimini artırır.",
+      "Islak nehir taşları yüksek sıcaklıkta içindeki suyun genleşmesiyle patlayarak şarapnel etkisi yaratır; yalnızca magmatik kayaçlar kullanılmalıdır.",
+      "Ateş ile barınak arasında havalandırma bırakılmaması ölümcül karbonmonoksit (CO) birikimine ve eksik yanmaya yol açar."
+    ],
+    "quiz": [
+      {
+        "soru": "Ateş merkezinden 1 metre mesafedeki kızılötesi akı, mesafe 2 metreye çıktığında yüzde kaçına geriler?",
+        "cevap": "%25"
+      },
+      {
+        "soru": "Islak nehir taşlarının veya tortul kayaçların ateş içinde patlamasının temel termodinamik sebebi nedir?",
+        "cevap": "Taş içindeki suyun buharlaşarak kapalı gözeneklerde yüksek hacimsel genleşme basıncı üretmesi."
+      },
+      {
+        "soru": "Alev sıcaklığını 600 °C'den 900 °C'ye çıkarmak Stefan-Boltzmann yasasına göre yayılan kızılötesi akıyı yaklaşık kaç kat artırır?",
+        "cevap": "3.2 kat"
+      }
+    ]
+  },
+  "Odun Külünden Küllü Su (Potas) Üretimi.docx": {
+    "ozet": [
+      "Sert agaclar potasyum iyonlari biriktirir; yakildiktan sonra kalan kulu suyla süzerek potasyum karbonat aciga cikarilir.",
+      "Süzme isleminde alüminyum kap kullanilmamali, yumusak su tercih edilmeli ve tabana filtre katmanlari dosenmelidir.",
+      "Süzülen küllü suyun kuvveti yumurta veya tüy testiyle kontrol edilir; yeterli kivama gelen su bazik ozellik kazanir.",
+      "Küllü suyun kaynatilmasi ve bazi kimyasallarla tepkimeye sokulmasiyla pearl ash, güherçile ve kostik potas elde edilebilir."
+    ],
+    "quiz": [
+      {
+        "soru": "Küllü su üretiminde neden çam veya ladin gibi yumusak agaclar degil de meşe ve kayin gibi sert agaclar tercih edilmelidir?",
+        "cevap": "Sert agaclar topraktan daha fazla potasyum iyonu emdigi ve külündeki mineral orani daha yüksek oldugu için."
+      },
+      {
+        "soru": "Süzme kabı hazirlanirken neden alüminyum kap kullanmaktan kacinilmalidir?",
+        "cevap": "Cünkü olusan güçlü baz alüminyumla tepkimeye girerek metali eritir."
+      },
+      {
+        "soru": "Süzülen küllü suyun sabun ve deri isleri için yeterince güclü oldugu hangi testlerle anlasilir?",
+        "cevap": "Yumurta testi (yumurtanin yüzeyde bozuk para büyüklügünde kalmasi) veya tüy testi (tüyün 10-15 dakikada erimesi)."
+      }
+    ]
+  },
+  "Sabun Üretimi (Saponifikasyon).docx": {
+    "ozet": [
+      "Trigliserit yapısındaki yağların kuvvetli alkali ile saponifikasyon reaksiyonu sonucu sabun üretilir.",
+      "Küllü su ile elde edilen potasyum sabunu yumuşak kıvamlidır, sert sabun için tuzla çöktürme (salting out) uygulanır.",
+      "Üretimde alüminyum veya bakır kap kullanılmamalı, çelik veya emaye tercih edilmelidir.",
+      "Elde edilen sabun kalitesinin artması ve pH değerinin düşmesi için 2-4 hafta kürlenmelidir."
+    ],
+    "quiz": [
+      {
+        "soru": "Saponifikasyon reaksiyonunda yağlar hangi ortamda kuvvetli alkali ile tepkimeye girer?",
+        "cevap": "Sıcak ortamda"
+      },
+      {
+        "soru": "Sıvı veya yumuşak potasyum sabununu kalıp gibi sert bir sabuna dönüştürmek için hangi madde eklenir?",
+        "cevap": "Sofra tuzu (sodyum klorür)"
+      },
+      {
+        "soru": "Sabun üretiminde alkali ve yağın tamamen birleştiğini gösteren kıvam durumuna ne ad verilir?",
+        "cevap": "İz (Trace) noktası"
+      }
+    ]
+  },
+  "Söğüt Ağacı ve İp Üretim Kimyası.docx": {
+    "ozet": [
+      "Söğüt lifleri, dış mantar tabakası ile odunsu ksilem arasındaki soymuk katmanında bulunur ve yüksek çekme mukavemetine sahiptir.",
+      "Havuzlama sürecinde Clostridium bakterileri pektini parçalarken selüloz lifleri zarar görmez; bu süre ılık ve alkali suda 24-36 saate düşürülebilir.",
+      "Liflerin taşıma kapasitesi kimyasal bağa değil, Z-büküm ve S-sarma kullanan ters burulma (reverse-wrap) sürtünme mekanizmasına dayanır.",
+      "Kısa liflerin eklenmesinde (splicing) düğüm kullanılmaz; uç uca bindirilen lifler sürtünme ve ters tork kilidiyle sağlamlaştırılır."
+    ],
+    "quiz": [
+      {
+        "soru": "Söğüt kabuğundaki lifleri birbirine bağlayan pektin matrisini parçalayan bakteriler hangi türdür?",
+        "cevap": "Clostridium türleri"
+      },
+      {
+        "soru": "Havuzlama sürecini yavaşlatan ancak ipe çürümeye karşı doğal direnç kazandıran bileşik nedir?",
+        "cevap": "Salisin ve tanen"
+      },
+      {
+        "soru": "Liflerin kendi ekseninde saat yönünde bükülmesine ne ad verilir?",
+        "cevap": "Z-büküm"
+      }
+    ]
+  },
+  "Çam Reçinesi Yapıştırıcı Üretimi.docx": {
+    "ozet": [
+      "Kompozit matris: Amorf çam reçinesi (basınç) + un kıvamında siyah odun kömürü (çatlak durdurucu) + kuru ot veya selüloz lifleri (çekme mukavemeti).",
+      "Isıtma ve temizlik: Reçine doğrudan alevsiz, köz kenarında 70–90 °C’de eritilir; yüzeydeki kalıntılar sıyrılır (doğrudan alev polimer zincirlerini yakar).",
+      "Karıştırma ve şekillendirme: Tam yanmış kömür tozu parlak siyah çamur kıvamına dek azar azar eklenir, ardından lif (ve varsa mercimek kadar balmumu/iç yağı) yoğrulup 45–50 °C’de ıslak elle dala sarılır.",
+      "Uygulama: Yüzeyler kuru ve yağsız olmalı, termal şoku önlemek için parçalar önceden ısıtılmalıdır; soğuma sonrası sinir veya lif sargı yapılıp ince reçineyle mühürlenir."
+    ],
+    "quiz": [
+      {
+        "soru": "Karışıma neden yanmamış kahverengi odun değil, yalnızca tamamen yanmış siyah odun kömürü eklenir?",
+        "cevap": "Kahverengi odun nem içerdiği için sıcak karışımda buhar kabarcığı oluşturur; un kıvamında öğütülmüş siyah kömür ise ilerleyen çatlak uçlarına set çekerek darbe enerjisini sönümler."
+      },
+      {
+        "soru": "Çam reçinesi kaç °C’de erimeye başlar ve neden doğrudan alev üzerine konulmaz?",
+        "cevap": "70–90 °C civarında erir ve közlerin kenarında ısıtılmalıdır. Doğrudan alev temasında uçucu yağlar tutuşur ve polimer zincirleri yanarak yapışma özelliğini kaybeder."
+      },
+      {
+        "soru": "Uygulama öncesi ahşap yuva ve taş/metal uç neden hafifçe ön ısıtmaya tabi tutulur?",
+        "cevap": "Soğuk yüzeye sürülen erimiş reçine termal şok nedeniyle anında donar ve yüzeye nüfuz edemez; ön ısıtma yapıştırıcının yüzeye tutunmasını sağlar."
+      }
+    ]
+  },
+  "Çok Katmanlı Su Filtresi Mantığı.docx": {
+    "ozet": [
+      "Aktif kömür yüzey alanı mikro ve mezogözenekler sayesinde 500 ile 1500 m²/g aralığına çıkarılarak adsorpsiyon kapasitesi artırılır.",
+      "Kömür ve kum filtreleri suyu berraklaştırıp koku giderse de bakteri, virüs ve parazitleri öldürmez, su mutlaka kaynatılmalıdır.",
+      "Sahada asidik sıvı ile 12 ile 24 saat bekletilip durulanan kömürün gözenek ağı aktif hale getirilir.",
+      "Katmanlı filtre sıralaması alttan üste doğru çim/kumaş, aktif kömür, ince kum ve çakıl taşları şeklinde yapılır."
+    ],
+    "quiz": [
+      {
+        "soru": "Aktif karbonun çalışma prensibi olan adsorpsiyon hangi kuvvetler ile gerçekleşir?",
+        "cevap": "Zayıf Van der Waals kuvvetleri."
+      },
+      {
+        "soru": "Sert ağaç kömürünün gözeneklerini açmak için sahada hangi oranlarda karışım kullanılır?",
+        "cevap": "3 ölçü su ve 1 ölçü asidik sıvı karışımı."
+      },
+      {
+        "soru": "Çok katmanlı su filtresinde en altta kömürün akmasını önlemek için ne kullanılır?",
+        "cevap": "Kuru çim/ot veya temiz kumaş."
+      }
+    ]
+  }
+}

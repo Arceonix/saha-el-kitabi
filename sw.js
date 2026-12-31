@@ -1,4 +1,4 @@
-const CACHE_NAME = "saha-el-kitabi-20270101-005118";
+const CACHE_NAME = "saha-el-kitabi-20270101-013610";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -33,6 +33,24 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (url.pathname.includes("/videolar/")) return;
+
+  // Sesli kitap MP3 dosyaları: ilk açılışta hepsini indirme; kullanıcı dinlediğinde önbelleğe al
+  if (url.pathname.includes("/sesler/") || url.pathname.endsWith(".mp3")) {
+    event.respondWith(
+      caches.open("saha-el-kitabi-audio-v1").then((audioCache) =>
+        audioCache.match(req).then((cached) => {
+          if (cached) return cached;
+          return fetch(req).then((res) => {
+            if (res && res.status === 200 && (res.type === "basic" || res.type === "cors")) {
+              audioCache.put(req, res.clone());
+            }
+            return res;
+          });
+        })
+      )
+    );
+    return;
+  }
 
   // HTML / sayfa açılışları: önce güncel sürümü çek, çevrimdışıysa önbellekten aç
   if (req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/")) {
