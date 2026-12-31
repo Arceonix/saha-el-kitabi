@@ -26,7 +26,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from docx import Document
-from docx.oxml.ns import qn
+from docx.oxml import parse_xml
+from docx.oxml.ns import nsdecls, qn
+from docx.shared import Pt, RGBColor
 from docx.text.paragraph import Paragraph
 from google import genai
 
@@ -35,7 +37,6 @@ from otomatik_rehber import (
     DEFAULT_MODEL,
     DEFAULT_THINKING,
     ROOT,
-    add_callout_box,
     add_inline_runs,
     apply_num_id,
     call_gemini,
@@ -221,19 +222,117 @@ def parse_enrichment_blocks(md_text: str) -> list[tuple[str, str]]:
     return blocks
 
 
+def has_style(doc: Document, style_name: str) -> bool:
+    """Belgede belirtilen Word stilinin tanımlı olup olmadığını kontrol eder."""
+    try:
+        _ = doc.styles[style_name]
+        return True
+    except KeyError:
+        return False
+
+
+def apply_default_table_borders(table) -> None:
+    """'Table Grid' stili olmayan belgelerde tabloya ince gri kenarlık uygular."""
+    tbl_pr = table._tbl.tblPr
+    existing = tbl_pr.find(qn("w:tblBorders"))
+    if existing is not None:
+        tbl_pr.remove(existing)
+    borders = parse_xml(
+        f'<w:tblBorders {nsdecls("w")}>'
+        '<w:top w:val="single" w:sz="4" w:space="0" w:color="BFBFBF"/>'
+        '<w:left w:val="single" w:sz="4" w:space="0" w:color="BFBFBF"/>'
+        '<w:bottom w:val="single" w:sz="4" w:space="0" w:color="BFBFBF"/>'
+        '<w:right w:val="single" w:sz="4" w:space="0" w:color="BFBFBF"/>'
+        '<w:insideH w:val="single" w:sz="4" w:space="0" w:color="BFBFBF"/>'
+        '<w:insideV w:val="single" w:sz="4" w:space="0" w:color="BFBFBF"/>'
+        '</w:tblBorders>'
+    )
+    tbl_pr.append(borders)
+
+
+def safe_add_callout_box(doc: Document, title: str, lines: list[str]) -> None:
+    """'Table Grid' stili eksik belgelerde de çökmeden vurgulu Saha Özet Kutusu ekler."""
+    tbl = doc.add_table(rows=1, cols=1)
+    if has_style(doc, "Table Grid"):
+        tbl.style = "Table Grid"
+    cell = tbl.rows[0].cells[0]
+    tc_pr = cell._tc.get_or_add_tcPr()
+
+    shd = parse_xml(f'<w:shd {nsdecls("w")} w:fill="FFF4E0"/>')
+    tc_pr.append(shd)
+
+    borders = parse_xml(
+        f'<w:tcBorders {nsdecls("w")}>'
+        '<w:top w:val="single" w:sz="4" w:space="0" w:color="E09F3E"/>'
+        '<w:left w:val="single" w:sz="24" w:space="0" w:color="C97B12"/>'
+        '<w:bottom w:val="single" w:sz="4" w:space="0" w:color="E09F3E"/>'
+        '<w:right w:val="single" w:sz="4" w:space="0" w:color="E09F3E"/>'
+        '</w:tcBorders>'
+    )
+    tc_pr.append(borders)
+
+    margins = parse_xml(
+        f'<w:tcMar {nsdecls("w")}>'
+        '<w:top w:w="120" w:type="dxa"/>'
+        '<w:left w:w="180" w:type="dxa"/>'
+        '<w:bottom w:w="120" w:type="dxa"/>'
+        '<w:right w:w="160" w:type="dxa"/>'
+        '</w:tcMar>'
+    )
+    tc_pr.append(margins)
+
+    p_title = cell.paragraphs[0]
+    r_title = p_title.add_run(title)
+    r_title.bold = True
+    r_title.font.size = Pt(12)
+    r_title.font.color.rgb = RGBColor(0x7A, 0x43, 0x00)
+
+    for raw in lines:
+        item = re.sub(r"^[-*+]\s+", "", raw.strip())
+        if not item:
+            continue
+        p = cell.add_paragraph()
+        p.paragraph_format.space_before = Pt(2)
+        p.paragraph_format.space_after = Pt(2)
+        add_inline_runs(p, "• " + item)
+
+    doc.add_paragraph()
+
+
+def safe_add_heading(doc: Document, text: str, level: int) -> None:
+    """'Heading N' stili eksikse kalın/büyük Normal paragraf ekler."""
+    style_name = f"Heading {level}"
+    if has_style(doc, style_name):
+        doc.add_heading(text, level=level)
+        return
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(10)
+    p.paragraph_format.space_after = Pt(4)
+    r = p.add_run(text)
+    r.bold = True
+    r.font.size = Pt({1: 16, 2: 14, 3: 12}.get(level, 11))
+
+
 def render_markdown_elements(doc: Document, md_text: str) -> list:
     """
     Markdown metnini otomatik_rehber.py yardımcılarını kullanarak doc üzerinde
     Word elementlerine (paragraf, tablo, callout-box, hyperlink, sıfırlanan liste)
     dönüştürür ve oluşturulan yeni XML elementlerini sırasıyla döndürür.
+    Eksik stillere (Table Grid, List Bullet, List Number, Heading N) dayanıklıdır.
     """
     body = doc.element.body
-    before_ids = {id(el) for el in body}
+    # before_els canlı referans tutar; böylece lxml proxy id() çakışması yaşanmaz
+    before_els = list(body)
+    before_set = set(before_els)
+    use_table_grid = has_style(doc, "Table Grid")
+    use_list_bullet = has_style(doc, "List Bullet")
+    use_list_number = has_style(doc, "List Number")
 
     lines = md_text.splitlines()
     i = 0
     in_ordered_list = False
     current_ol_num_id: int | None = None
+    ol_counter = 0
 
     while i < len(lines):
         raw = lines[i]
@@ -246,6 +345,7 @@ def render_markdown_elements(doc: Document, md_text: str) -> list:
         if re.fullmatch(r"[-*_]{3,}", line):
             in_ordered_list = False
             current_ol_num_id = None
+            ol_counter = 0
             i += 1
             continue
 
@@ -254,6 +354,7 @@ def render_markdown_elements(doc: Document, md_text: str) -> list:
         if h_match:
             in_ordered_list = False
             current_ol_num_id = None
+            ol_counter = 0
             level = min(len(h_match.group(1)), 3)
             heading_text = h_match.group(2).strip()
 
@@ -268,12 +369,12 @@ def render_markdown_elements(doc: Document, md_text: str) -> list:
                         box_lines.append(nxt)
                     i += 1
                 if box_lines:
-                    add_callout_box(doc, heading_text, box_lines)
+                    safe_add_callout_box(doc, heading_text, box_lines)
                 else:
-                    doc.add_heading(heading_text, level=2)
+                    safe_add_heading(doc, heading_text, level=2)
                 continue
 
-            doc.add_heading(heading_text, level=level)
+            safe_add_heading(doc, heading_text, level=level)
             i += 1
             continue
 
@@ -281,6 +382,7 @@ def render_markdown_elements(doc: Document, md_text: str) -> list:
         if "|" in line and i + 1 < len(lines) and is_table_separator(lines[i + 1]):
             in_ordered_list = False
             current_ol_num_id = None
+            ol_counter = 0
             headers = parse_table_row(line)
             i += 2
             rows_data: list[list[str]] = []
@@ -291,7 +393,10 @@ def render_markdown_elements(doc: Document, md_text: str) -> list:
             col_count = max(len(headers), max((len(r) for r in rows_data), default=0))
             if col_count > 0:
                 table = doc.add_table(rows=1 + len(rows_data), cols=col_count)
-                table.style = "Table Grid"
+                if use_table_grid:
+                    table.style = "Table Grid"
+                else:
+                    apply_default_table_borders(table)
                 for c_idx in range(col_count):
                     cell_p = table.rows[0].cells[c_idx].paragraphs[0]
                     val = headers[c_idx] if c_idx < len(headers) else ""
@@ -309,8 +414,16 @@ def render_markdown_elements(doc: Document, md_text: str) -> list:
         if ul_match:
             in_ordered_list = False
             current_ol_num_id = None
-            p = doc.add_paragraph(style="List Bullet")
-            add_inline_runs(p, ul_match.group(1))
+            ol_counter = 0
+            if use_list_bullet:
+                p = doc.add_paragraph(style="List Bullet")
+                add_inline_runs(p, ul_match.group(1))
+            else:
+                p = doc.add_paragraph()
+                p.paragraph_format.left_indent = Pt(18)
+                p.paragraph_format.space_before = Pt(1)
+                p.paragraph_format.space_after = Pt(2)
+                add_inline_runs(p, "• " + ul_match.group(1))
             i += 1
             continue
 
@@ -318,23 +431,33 @@ def render_markdown_elements(doc: Document, md_text: str) -> list:
         ol_match = re.match(r"^\d+[\.\)]\s+(.+)$", line)
         if ol_match:
             if not in_ordered_list:
-                current_ol_num_id = create_restarted_num_id(doc)
+                current_ol_num_id = create_restarted_num_id(doc) if use_list_number else None
                 in_ordered_list = True
-            p = doc.add_paragraph(style="List Number")
-            if current_ol_num_id is not None:
-                apply_num_id(p, current_ol_num_id)
-            add_inline_runs(p, ol_match.group(1))
+                ol_counter = 0
+            ol_counter += 1
+            if use_list_number:
+                p = doc.add_paragraph(style="List Number")
+                if current_ol_num_id is not None:
+                    apply_num_id(p, current_ol_num_id)
+                add_inline_runs(p, ol_match.group(1))
+            else:
+                p = doc.add_paragraph()
+                p.paragraph_format.left_indent = Pt(18)
+                p.paragraph_format.space_before = Pt(1)
+                p.paragraph_format.space_after = Pt(2)
+                add_inline_runs(p, f"{ol_counter}. " + ol_match.group(1))
             i += 1
             continue
 
         # Normal paragraf
         in_ordered_list = False
         current_ol_num_id = None
+        ol_counter = 0
         p = doc.add_paragraph()
         add_inline_runs(p, line)
         i += 1
 
-    return [el for el in body if id(el) not in before_ids]
+    return [el for el in body if el not in before_set]
 
 
 def insert_elements_before(anchor, elements: list) -> None:
