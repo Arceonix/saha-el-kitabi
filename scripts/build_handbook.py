@@ -100,7 +100,7 @@ CATEGORIES = [
 
 # Bilinen dosyalar için kesin kategori, etiket ve video eşleştirmeleri
 DOC_META: dict[str, dict[str, Any]] = {
-    "Hayatta Kalma Barınakları.docx": {
+    "Hayatta kalma barınakları.docx": {
         "title": "Hayatta Kalma Barınakları",
         "category": "ates-barinak",
         "tags": ["barınak", "ısı yalıtımı", "kış", "quinzee", "debris hut", "super shelter"],
@@ -122,7 +122,7 @@ DOC_META: dict[str, dict[str, Any]] = {
         ],
     },
     "Çok Katmanlı Su Filtresi Mantığı.docx": {
-        "title": "Çok Katmanlı Su Filtresi Mantığı",
+        "title": "Çok Katmanlı Su Filtresi",
         "category": "su-hijyen",
         "tags": ["su", "filtre", "kömür", "kum", "çakıl", "arıtma"],
         "videos": [],
@@ -134,7 +134,7 @@ DOC_META: dict[str, dict[str, Any]] = {
         "videos": [],
     },
     "Odun Külünden Küllü Su (Potas) Üretimi.docx": {
-        "title": "Odun Külünden Küllü Su (Potas / Lye)",
+        "title": "Odun Külünden Küllü Su",
         "category": "su-hijyen",
         "tags": ["odun külü", "küllü su", "potas", "alkali", "sabun"],
         "videos": [
@@ -143,7 +143,7 @@ DOC_META: dict[str, dict[str, Any]] = {
         ],
     },
     "Sabun Üretimi (Saponifikasyon).docx": {
-        "title": "Sabun Üretimi (Saponifikasyon)",
+        "title": "Sabun Üretimi",
         "category": "su-hijyen",
         "tags": ["sabun", "odun külü", "küllü su", "yağ", "kimya"],
         "videos": [
@@ -169,7 +169,7 @@ DOC_META: dict[str, dict[str, Any]] = {
         ],
     },
     "Hayvan Derisi ve Tendonundan Tutkal (Hide Glue) Üretimi.docx": {
-        "title": "Hayvan Derisi ve Tendonundan Tutkal (Hide Glue)",
+        "title": "Deri ve Tendon Tutkalı",
         "category": "yapistirici-kimya",
         "tags": ["deri", "tendon", "tutkal", "kolajen", "yapıştırıcı"],
         "videos": [
@@ -185,7 +185,7 @@ DOC_META: dict[str, dict[str, Any]] = {
         ],
     },
     "Söğüt Ağacı ve İp Üretim Kimyası.docx": {
-        "title": "Söğüt Ağacı ve İp Üretim Kimyası",
+        "title": "Söğüt Lifi ve İp Üretimi",
         "category": "deri-ip",
         "tags": ["söğüt", "ip", "lif", "ters burulma", "havuzlama"],
         "videos": [
@@ -195,7 +195,7 @@ DOC_META: dict[str, dict[str, Any]] = {
         ],
     },
     "Doğal Liflerin Bitkisel Boyanması ve Renk Sabitleme.docx": {
-        "title": "Doğal Liflerin Bitkisel Boyanması ve Renk Sabitleme",
+        "title": "Bitkisel Lif Boyama ve Renk Sabitleme",
         "category": "deri-ip",
         "tags": ["lif", "ip", "tanen", "kabuk", "kimya"],
         "videos": [
@@ -204,7 +204,7 @@ DOC_META: dict[str, dict[str, Any]] = {
         ],
     },
     "Doğal Tanen Ekstraksiyonu (Meşe Palamudu ve Ağaç Kabuğu).docx": {
-        "title": "Doğal Tanen Ekstraksiyonu (Meşe Palamudu & Ağaç Kabuğu)",
+        "title": "Doğal Tanen Ekstraksiyonu",
         "category": "deri-ip",
         "tags": ["tanen", "meşe palamudu", "kabuk", "ekstraksiyon", "deri"],
         "videos": [
@@ -215,7 +215,7 @@ DOC_META: dict[str, dict[str, Any]] = {
         ],
     },
     "Bitkisel Deri Tabaklama (Meşe Palamudu Taneni ile Sepileme).docx": {
-        "title": "Bitkisel Deri Tabaklama (Meşe Palamudu Taneni ile Sepileme)",
+        "title": "Bitkisel Deri Tabaklama",
         "category": "deri-ip",
         "tags": ["deri", "tabaklama", "tanen", "sepileme", "meşe palamudu"],
         "videos": [
@@ -225,7 +225,7 @@ DOC_META: dict[str, dict[str, Any]] = {
         ],
     },
     "İlkel Seramik, Kap Kacak ve Tava Üretimi.docx": {
-        "title": "İlkel Seramik, Kap Kacak ve Tava Üretimi",
+        "title": "İlkel Seramik Üretimi",
         "category": "seramik-cam",
         "tags": ["kil", "seramik", "ateş kili", "çömlek", "beton"],
         "videos": [
@@ -242,7 +242,7 @@ DOC_META: dict[str, dict[str, Any]] = {
         ],
     },
     "İlkel Cam ve Seramik Sırrı (Ash Glaze).docx": {
-        "title": "İlkel Cam ve Seramik Sırrı (Ash Glaze)",
+        "title": "İlkel Cam ve Seramik Sırrı",
         "category": "seramik-cam",
         "tags": ["cam", "sır", "ash glaze", "odun külü", "silika", "kum"],
         "videos": [
@@ -251,7 +251,7 @@ DOC_META: dict[str, dict[str, Any]] = {
         ],
     },
     "İzabe Ocağı, Körük ve Tüyer Sistemleri.docx": {
-        "title": "İzabe, Körük, Tüyer ve Maden Ocağı",
+        "title": "İzabe Ocağı, Körük ve Tüyer",
         "category": "metal-alet",
         "tags": ["izabe", "körük", "tüyer", "maden", "metal", "fırın"],
         "videos": [
@@ -261,7 +261,7 @@ DOC_META: dict[str, dict[str, Any]] = {
         ],
     },
     "Bıçak Kesit Geometrileri ve Ağız Açısı (Grind).docx": {
-        "title": "Bıçak Kesit Geometrileri ve Ağız Açısı (Grind)",
+        "title": "Bıçak Kesit ve Ağız Geometrileri",
         "category": "metal-alet",
         "tags": ["bıçak", "grind", "ağız açısı", "scandi", "convex", "flat", "hollow"],
         "videos": [
@@ -939,9 +939,13 @@ def collect_videos() -> list[dict[str, Any]]:
     else:
         video_filenames = []
 
-    # videolar/ yoksa veya boşsa doğrudan youtube_videos.json kaydından üret (fallback build mode)
-    if not video_filenames and yt_meta_map:
-        video_filenames = sorted(yt_meta_map.keys())
+    # Yerel .mp4 dosyaları ile veri/youtube_videos.json kayıtlarını birleştir (tekilleştirilmiş)
+    if yt_meta_map:
+        seen_names = {norm_match_key(fn) for fn in video_filenames}
+        for yt_fn in sorted(yt_meta_map.keys()):
+            if yt_fn not in video_filenames and norm_match_key(yt_fn) not in seen_names:
+                video_filenames.append(yt_fn)
+                seen_names.add(norm_match_key(yt_fn))
 
     all_video_keys = {norm_match_key(fn) for fn in video_filenames}
 

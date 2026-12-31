@@ -1,0 +1,1379 @@
+1
+00:00:01,560 --> 00:00:03,920
+Herkese merhaba, nasılsınız?
+
+2
+00:00:03,920 --> 00:00:05,440
+Aslında bu videoyu
+
+3
+00:00:05,440 --> 00:00:07,360
+yüklediğim gün çekiyorum. Dolayısıyla, bu
+
+4
+00:00:07,360 --> 00:00:09,840
+video biraz fazla sade ve
+
+5
+00:00:09,840 --> 00:00:12,200
+doğrudan konuya odaklı olabilir.
+
+6
+00:00:12,200 --> 00:00:14,600
+Geçen hafta
+
+7
+00:00:14,600 --> 00:00:17,160
+ilkel ateş yakma yöntemlerinden bazılarını ele aldık.
+
+8
+00:00:17,160 --> 00:00:20,360
+Bu hafta
+
+9
+00:00:20,360 --> 00:00:23,560
+suyun arıtılması ve filtrelenmesi konusunu ele alacağız.
+
+10
+00:00:23,560 --> 00:00:24,840
+Şimdi,
+
+11
+00:00:24,840 --> 00:00:26,960
+bu
+
+12
+00:00:26,960 --> 00:00:29,520
+biraz yarı ilkel bir
+
+13
+00:00:29,520 --> 00:00:31,640
+netleştirme filtresi.
+
+14
+00:00:31,640 --> 00:00:33,960
+Bu konuda çok net olmak istiyorum.
+
+15
+00:00:33,960 --> 00:00:36,520
+Bugün ürettiğimiz filtre
+
+16
+00:00:36,520 --> 00:00:38,920
+suyu arıtmayacak. Bu, suyu
+
+17
+00:00:38,920 --> 00:00:41,920
+içilebilir hale getirmez. Bu durumu netleştiriyor. Yani,
+
+18
+00:00:41,920 --> 00:00:45,040
+gidip biraz gölet suyu alıp
+
+19
+00:00:45,040 --> 00:00:48,680
+bu filtreden geçirebilirsiniz. Suyu bu filtreden birden fazla kez, yani
+
+20
+00:00:48,680 --> 00:00:50,520
+iki, üç, dört, beş kez,
+
+21
+00:00:50,520 --> 00:00:52,400
+istediğiniz kadar geçirmeniz gerekecek çünkü
+
+22
+00:00:52,400 --> 00:00:53,760
+ne kadar çok geçirirseniz
+
+23
+00:00:53,760 --> 00:00:55,160
+su o kadar berraklaşacak
+
+24
+00:00:55,160 --> 00:00:57,680
+. Yani
+
+25
+00:00:57,680 --> 00:00:59,400
+, sadece açıklığa kavuşturmak istedim. Bu bir
+
+26
+00:00:59,400 --> 00:01:03,400
+su arıtma filtresi değil,
+
+27
+00:01:03,400 --> 00:01:06,320
+su berraklaştırma filtresidir. Bu,
+
+28
+00:01:06,320 --> 00:01:08,800
+bulanıklığı giderir. Bu,
+
+29
+00:01:08,800 --> 00:01:12,240
+tortuyu temizleyen bir cihaz. Bu,
+
+30
+00:01:12,240 --> 00:01:13,560
+suyun berraklaşmasını sağlıyor, biliyorsunuz.
+
+31
+00:01:13,560 --> 00:01:15,480
+Koku ve tadı iyileştirir. Bu,
+
+32
+00:01:15,480 --> 00:01:17,720
+bakterileri yok etmiyor.
+
+33
+00:01:17,720 --> 00:01:19,600
+Virüsleri temizlemez.
+
+34
+00:01:19,600 --> 00:01:23,800
+Parazitleri ortadan kaldırmaz. Suyu
+
+35
+00:01:25,120 --> 00:01:29,360
+içilebilir hale getirmek için, filtreden geçirdikten sonra kaynatmanız gerekiyor.
+
+36
+00:01:29,360 --> 00:01:31,320
+Şimdi, tam şu anda
+
+37
+00:01:31,320 --> 00:01:32,760
+burada biraz kömür yapıyorum. Bu yüzden
+
+38
+00:01:32,760 --> 00:01:34,920
+içeride büyük bir ateş yakmıyorum.
+
+39
+00:01:34,920 --> 00:01:36,720
+Şurada biraz doğru yaptım ama
+
+40
+00:01:36,720 --> 00:01:38,480
+biraz dahaına ihtiyacım olduğunu hissediyorum.
+
+41
+00:01:38,480 --> 00:01:42,840
+Burada biraz soğumaya bırakıyorum. Yani,
+
+42
+00:01:42,840 --> 00:01:46,560
+bu filtreyi nasıl yapacağınız temel olarak şöyle:
+
+43
+00:01:46,560 --> 00:01:49,520
+Herhangi bir plastik
+
+44
+00:01:49,520 --> 00:01:51,680
+kap, mesela herhangi bir su şişesi bulabilirsiniz
+
+45
+00:01:51,680 --> 00:01:52,840
+. Ve
+
+46
+00:01:52,840 --> 00:01:56,160
+eğer hayatta kalma durumundaysanız,
+
+47
+00:01:56,160 --> 00:01:57,880
+maalesef herkes
+
+48
+00:01:57,880 --> 00:02:01,400
+her yere çöp atıyor. Çevreyi korumaya ve
+
+49
+00:02:08,720 --> 00:02:11,280
+gezegeni muhafaza etmeye gerçekten inandığım için, hiçbir yere çöp atmamaya son derece özen gösteriyorum. Biliyorsunuz, burası bizim,
+
+50
+00:02:11,280 --> 00:02:13,600
+yaşadığımız yer, bu yüzden
+
+51
+00:02:13,600 --> 00:02:15,520
+toprakların korunması ve her
+
+52
+00:02:15,520 --> 00:02:18,040
+şeyin temiz kalması, olması gerektiği gibi olması
+
+53
+00:02:18,040 --> 00:02:22,760
+benim için çok önemli. Ve
+
+54
+00:02:22,760 --> 00:02:25,320
+herkese de
+
+55
+00:02:25,320 --> 00:02:27,120
+aynı şeyi yapmalarını, aynı şekilde düşünmelerini, aynı şekilde hareket etmelerini tavsiye ediyorum ve onları buna davet ediyorum
+
+56
+00:02:27,120 --> 00:02:28,160
+.
+
+57
+00:02:28,160 --> 00:02:30,320
+Ama şunu da söylemeliyim ki,
+
+58
+00:02:30,320 --> 00:02:31,840
+plastik şişeler ve benzeri şeyler
+
+59
+00:02:31,840 --> 00:02:33,800
+her yerde, hatta ormanlarda bile var.
+
+60
+00:02:33,800 --> 00:02:35,400
+Yani, ormanın ortasında, ıssız bir yerde
+
+61
+00:02:35,400 --> 00:02:38,959
+, aşağı bakıp
+
+62
+00:02:38,959 --> 00:02:41,240
+kullanabileceğiniz bir plastik şişe veya benzeri bir şey bulabilirsiniz. Bambu bile kullanabilirsiniz,
+
+63
+00:02:41,240 --> 00:02:44,880
+ya da
+
+64
+00:02:44,880 --> 00:02:47,959
+bir
+
+65
+00:02:47,959 --> 00:02:49,520
+sopa ya da benzeri bir şey, mesela bir kütüğü, içini oyarak da kullanabilirsiniz
+
+66
+00:02:49,520 --> 00:02:51,720
+. Yani
+
+67
+00:02:51,720 --> 00:02:54,440
+bir dal, demek istediğim bu, ama evet, bu
+
+68
+00:02:54,440 --> 00:02:56,880
+en kolay ve en iyi yöntem. Şey
+
+69
+00:02:56,880 --> 00:02:58,080
+, biliyorsunuz, burası benim
+
+70
+00:02:58,080 --> 00:03:01,200
+kamp alanım, bu yüzden etrafta birkaç boş plastik
+
+71
+00:03:01,200 --> 00:03:03,360
+su şişesi var, bu yüzden
+
+72
+00:03:03,360 --> 00:03:04,880
+[boğazını temizler]
+
+73
+00:03:04,880 --> 00:03:06,640
+size
+
+74
+00:03:06,640 --> 00:03:11,000
+neler olup bittiğini, bunun nasıl yapıldığını göstermek için bunları kullanacağım.
+
+75
+00:03:12,320 --> 00:03:17,160
+Bu ip,
+
+76
+00:03:17,160 --> 00:03:18,680
+yapım işlemi bittiğinde onu asmak için.
+
+77
+00:03:18,680 --> 00:03:21,959
+Ama burada yapmanız gereken şey,
+
+78
+00:03:34,760 --> 00:03:37,480
+ilkini buradan kesmek.
+
+79
+00:03:48,800 --> 00:03:51,519
+Bunu kaydedebilirsiniz, bilirsiniz,
+
+80
+00:03:51,519 --> 00:03:53,840
+saklayabilirsiniz, su dosyasını içine koyabilirsiniz
+
+81
+00:03:53,840 --> 00:03:56,400
+veya her neyse.
+
+82
+00:03:56,400 --> 00:03:57,880
+Çakıl.
+
+83
+00:03:57,880 --> 00:04:00,040
+Ve tıpkı
+
+84
+00:04:00,040 --> 00:04:03,240
+hayatta kalma durumunda olduğu gibi çakıl taşları da bulabilirsiniz.
+
+85
+00:04:03,240 --> 00:04:04,800
+Çamlık alanlara ve
+
+86
+00:04:04,800 --> 00:04:06,720
+nehir kıyılarına bakabilirsiniz.
+
+87
+00:04:06,720 --> 00:04:08,959
+Biliyorsunuz, her türlü patikada
+
+88
+00:04:08,959 --> 00:04:11,240
+küçük çakıl taşları ve kum
+
+89
+00:04:11,240 --> 00:04:14,040
+taneleri olur.
+
+90
+00:04:15,840 --> 00:04:18,000
+Bakabileceğiniz bazı noktalar var.
+
+91
+00:04:18,000 --> 00:04:22,160
+Yani,
+
+92
+00:04:22,160 --> 00:04:25,120
+benim deneyimime göre, çakıl bulmak için en başarılı yerler nehir kenarları ve patikalar olacaktır. O
+
+93
+00:04:25,120 --> 00:04:27,840
+zaman biraz iri taneli kuma ihtiyacınız var.
+
+94
+00:04:27,840 --> 00:04:30,720
+Ve biraz da ince kum. Evet.
+
+95
+00:04:30,720 --> 00:04:34,120
+Konteyner.
+
+96
+00:04:36,200 --> 00:04:38,000
+Bunu asmak için ip, kordon veya sarmaşık kullanabilirsiniz. Aşağı doğru sarkmasını istiyorsun,
+
+97
+00:04:38,000 --> 00:04:39,280
+biliyorsun.
+
+98
+00:04:39,280 --> 00:04:41,240
+Buraya iki delik açıp ipi içinden geçireceğim
+
+99
+00:04:41,240 --> 00:04:45,440
+ve böylece asılı kalacak.
+
+100
+00:04:45,440 --> 00:04:47,240
+Ve biraz kumaşa ihtiyacınız var.
+
+101
+00:04:47,240 --> 00:04:50,000
+%100 pamuk.
+
+102
+00:04:50,000 --> 00:04:52,040
+Tıpkı o kömür bezi gibi. Pamuk
+
+103
+00:04:52,040 --> 00:04:53,919
+en iyi sonucu veriyor.
+
+104
+00:04:53,919 --> 00:04:57,680
+Ve kumaşın kabın kendisinden
+
+105
+00:04:57,680 --> 00:05:01,120
+biraz daha geniş olmasını istiyorsunuz,
+
+106
+00:05:01,120 --> 00:05:02,800
+çünkü
+
+107
+00:05:02,800 --> 00:05:04,800
+katlanmasını istiyorsunuz. Bezinizde herhangi bir
+
+108
+00:05:04,800 --> 00:05:07,160
+boşluk veya
+
+109
+00:05:07,160 --> 00:05:08,508
+sızıntı olmasını istemezsiniz.
+
+110
+00:05:08,508 --> 00:05:10,200
+[boğazını temizler]
+
+111
+00:05:10,200 --> 00:05:13,400
+Kumaş veya yosun ya da her ikisini birden kullanabilirsiniz.
+
+112
+00:05:13,400 --> 00:05:18,240
+Peki, bez veya yosun ne yapıyor,
+
+113
+00:05:18,240 --> 00:05:20,640
+sanırım dumanı soluyorum.
+
+114
+00:05:20,640 --> 00:05:26,760
+Bez ve yosun,
+
+115
+00:05:26,760 --> 00:05:29,240
+kullandığınız kum ve kömürü tutuyor.
+
+116
+00:05:29,240 --> 00:05:30,720
+Çünkü
+
+117
+00:05:30,720 --> 00:05:33,040
+bu kömürü ezmeniz gerekecek. Toz haline getirmeyin,
+
+118
+00:05:33,040 --> 00:05:39,520
+bezelye tanesi büyüklüğünde granüller haline getirin.
+
+119
+00:05:39,520 --> 00:05:41,600
+Ve o bez
+
+120
+00:05:41,600 --> 00:05:44,760
+veya yosun veya her ikisi birden,
+
+121
+00:05:44,760 --> 00:05:46,640
+filtrelenen her şeyi yakalıyor.
+
+122
+00:05:46,640 --> 00:05:48,760
+Kumaşınız ve yosununuz olmadan, hiçbir
+
+123
+00:05:48,760 --> 00:05:50,960
+kontrolünüz olmaz. Kumunuz ve
+
+124
+00:05:50,960 --> 00:05:52,440
+kömürünüz sürekli akıp gidecek
+
+125
+00:05:52,440 --> 00:05:54,640
+ve suyunuz
+
+126
+00:05:54,640 --> 00:05:56,640
+simsiyah ve iğrenç görünecek. Hiçbir zaman
+
+127
+00:05:56,640 --> 00:06:00,840
+net bir sonuç çıkmayacak.
+
+128
+00:06:00,840 --> 00:06:02,800
+Odun yakarak da kömür elde edebilirsiniz. Ama her şeyin tamamen işlendiğinden emin olmak istiyorsunuz
+
+129
+00:06:02,800 --> 00:06:04,640
+, biliyorsunuz. Onu parçalara ayırdığınızda
+
+130
+00:06:04,640 --> 00:06:06,200
+,
+
+131
+00:06:06,200 --> 00:06:07,960
+kahverengi veya
+
+132
+00:06:07,960 --> 00:06:10,520
+yanmamış odun görmek istemezsiniz. Tamamen simsiyah olmalı, her tarafı iyice
+
+133
+00:06:10,520 --> 00:06:12,600
+yanmış olmalı.
+
+134
+00:06:12,600 --> 00:06:14,200
+Evet, kömür yapmak işte bu kadar
+
+135
+00:06:14,200 --> 00:06:15,400
+kolay. Şimdi, eğer
+
+136
+00:06:15,400 --> 00:06:18,680
+zor durumda kalırsanız ve her
+
+137
+00:06:18,680 --> 00:06:23,240
+ne sebeple olursa olsun,
+
+138
+00:06:23,240 --> 00:06:25,840
+hayatta kalma durumunda yanınızda marketten alınmış kömür varsa,
+
+139
+00:06:25,840 --> 00:06:29,680
+nasıl olduğunu bilmiyorum ama işte, kullanabilirsiniz.
+
+140
+00:06:29,680 --> 00:06:34,960
+Doğal odun kömürü olduğundan emin olun, yani kibritle yakılan
+
+141
+00:06:34,960 --> 00:06:37,480
+veya kimyasal madde içeren bir şey istemezsiniz
+
+142
+00:06:37,480 --> 00:06:38,960
+, biliyorsunuz,
+
+143
+00:06:38,960 --> 00:06:40,120
+suyu içeceksiniz,
+
+144
+00:06:40,120 --> 00:06:42,360
+bu yüzden doğal odun, doğal
+
+145
+00:06:42,360 --> 00:06:45,040
+kömür kullanmalısınız.
+
+146
+00:06:55,840 --> 00:07:00,000
+Filtrenin yüzey alanını artırmak için bu kömürü eziyorum.
+
+147
+00:07:03,960 --> 00:07:09,080
+Bu, safsızlıkları hapsetmeye yardımcı olur.
+
+148
+00:07:09,080 --> 00:07:11,000
+Biliyorsunuz,
+
+149
+00:07:11,000 --> 00:07:12,840
+parçalar çok büyük olursa
+
+150
+00:07:12,840 --> 00:07:17,080
+hiçbir şeyi arındırmaz. Yani,
+
+151
+00:07:17,080 --> 00:07:18,640
+çok büyük olursa hiçbir işe yaramaz, çok küçük olursa da
+
+152
+00:07:18,640 --> 00:07:20,400
+akışı çok yavaşlatır, bu yüzden
+
+153
+00:07:20,400 --> 00:07:22,400
+su düzgün bir şekilde
+
+154
+00:07:22,400 --> 00:07:25,160
+filtrelenemez. Bu yüzden,
+
+155
+00:07:25,160 --> 00:07:28,320
+dediğim gibi, bezelye büyüklüğünde granüller arıyorsunuz. Yani,
+
+156
+00:07:28,320 --> 00:07:29,520
+çok büyük ya da çok
+
+157
+00:07:29,520 --> 00:07:30,720
+küçük olmalarını istemezsiniz.
+
+158
+00:07:30,720 --> 00:07:32,120
+Toz halinde olmasını istemezsiniz, ama
+
+159
+00:07:32,120 --> 00:07:36,600
+kocaman parçalar halinde de olmasını istemezsiniz.
+
+160
+00:08:24,360 --> 00:08:25,520
+Şimdi,
+
+161
+00:08:25,520 --> 00:08:29,400
+eğer kesmek yerine yırtmak isterseniz,
+
+162
+00:08:29,400 --> 00:08:32,039
+çünkü yırtınca kenarları yıpranacak
+
+163
+00:08:32,039 --> 00:08:34,039
+ve bu da
+
+164
+00:08:34,039 --> 00:08:38,120
+daha fazla tortu tutmanıza yardımcı olacaktır.
+
+165
+00:08:42,039 --> 00:08:44,240
+Ama toprak gibi ağır ve sıkıştırılmış bir şey istemezsiniz
+
+166
+00:08:44,240 --> 00:08:50,920
+. Suyun kolayca akıp gidebileceği, iri taneli kum gibi bir kum istiyorsunuz
+
+167
+00:08:50,920 --> 00:08:54,680
+.
+
+168
+00:08:57,120 --> 00:08:58,640
+Ağır toprak kullanırsanız, toprak
+
+169
+00:08:58,640 --> 00:09:02,920
+sıkışacak ve çamurlu bir hal alacak;
+
+170
+00:09:02,920 --> 00:09:05,839
+kil ise hiç iyi değil. Çamur gibi
+
+171
+00:09:05,839 --> 00:09:08,920
+kil de iyi değil. Kum istiyorsunuz.
+
+172
+00:09:08,920 --> 00:09:15,480
+Böylece su içinden süzülebilir. Asıl önemli olan şu ki,
+
+173
+00:09:16,000 --> 00:09:17,640
+bu kumu buraya
+
+174
+00:09:17,640 --> 00:09:19,440
+çok, çok hafifçe serpiştirmeniz gerekiyor.
+
+175
+00:09:19,440 --> 00:09:22,680
+Öncelikle, içinde biraz kum var.
+
+176
+00:09:22,680 --> 00:09:26,000
+Sırada biraz kömür var.
+
+177
+00:09:44,000 --> 00:09:47,880
+Kömürün üzerine biraz daha iri taş koyacağız.
+
+178
+00:09:53,160 --> 00:09:55,280
+Yani,
+
+179
+00:09:55,280 --> 00:09:58,840
+kumaş veya yosun veya her ikisi,
+
+180
+00:09:58,840 --> 00:10:00,920
+biraz kum,
+
+181
+00:10:00,920 --> 00:10:03,200
+biraz kömür,
+
+182
+00:10:03,200 --> 00:10:06,000
+biraz taş.
+
+183
+00:10:51,720 --> 00:10:52,920
+Dürüst olmak gerekirse,
+
+184
+00:10:52,920 --> 00:10:54,320
+bu gölet suyunun bundan çok daha
+
+185
+00:10:54,320 --> 00:10:56,880
+kötü olacağını düşünmüştüm. O kadar da
+
+186
+00:10:56,880 --> 00:10:58,960
+kötü değil. Hatta ekstra bir güzellik katmak için biraz da
+
+187
+00:10:58,960 --> 00:11:02,200
+bu çimlerden ekleyebilirim
+
+188
+00:11:02,320 --> 00:11:05,600
+.
+
+189
+00:11:05,600 --> 00:11:08,920
+Sediment kontrolü.
+
+190
+00:11:26,280 --> 00:11:29,240
+Biraz daha fazlası. Hadi bakalım
+
+191
+00:11:31,120 --> 00:11:33,520
+, oğlum.
+
+192
+00:11:36,080 --> 00:11:39,240
+Bakalım neler elde edeceğiz.
+
+193
+00:11:41,920 --> 00:11:44,840
+Şimdi bunu yavaşça dökmeniz gerekiyor.
+
+194
+00:11:44,840 --> 00:11:48,400
+Çünkü çok hızlı giderseniz, her şey yolunda gitmeyecek,
+
+195
+00:11:54,520 --> 00:11:55,800
+iyi bir akış yakalayamayacaksınız,
+
+196
+00:11:55,800 --> 00:11:57,480
+iyi bir
+
+197
+00:11:57,480 --> 00:12:02,240
+açıklama elde edemeyeceksiniz.
+
+198
+00:12:02,240 --> 00:12:05,600
+Onu öylece içine atmak istemezsiniz.
+
+199
+00:12:15,360 --> 00:12:17,280
+Yosun, kumaştan biraz daha iyi olabilir
+
+200
+00:12:17,280 --> 00:12:19,800
+. Daha önce hiç gömlek giymedim
+
+201
+00:12:19,800 --> 00:12:23,520
+. Şey
+
+202
+00:12:24,080 --> 00:12:25,640
+, bilmiyorum. Yosun biraz
+
+203
+00:12:25,640 --> 00:12:28,240
+daha iyi olabilir.
+
+204
+00:12:35,360 --> 00:12:38,640
+Yiyecek bulduğumu sanıyordum, evlat.
+
+205
+00:12:40,960 --> 00:12:44,839
+Ama akış açısından yosun biraz daha iyi olabilir
+
+206
+00:12:44,839 --> 00:12:47,000
+.
+
+207
+00:12:47,000 --> 00:12:48,120
+Ama
+
+208
+00:12:48,120 --> 00:12:49,920
+içinde epey su biriktiriyoruz. Durum fena görünmüyor.
+
+209
+00:12:49,920 --> 00:12:51,880
+Yani, biraz kumun açıkça görülebildiğini söyleyebilirim
+
+210
+00:12:51,880 --> 00:12:54,040
+.
+
+211
+00:12:54,040 --> 00:12:55,240
+Sanırım o küçük
+
+212
+00:12:55,240 --> 00:12:58,040
+kahverengi şey de o.
+
+213
+00:12:58,040 --> 00:12:59,800
+Ve durum
+
+214
+00:12:59,800 --> 00:13:03,839
+oldukça açık görünüyor. Yalan söylemeyeceğim.
+
+215
+00:13:03,839 --> 00:13:06,200
+Ve bu şey
+
+216
+00:13:06,200 --> 00:13:08,920
+oldukça yavaş damlıyor.
+
+217
+00:13:08,920 --> 00:13:10,800
+Göletin kenarında biraz yosun buldum.
+
+218
+00:13:10,800 --> 00:13:12,960
+Bu filtreyi yeniden yapıp
+
+219
+00:13:12,960 --> 00:13:17,480
+başka bir gün tekrar denemek ve
+
+220
+00:13:17,480 --> 00:13:19,520
+pamuklu tişörte kıyasla yosunun ne kadar daha iyi sonuç verdiğini görmek istiyorum.
+
+221
+00:13:19,520 --> 00:13:21,880
+Ayrıca, içine iki kat pamuklu
+
+222
+00:13:21,880 --> 00:13:24,360
+tişört koydum.
+
+223
+00:13:24,360 --> 00:13:28,240
+Sanırım sadece bir tanesine ihtiyacınız var.
+
+224
+00:13:28,240 --> 00:13:30,120
+Geçen videoda da söylediğim gibi, yaptığım her şey
+
+225
+00:13:30,120 --> 00:13:32,400
+, biliyorsunuz, bu benim bu türden bir videoyu ikinci
+
+226
+00:13:32,400 --> 00:13:35,480
+kez yapışım. İlk denemem tam bir
+
+227
+00:13:35,480 --> 00:13:37,960
+fiyasko oldu çünkü
+
+228
+00:13:37,960 --> 00:13:41,480
+konuya yeterince hazırlık yapmamıştım.
+
+229
+00:13:41,480 --> 00:13:43,720
+Ama bu,
+
+230
+00:13:43,720 --> 00:13:46,840
+doğada hayatta kalma tekniklerine gerçekten derinlemesine girmeden önce gerçekleşti.
+
+231
+00:13:46,840 --> 00:13:50,800
+Bu, çok daha iyi çalışıyor. Ama bence
+
+232
+00:13:50,800 --> 00:13:52,960
+iki bez yerine tek bez kullanmak daha iyi olur.
+
+233
+00:13:52,960 --> 00:13:55,480
+Biliyorum, aslında sadece bir tanesine ihtiyacınız var ve
+
+234
+00:13:55,480 --> 00:13:58,520
+muhtemelen çok daha sorunsuz çalışır.
+
+235
+00:13:58,520 --> 00:13:59,960
+Ama dediğim gibi
+
+236
+00:13:59,960 --> 00:14:01,760
+, bugün zamanım çok kısıtlı.
+
+237
+00:14:01,760 --> 00:14:04,000
+Bu yüzden bunu tamamen söküp yeniden yapmayı gerçekten istemedim
+
+238
+00:14:04,000 --> 00:14:06,600
+. Ben de olan biteni akışına bırakıyorum
+
+239
+00:14:06,600 --> 00:14:08,760
+. Bunu
+
+240
+00:14:08,760 --> 00:14:10,640
+bir iki kez daha tekrarlayacağım. Umarım
+
+241
+00:14:10,640 --> 00:14:12,200
+berraklaşır, ama
+
+242
+00:14:12,200 --> 00:14:15,160
+ondan sonra kaynatacağım ve
+
+243
+00:14:15,160 --> 00:14:16,680
+biliyorsunuz, şu anda hayatta kalma durumunda olsaydım
+
+244
+00:14:16,680 --> 00:14:18,200
+, onu içerdim,
+
+245
+00:14:18,200 --> 00:14:19,880
+değil mi? Yani, ben olsam şu anda onu
+
+246
+00:14:19,880 --> 00:14:21,880
+ateşe koyup kaynatır
+
+247
+00:14:21,880 --> 00:14:25,040
+ve içerdim.
+
+248
+00:14:25,040 --> 00:14:27,520
+Suyu kaynattığınızda
+
+249
+00:14:27,520 --> 00:14:29,600
+ve soğuduktan sonra,
+
+250
+00:14:29,600 --> 00:14:31,440
+tüm tortu ve her şey dibe
+
+251
+00:14:31,440 --> 00:14:34,520
+çöker. Yani yapmanız gereken tek şey, suyu
+
+252
+00:14:34,520 --> 00:14:36,560
+ya çok yavaşça içmek ya da
+
+253
+00:14:36,560 --> 00:14:39,800
+kabınıza çok yavaşça dökmek; böylece
+
+254
+00:14:39,800 --> 00:14:41,320
+temiz ve berrak
+
+255
+00:14:41,320 --> 00:14:46,160
+su elde edeceksiniz.
+
+256
+00:14:46,160 --> 00:14:48,800
+İçeride neler olup bittiğini ayrıntılı olarak açıklamak istiyorum.
+
+257
+00:14:48,800 --> 00:14:51,160
+Yani çimenler ve kayalar kelimenin tam anlamıyla sadece... yani
+
+258
+00:14:51,160 --> 00:14:53,440
+çimenler bir miktar
+
+259
+00:14:53,440 --> 00:14:55,760
+filtreleme yapıyor ama çimenler [burun kıvırarak] ve
+
+260
+00:14:55,760 --> 00:14:58,560
+kayalar esas olarak
+
+261
+00:14:58,560 --> 00:15:00,880
+suyun kum ve kömür üzerindeki etkisini azaltmak için varlar
+
+262
+00:15:00,880 --> 00:15:02,920
+. Asıl işi kum,
+
+263
+00:15:02,920 --> 00:15:04,600
+kömür ve kumaş yapıyor
+
+264
+00:15:04,600 --> 00:15:08,160
+.
+
+265
+00:15:08,160 --> 00:15:10,160
+Ama yaptığı şey aşağı yukarı bundan ibaret.
+
+266
+00:15:10,160 --> 00:15:12,160
+Beş ya da altı, öyle bir şey. Ama
+
+267
+00:15:12,160 --> 00:15:15,000
+görebiliyorsunuz ki,
+
+268
+00:15:15,000 --> 00:15:16,839
+bu gölet suyundan kesinlikle daha berrak
+
+269
+00:15:16,839 --> 00:15:18,680
+.
+
+270
+00:15:18,680 --> 00:15:19,839
+Doğrusunu söylemek gerekirse, bu
+
+271
+00:15:19,839 --> 00:15:25,320
+gölet suyu oldukça güzel görünüyor, ama neredeyse tamamen
+
+272
+00:15:25,360 --> 00:15:27,320
+berrak.
+
+273
+00:15:27,320 --> 00:15:31,040
+Yani, şunu söyleyeyim,
+
+274
+00:15:31,040 --> 00:15:32,760
+bunu evde kullanmayacaksınız.
+
+275
+00:15:32,760 --> 00:15:35,280
+Bunu, bir yerde
+
+276
+00:15:35,280 --> 00:15:37,560
+mahsur kaldığınızda ve
+
+277
+00:15:37,560 --> 00:15:39,320
+suyun nerede olduğunu bilmediğinizde,
+
+278
+00:15:39,320 --> 00:15:44,000
+kirli bir su birikintisine rastladığınızda ve
+
+279
+00:15:44,000 --> 00:15:47,440
+kaynatıp içebilmek için içindeki tortuyu ayıklamanız gerektiğinde kullanacaksınız.
+
+280
+00:15:47,440 --> 00:15:49,160
+Bu, gerçekten de son derece
+
+281
+00:15:49,160 --> 00:15:53,040
+zor durumlarda
+
+282
+00:15:53,040 --> 00:15:57,320
+kullanılabilecek bir yöntemdir. Ve dürüst olmak gerekirse,
+
+283
+00:16:02,080 --> 00:16:06,680
+sanırım mükemmelliğe neredeyse ulaşana kadar bunları yapmaya devam edeceğim. Ama, işler benim için daha akıcı hale gelene
+
+284
+00:16:08,840 --> 00:16:12,720
+ve biraz daha hızlı netleşene kadar bununla oynamaya devam edeceğim.
+
+285
+00:16:12,720 --> 00:16:17,160
+Şimdi, zaman kazanmak adına ve her
+
+286
+00:16:17,160 --> 00:16:18,760
+şeyden önce,
+
+287
+00:16:18,760 --> 00:16:20,880
+bunu kaynatıp
+
+288
+00:16:20,880 --> 00:16:23,680
+sizin için açıklayacağım.
+
+289
+00:16:23,680 --> 00:16:28,200
+Şimdi, çok zor bir durumda,
+
+290
+00:16:28,200 --> 00:16:30,560
+süper hayatta kalma durumunda şunu da söyleyeyim;
+
+291
+00:16:30,560 --> 00:16:33,839
+plastik eritmek veya
+
+292
+00:16:33,839 --> 00:16:36,040
+plastiği ısıtıp tüketmek gibi
+
+293
+00:16:36,040 --> 00:16:38,360
+şeylerin hiçbir zaman hayranı değilim ama çok zor bir durumda, içine
+
+294
+00:16:38,360 --> 00:16:40,800
+su koyduğunuz plastik kapları kaynatabilirsiniz
+
+295
+00:16:40,800 --> 00:16:41,680
+.
+
+296
+00:16:41,680 --> 00:16:44,880
+Su kaynayacak ama yanmayacak,
+
+297
+00:16:44,880 --> 00:16:46,160
+kabın dibi de yanmayacak
+
+298
+00:16:46,160 --> 00:16:47,520
+.
+
+299
+00:16:47,520 --> 00:16:49,360
+Ama ben şuradaki küçük
+
+300
+00:16:49,360 --> 00:16:52,839
+paslanmaz çelik tenceremi kullanacağım.
+
+301
+00:17:00,560 --> 00:17:05,360
+Şimdi, vahşi
+
+302
+00:17:11,319 --> 00:17:16,360
+doğada veya hayatta kalma durumunda termostat veya sıcaklık ölçer gibi bir şeye sahip olacağınızı sanmıyorum ama
+
+303
+00:17:16,360 --> 00:17:20,000
+su deniz seviyesinde 212°F'de kaynar.
+
+304
+00:17:20,000 --> 00:17:22,280
+Deniz seviyesinde. Daha
+
+305
+00:17:22,280 --> 00:17:25,560
+yüksek rakımlarda biraz daha az.
+
+306
+00:17:25,560 --> 00:17:26,959
+Yani, dağlarda veya
+
+307
+00:17:26,959 --> 00:17:28,840
+benzeri bir yerdeyseniz, sıcaklık
+
+308
+00:17:28,840 --> 00:17:33,280
+212°F'nin biraz altında olabilir. Ancak,
+
+309
+00:17:33,480 --> 00:17:35,760
+bunun
+
+310
+00:17:35,760 --> 00:17:38,560
+içilebilir su olduğundan emin olmanın anahtarı, suyu
+
+311
+00:17:38,560 --> 00:17:40,240
+kaynama noktasına getirmektir.
+
+312
+00:17:40,240 --> 00:17:42,480
+Ve her ihtimale karşı,
+
+313
+00:17:42,480 --> 00:17:45,000
+yaklaşık bir dakika boyunca kaynamaya devam ettirin.
+
+314
+00:17:45,000 --> 00:17:46,280
+Kaynama noktasında.
+
+315
+00:17:46,280 --> 00:17:49,320
+Kimyasal yöntemlerle tedavi edebilirsiniz. Yani,
+
+316
+00:17:49,320 --> 00:17:52,160
+klor tabletleri üretiyorlar.
+
+317
+00:17:52,160 --> 00:17:54,520
+Çok acil durumlarda, birkaç damla çamaşır suyu kullanabilirsiniz
+
+318
+00:17:54,520 --> 00:17:59,440
+. Tam olarak hangi
+
+319
+00:17:59,440 --> 00:18:00,680
+karışımın olduğunu bilmiyorum.
+
+320
+00:18:00,680 --> 00:18:02,920
+Ama isterseniz suya birkaç damla
+
+321
+00:18:02,920 --> 00:18:05,240
+çamaşır suyu damlatarak
+
+322
+00:18:05,240 --> 00:18:09,520
+sterilize edebilirsiniz. Ya da dezenfekte edin.
+
+323
+00:18:09,520 --> 00:18:12,480
+Ayrıca
+
+324
+00:18:12,480 --> 00:18:14,240
+sadece güneş ışığı kullanarak da UV işlemi uygulayabilirsiniz. Söylendiğine göre, onu
+
+325
+00:18:14,240 --> 00:18:18,080
+bütün gün güneşin altında bırakırsanız, güneş
+
+326
+00:18:18,080 --> 00:18:20,200
+suyun içindeki her şeyi öldürür.
+
+327
+00:18:20,200 --> 00:18:22,720
+Şey, diğer iki
+
+328
+00:18:22,720 --> 00:18:24,880
+yöntemi hiç denemedim. Sadece haşladım.
+
+329
+00:18:24,880 --> 00:18:26,120
+Ve
+
+330
+00:18:26,120 --> 00:18:29,600
+ben her zaman kaynatmak için elimden gelenin en iyisini yapacağım. Çünkü
+
+331
+00:18:29,600 --> 00:18:32,400
+bana göre bu en iyi,
+
+332
+00:18:32,400 --> 00:18:34,760
+en etkili ve en az iğrenç yöntem gibi görünüyor, çünkü
+
+333
+00:18:34,760 --> 00:18:37,720
+kimyasal tadı olan suyu içmek istemiyorum. Şey
+
+334
+00:18:37,720 --> 00:18:39,480
+,
+
+335
+00:18:39,480 --> 00:18:41,520
+biliyorsunuz, o yöntem için ne kadar süre
+
+336
+00:18:41,520 --> 00:18:43,680
+güneş altında bekletmem gerektiğini bilmiyorum
+
+337
+00:18:43,680 --> 00:18:46,960
+.
+
+338
+00:18:46,960 --> 00:18:49,480
+Ama
+
+339
+00:18:49,480 --> 00:18:53,080
+bu işlem bir süre devam ettikten sonra size geri döneceğim
+
+340
+00:18:53,080 --> 00:18:55,760
+.
+
+341
+00:18:58,000 --> 00:19:01,600
+Nefis, nefis gölet suyu. Şunu bilmelisiniz ki, vahşi doğada
+
+342
+00:19:01,600 --> 00:19:05,080
+hayatta kalmaya çalışırken
+
+343
+00:19:05,080 --> 00:19:07,800
+her şey mükemmel olmayacak.
+
+344
+00:19:07,800 --> 00:19:10,960
+Ama yapılabilir, anlıyor musun?
+
+345
+00:19:24,120 --> 00:19:26,200
+Hım.
