@@ -4041,6 +4041,7 @@ a.wiki-preview-link {
   }
 
   function render() {
+    if (typeof hideWikiCard === "function") hideWikiCard();
     renderSidebar();
     if (state.view === "home") renderHome();
     else if (state.view === "doc") renderDoc(state.activeDocId);
@@ -4395,13 +4396,18 @@ a.wiki-preview-link {
       if (!entry) return;
       a.classList.add("wiki-preview-link");
 
+      a.addEventListener("touchstart", () => {
+        wikiLastPointerType = "touch";
+      }, { passive: true });
+
       a.addEventListener("pointerdown", e => {
         wikiLastPointerType = e.pointerType || "mouse";
       });
 
-      // Masaüstü: fare 2 saniye link üzerinde kalınca aç
-      a.addEventListener("mouseenter", () => {
-        if (window.matchMedia && !window.matchMedia("(hover: hover)").matches) return;
+      // Masaüstü: fare 2 saniye link üzerinde kalınca aç (dokunmatik ekranlı laptoplarda da çalışır)
+      a.addEventListener("pointerenter", e => {
+        if (e.pointerType === "touch") return;
+        wikiLastPointerType = e.pointerType || "mouse";
         clearTimeout(wikiHideTimer);
         clearTimeout(wikiShowTimer);
         if (wikiActiveLink === a && wikiCardEl.classList.contains("show")) return;
@@ -4410,15 +4416,15 @@ a.wiki-preview-link {
         }, 2000);
       });
 
-      a.addEventListener("mouseleave", () => {
+      a.addEventListener("pointerleave", e => {
+        if (e.pointerType === "touch") return;
         clearTimeout(wikiShowTimer);
         wikiHideTimer = setTimeout(hideWikiCard, 280);
       });
 
       // Mobil / dokunmatik: ilk dokunuşta kartı aç, sayfadan çıkma
       a.addEventListener("click", e => {
-        const isTouchLike = wikiLastPointerType === "touch" || wikiLastPointerType === "pen" ||
-          (window.matchMedia && window.matchMedia("(hover: none)").matches);
+        const isTouchLike = wikiLastPointerType === "touch" || wikiLastPointerType === "pen";
         if (isTouchLike) {
           e.preventDefault();
           clearTimeout(wikiShowTimer);
