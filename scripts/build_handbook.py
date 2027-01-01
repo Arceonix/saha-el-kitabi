@@ -40,6 +40,7 @@ DATA_DIR = ROOT / "veri"
 VIDEOS_DIR = ROOT / "videolar"
 AUDIO_DIR = ROOT / "sesler"
 CARDS_FILE = DATA_DIR / "ozet_kartlar.json"
+WIKI_PREVIEWS_FILE = DATA_DIR / "wiki_ozetler.json"
 
 _AUDIO_TR_MAP = str.maketrans({
     "İ": "i", "I": "i", "ı": "i",
@@ -1067,6 +1068,15 @@ def build_handbook() -> None:
         except Exception:
             summary_cards_map = {}
 
+    wiki_previews_map: dict[str, Any] = {}
+    if WIKI_PREVIEWS_FILE.exists():
+        try:
+            loaded_wiki = json.loads(WIKI_PREVIEWS_FILE.read_text(encoding="utf-8"))
+            if isinstance(loaded_wiki, dict):
+                wiki_previews_map = loaded_wiki
+        except Exception:
+            wiki_previews_map = {}
+
     for fp in docx_files:
         print(f"İşleniyor: {fp.name}")
         meta = DOC_META.get(fp.name, {})
@@ -1118,6 +1128,7 @@ def build_handbook() -> None:
         "tags": sorted(all_tags, key=norm_tr),
         "docs": docs,
         "videos": videos,
+        "wikiPreviews": wiki_previews_map,
     }
 
     # </script> güvenliği
@@ -2404,9 +2415,123 @@ mark {
   .topbar { gap: 6px; padding: 0 8px; }
 }
 
+/* Wikipedia Önizleme Kartı (Çevrimdışı PWA uyumlu) */
+a.wiki-preview-link {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+.wiki-preview-card {
+  position: fixed;
+  z-index: 95;
+  width: min(350px, calc(100vw - 24px));
+  max-height: min(72vh, 460px);
+  overflow-y: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+  color: var(--text);
+  padding: 0;
+  display: none;
+  animation: wikiCardIn .16s ease-out;
+}
+.wiki-preview-card.show { display: block; }
+@keyframes wikiCardIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.wiki-preview-thumb-wrap {
+  width: 100%;
+  max-height: 150px;
+  overflow: hidden;
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.wiki-preview-thumb {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+.wiki-preview-inner {
+  padding: 12px 14px 13px;
+}
+.wiki-preview-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.wiki-preview-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-dim);
+  padding: 2px 7px;
+  border-radius: 999px;
+  display: inline-block;
+  margin-bottom: 4px;
+}
+.wiki-preview-title {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--text);
+}
+.wiki-preview-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.wiki-preview-close:hover { color: var(--text); border-color: var(--accent); }
+.wiki-preview-extract {
+  margin: 0 0 11px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+.wiki-preview-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wiki-preview-open {
+  padding: 6px 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #14120f;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.wiki-preview-open:hover { text-decoration: none; filter: brightness(1.06); }
+.wiki-preview-note {
+  font-size: 11px;
+  color: var(--text-soft);
+}
+
 /* Yazdırma */
 @media print {
-  .topbar, .sidebar, .backdrop, .fab-top, .doc-actions, .video-panel, .toc-box, .read-progress { display: none !important; }
+  .topbar, .sidebar, .backdrop, .fab-top, .doc-actions, .video-panel, .toc-box, .read-progress, .wiki-preview-card { display: none !important; }
   .main { margin: 0; padding: 0; max-width: none; }
   body { background: #fff; color: #000; }
   .doc-body, .doc-header { border: none; background: #fff; padding: 0; }
@@ -2446,6 +2571,7 @@ mark {
 
 <button class="fab-top" id="fabTop" title="Yukarı çık">↑</button>
 <div class="lightbox" id="lightbox"><img id="lightboxImg" alt="Büyütülmüş görsel"></div>
+<div class="wiki-preview-card" id="wikiPreviewCard" role="dialog" aria-label="Wikipedia Önizleme Kartı" aria-hidden="true"></div>
 
 <script id="handbook-data" type="application/json">__DATA_JSON__</script>
 <script>
@@ -3622,6 +3748,10 @@ mark {
         scrollElementBelowTopbar(targetEl, true);
       });
     });
+
+    // Wikipedia önizleme kartı (masaüstü 2 sn hover + mobil ilk dokunuş)
+    if (docBodyEl) bindWikiPreviews(docBodyEl);
+
     bindVideoPlayers(mainEl);
 
     if (state.highlightQuery) {
@@ -4128,6 +4258,193 @@ mark {
         } catch (_) {}
       }
     }
+  }
+
+  // Wikipedia Önizleme Kartı (Çevrimdışı PWA uyumlu)
+  const wikiCardEl = document.getElementById("wikiPreviewCard");
+  const wikiMap = DATA.wikiPreviews || {};
+  const wikiMapLower = {};
+  Object.keys(wikiMap).forEach(k => { wikiMapLower[k.toLowerCase()] = wikiMap[k]; });
+
+  let wikiShowTimer = null;
+  let wikiHideTimer = null;
+  let wikiActiveLink = null;
+  let wikiLastPointerType = "mouse";
+
+  function parseWikiKey(href) {
+    if (!href) return null;
+    const m = href.match(/^https?:\/\/([a-z]{2,3})(?:\.m)?\.wikipedia\.org\/wiki\/([^#?\s]+)/i);
+    if (!m) return null;
+    const lang = m[1].toLowerCase();
+    let title = m[2];
+    try { title = decodeURIComponent(title); } catch (_) {}
+    title = title.replace(/_/g, " ").replace(/\s+/g, " ").trim();
+    if (!title) return null;
+    return `${lang}:${title}`;
+  }
+
+  function findWikiEntry(href) {
+    const key = parseWikiKey(href);
+    if (!key) return null;
+    return wikiMap[key] || wikiMapLower[key.toLowerCase()] || null;
+  }
+
+  function trimWikiExtract(text, maxSentences = 4, maxChars = 390) {
+    const clean = (text || "").replace(/\s+/g, " ").trim();
+    if (!clean) return "";
+    const parts = clean.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g) || [clean];
+    let out = parts.slice(0, maxSentences).join("").trim();
+    if (out.length > maxChars) {
+      out = out.slice(0, maxChars).replace(/\s+\S*$/, "").trim() + "…";
+    }
+    return out;
+  }
+
+  function hideWikiCard() {
+    clearTimeout(wikiShowTimer);
+    clearTimeout(wikiHideTimer);
+    if (!wikiCardEl) return;
+    wikiCardEl.classList.remove("show");
+    wikiCardEl.setAttribute("aria-hidden", "true");
+    wikiActiveLink = null;
+  }
+
+  function positionWikiCard(anchorEl) {
+    if (!wikiCardEl || !anchorEl) return;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const pad = 12;
+    const isNarrow = vw <= 640;
+
+    if (isNarrow) {
+      // Mobilde ekranın alt kısmında taşmadan ortalanmış kart
+      wikiCardEl.style.left = pad + "px";
+      wikiCardEl.style.right = pad + "px";
+      wikiCardEl.style.width = "auto";
+      wikiCardEl.style.top = "auto";
+      wikiCardEl.style.bottom = "14px";
+      return;
+    }
+
+    wikiCardEl.style.right = "auto";
+    wikiCardEl.style.bottom = "auto";
+    wikiCardEl.style.width = Math.min(350, vw - pad * 2) + "px";
+
+    const rect = anchorEl.getBoundingClientRect();
+    const cardW = wikiCardEl.offsetWidth || 340;
+    const cardH = wikiCardEl.offsetHeight || 220;
+
+    let left = rect.left;
+    if (left + cardW > vw - pad) left = vw - cardW - pad;
+    if (left < pad) left = pad;
+
+    let top = rect.bottom + 8;
+    const topSafe = (document.querySelector(".topbar")?.offsetHeight || 62) + 8;
+    if (top + cardH > vh - pad) {
+      const aboveTop = rect.top - cardH - 8;
+      top = aboveTop >= topSafe ? aboveTop : Math.max(topSafe, vh - cardH - pad);
+    }
+
+    wikiCardEl.style.left = Math.round(left) + "px";
+    wikiCardEl.style.top = Math.round(top) + "px";
+  }
+
+  function showWikiCard(anchorEl, entry, fallbackHref) {
+    if (!wikiCardEl || !entry) return;
+    clearTimeout(wikiHideTimer);
+    wikiActiveLink = anchorEl;
+    const openUrl = entry.url || fallbackHref;
+    const langLabel = (entry.lang || "tr").toUpperCase();
+    const snippet = trimWikiExtract(entry.extract, 4, 390);
+    const thumbHtml = entry.thumbnail
+      ? `<div class="wiki-preview-thumb-wrap"><img class="wiki-preview-thumb" src="${escapeHtml(entry.thumbnail)}" alt="" loading="lazy" onerror="this.parentElement.remove()"></div>`
+      : "";
+
+    wikiCardEl.innerHTML = `
+      ${thumbHtml}
+      <div class="wiki-preview-inner">
+        <div class="wiki-preview-head">
+          <div>
+            <span class="wiki-preview-badge">Wikipedia • ${escapeHtml(langLabel)}</span>
+            <h4 class="wiki-preview-title">${escapeHtml(entry.title || "")}</h4>
+          </div>
+          <button class="wiki-preview-close" type="button" aria-label="Kapat">×</button>
+        </div>
+        <p class="wiki-preview-extract">${escapeHtml(snippet)}</p>
+        <div class="wiki-preview-footer">
+          <a class="wiki-preview-open" href="${escapeHtml(openUrl)}" target="_blank" rel="noopener">↗ Wikipedia'da Aç</a>
+          <span class="wiki-preview-note">Çevrimdışı özet</span>
+        </div>
+      </div>
+    `;
+
+    const closeBtn = wikiCardEl.querySelector(".wiki-preview-close");
+    if (closeBtn) closeBtn.addEventListener("click", hideWikiCard);
+
+    wikiCardEl.classList.add("show");
+    wikiCardEl.setAttribute("aria-hidden", "false");
+    positionWikiCard(anchorEl);
+  }
+
+  function bindWikiPreviews(docBodyEl) {
+    if (!wikiCardEl || !docBodyEl) return;
+    const links = docBodyEl.querySelectorAll('a[href*="wikipedia.org/wiki/"]');
+    links.forEach(a => {
+      const href = a.getAttribute("href") || "";
+      const entry = findWikiEntry(href);
+      if (!entry) return;
+      a.classList.add("wiki-preview-link");
+
+      a.addEventListener("pointerdown", e => {
+        wikiLastPointerType = e.pointerType || "mouse";
+      });
+
+      // Masaüstü: fare 2 saniye link üzerinde kalınca aç
+      a.addEventListener("mouseenter", () => {
+        if (window.matchMedia && !window.matchMedia("(hover: hover)").matches) return;
+        clearTimeout(wikiHideTimer);
+        clearTimeout(wikiShowTimer);
+        if (wikiActiveLink === a && wikiCardEl.classList.contains("show")) return;
+        wikiShowTimer = setTimeout(() => {
+          showWikiCard(a, entry, href);
+        }, 2000);
+      });
+
+      a.addEventListener("mouseleave", () => {
+        clearTimeout(wikiShowTimer);
+        wikiHideTimer = setTimeout(hideWikiCard, 280);
+      });
+
+      // Mobil / dokunmatik: ilk dokunuşta kartı aç, sayfadan çıkma
+      a.addEventListener("click", e => {
+        const isTouchLike = wikiLastPointerType === "touch" || wikiLastPointerType === "pen" ||
+          (window.matchMedia && window.matchMedia("(hover: none)").matches);
+        if (isTouchLike) {
+          e.preventDefault();
+          clearTimeout(wikiShowTimer);
+          showWikiCard(a, entry, href);
+        }
+      });
+    });
+  }
+
+  if (wikiCardEl) {
+    wikiCardEl.addEventListener("mouseenter", () => clearTimeout(wikiHideTimer));
+    wikiCardEl.addEventListener("mouseleave", () => {
+      wikiHideTimer = setTimeout(hideWikiCard, 280);
+    });
+    document.addEventListener("click", e => {
+      if (!wikiCardEl.classList.contains("show")) return;
+      if (wikiCardEl.contains(e.target)) return;
+      if (wikiActiveLink && wikiActiveLink.contains(e.target)) return;
+      hideWikiCard();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") hideWikiCard();
+    });
+    window.addEventListener("resize", () => {
+      if (wikiCardEl.classList.contains("show") && wikiActiveLink) positionWikiCard(wikiActiveLink);
+    });
   }
 
   // Başlat
