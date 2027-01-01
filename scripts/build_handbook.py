@@ -3658,7 +3658,7 @@ mark {
         </div>`;
       }
       const cat = catMap[v.category];
-      const durStr = v.duration ? formatDur(v.duration) : "";
+      const durStr = v.duration ? formatDuration(v.duration) : "";
       const hasTr = v.transcripts && v.transcripts.length > 0;
       return `<article class="vcard-compact" data-compact-vid="${v.id}">
         <div class="vcard-thumb" data-expand-vid="${v.id}" role="button" tabindex="0" aria-label="${escapeHtml(v.title)}">
