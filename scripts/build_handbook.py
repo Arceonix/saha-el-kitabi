@@ -1290,6 +1290,159 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 }
 
 .toc-list li.lvl-3 { padding-left: 28px; font-size: 13px; color: var(--text-soft); }
+
+/* Modern Video Kütüphanesi Izgarası */
+.video-search-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.video-search-input {
+  flex: 1;
+  min-width: 220px;
+  background: var(--bg-elev);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 14px;
+  outline: none;
+}
+.video-search-input:focus { border-color: var(--accent); }
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.vcard-compact {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.vcard-compact:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+.vcard-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #0d0b09;
+  cursor: pointer;
+  overflow: hidden;
+}
+.vcard-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.22s ease;
+}
+.vcard-compact:hover .vcard-thumb img { transform: scale(1.03); }
+.vcard-play-badge {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.22);
+}
+.vcard-play-badge span {
+  width: 48px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(20, 18, 15, 0.86);
+  border: 1px solid rgba(224, 159, 62, 0.85);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+.vcard-dur {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background: rgba(0, 0, 0, 0.82);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+.vcard-cat-pill {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  background: rgba(20, 18, 15, 0.82);
+  color: var(--text);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.vcard-body {
+  padding: 11px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+}
+.vcard-title {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.38;
+  font-weight: 650;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.75em;
+}
+.vcard-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+.vcard-actions .btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text);
+  cursor: pointer;
+  text-decoration: none;
+}
+.vcard-actions .btn-sm:hover { background: var(--bg-hover); }
+.vcard-actions .btn-sm.primary {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.video-expanded-wrap {
+  grid-column: 1 / -1;
+  background: var(--bg-card);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+.video-expanded-head {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { scroll-behavior: smooth; }
 body {
@@ -3483,14 +3636,52 @@ mark {
     }
   }
 
+  let videoFilterQuery = "";
+  let expandedVideoId = null;
+
   function renderVideos() {
     destroyAllPlayers();
     let vids = DATA.videos;
     if (state.activeCategory) vids = vids.filter(v => v.category === state.activeCategory);
+    if (videoFilterQuery.trim()) {
+      const qn = normTR(videoFilterQuery.trim());
+      vids = vids.filter(v => normTR(v.title || "").includes(qn) || normTR(catMap[v.category]?.name || "").includes(qn));
+    }
+
+    const cardsHtml = vids.map(v => {
+      if (expandedVideoId === v.id) {
+        return `<div class="video-expanded-wrap" data-expanded-vid="${v.id}">
+          <div class="video-expanded-head">
+            <button type="button" class="btn" data-close-vid="${v.id}">✕ Küçült</button>
+          </div>
+          <div class="video-panel">${renderVideoCard(v, "")}</div>
+        </div>`;
+      }
+      const cat = catMap[v.category];
+      const durStr = v.duration ? formatDur(v.duration) : "";
+      const hasTr = v.transcripts && v.transcripts.length > 0;
+      return `<article class="vcard-compact" data-compact-vid="${v.id}">
+        <div class="vcard-thumb" data-expand-vid="${v.id}" role="button" tabindex="0" aria-label="${escapeHtml(v.title)}">
+          <img src="https://i.ytimg.com/vi/${escapeHtml(v.youtubeId)}/hqdefault.jpg" alt="${escapeHtml(v.title)}" loading="lazy" decoding="async">
+          <div class="vcard-play-badge"><span>▶</span></div>
+          ${cat ? `<span class="vcard-cat-pill">${cat.icon} ${escapeHtml(cat.name)}</span>` : ""}
+          ${durStr ? `<span class="vcard-dur">${escapeHtml(durStr)}</span>` : ""}
+        </div>
+        <div class="vcard-body">
+          <h3 class="vcard-title">${escapeHtml(v.title)}</h3>
+          <div class="vcard-actions">
+            <button type="button" class="btn-sm primary" data-expand-vid="${v.id}">▶ Oynat</button>
+            ${hasTr ? `<button type="button" class="btn-sm" data-expand-tr="${v.id}">📝 Transkript</button>` : ""}
+            <a class="btn-sm" href="https://www.youtube.com/watch?v=${escapeHtml(v.youtubeId)}" target="_blank" rel="noopener" title="YouTube'da Aç">↗ YouTube</a>
+          </div>
+        </div>
+      </article>`;
+    }).join("");
+
     mainEl.innerHTML = `
       <div class="hero" style="padding:18px 20px">
         <h1 style="font-size:22px">🎬 Videolar & Transkriptler</h1>
-        <p style="margin-bottom:10px">Videolar doğrudan YouTube üzerinden sayfa içinde oynatılır; tıklanmadan yüklenmez. Gömülü EN/TR transkriptler ve indirilebilir SRT altyazıları çevrimdışı da kullanılabilir.</p>
+        <p style="margin-bottom:10px">Kartlara tıklayarak videoyu oynatabilir, gömülü EN/TR transkriptleri ve SRT altyazılarını çevrimdışı okuyabilirsiniz.</p>
         <div class="tag-bar" style="margin-bottom:0">
           <button class="tag-chip ${!state.activeCategory ? "active" : ""}" data-vcat="">Tümü (${DATA.videos.length})</button>
           ${DATA.categories.map(c => {
@@ -3498,11 +3689,48 @@ mark {
             return cnt ? `<button class="tag-chip ${state.activeCategory === c.id ? "active" : ""}" data-vcat="${c.id}">${c.icon} ${escapeHtml(c.name)} (${cnt})</button>` : "";
           }).join("")}
         </div>
+        <div class="video-search-row">
+          <input type="search" class="video-search-input" id="videoSearchInput" value="${escapeHtml(videoFilterQuery)}" placeholder="Video başlığında ara (${vids.length} sonuç)...">
+        </div>
       </div>
-      <div class="video-panel">${vids.map(v => renderVideoCard(v, "")).join("")}</div>
+      ${vids.length ? `<div class="video-grid">${cardsHtml}</div>` : `<div class="empty-state">Aramanızla eşleşen video bulunamadı.</div>`}
     `;
+
     mainEl.querySelectorAll("[data-vcat]").forEach(btn => {
-      btn.onclick = () => { state.activeCategory = btn.dataset.vcat || null; renderVideos(); };
+      btn.onclick = () => { state.activeCategory = btn.dataset.vcat || null; expandedVideoId = null; renderVideos(); };
+    });
+    const vsInput = document.getElementById("videoSearchInput");
+    if (vsInput) {
+      vsInput.oninput = (e) => {
+        videoFilterQuery = e.target.value;
+        expandedVideoId = null;
+        renderVideos();
+        const ni = document.getElementById("videoSearchInput");
+        if (ni) { ni.focus(); ni.setSelectionRange(ni.value.length, ni.value.length); }
+      };
+    }
+    mainEl.querySelectorAll("[data-expand-vid]").forEach(el => {
+      el.onclick = () => {
+        expandedVideoId = el.dataset.expandVid;
+        renderVideos();
+        const target = mainEl.querySelector(`[data-expanded-vid="${expandedVideoId}"]`);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      };
+    });
+    mainEl.querySelectorAll("[data-expand-tr]").forEach(el => {
+      el.onclick = () => {
+        expandedVideoId = el.dataset.expandTr;
+        renderVideos();
+        const target = mainEl.querySelector(`[data-expanded-vid="${expandedVideoId}"]`);
+        if (target) {
+          const det = target.querySelector("details");
+          if (det) det.open = true;
+          target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      };
+    });
+    mainEl.querySelectorAll("[data-close-vid]").forEach(el => {
+      el.onclick = () => { expandedVideoId = null; renderVideos(); };
     });
     bindVideoPlayers(mainEl);
   }
