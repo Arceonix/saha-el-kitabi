@@ -4404,7 +4404,7 @@ a.wiki-preview-link {
         wikiLastPointerType = e.pointerType || "mouse";
       });
 
-      // Masaüstü: fare 2 saniye link üzerinde kalınca aç (dokunmatik ekranlı laptoplarda da çalışır)
+      // Masaüstü: fare 0,2 saniye link üzerinde kalınca aç (dokunmatik ekranlı laptoplarda da çalışır)
       a.addEventListener("pointerenter", e => {
         if (e.pointerType === "touch") return;
         wikiLastPointerType = e.pointerType || "mouse";
@@ -4413,7 +4413,7 @@ a.wiki-preview-link {
         if (wikiActiveLink === a && wikiCardEl.classList.contains("show")) return;
         wikiShowTimer = setTimeout(() => {
           showWikiCard(a, entry, href);
-        }, 2000);
+        }, 200);
       });
 
       a.addEventListener("pointerleave", e => {
