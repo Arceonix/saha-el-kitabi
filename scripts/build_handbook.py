@@ -768,7 +768,7 @@ def parse_docx(path: Path, strip_first_h1: bool = False) -> dict[str, Any]:
                         hid = base_id if cnt == 1 else f"{base_id}-{cnt}"
                         tag = f"h{min(lvl + 1, 4)}"  # Belge başlığı h1 olduğu için
                         blocks.append(f'<{tag} id="{hid}">{p_html}</{tag}>')
-                        if lvl <= 2:
+                        if lvl <= 3:
                             toc.append({"id": hid, "level": lvl, "text": p_text})
                     elif list_flag:
                         if not in_list:
@@ -1289,6 +1289,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   line-height: 1.5;
 }
 
+.toc-list li.lvl-3 { padding-left: 28px; font-size: 13px; color: var(--text-soft); }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { scroll-behavior: smooth; }
 body {
@@ -2456,6 +2457,10 @@ mark {
   // Sidebar
   const sidebarEl = document.getElementById("sidebar");
   const mainEl = document.getElementById("main");
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+  window.scrollTo(0, 0);
   const backdropEl = document.getElementById("backdrop");
 
   function closeDrawer() {
