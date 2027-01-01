@@ -1250,5 +1250,67 @@
     "extract": "Tanning, or hide tanning, is the process of treating skins and hides of animals to produce leather. A tannery is the place where the skins are processed.",
     "url": "https://en.wikipedia.org/wiki/Tanning_(leather)",
     "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/JBS_Tannery.jpg/330px-JBS_Tannery.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "en:Bushcraft": {
+    "lang": "en",
+    "title": "Bushcraft",
+    "extract": "Bushcraft is the use and practice of skills to survive and thrive in a natural environment. Bushcraft skills include foraging, hunting, fishing, firecraft, and tying knots. Woodcraft is a subset of bushcraft that focuses on survival skills for use in woodland or forest environments. Fieldcraft is a military or tactical form of bushcraft.",
+    "url": "https://en.wikipedia.org/wiki/Bushcraft",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Knife_pics_045.jpg/330px-Knife_pics_045.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "en:Hypothermia": {
+    "lang": "en",
+    "title": "Hypothermia",
+    "extract": "Hypothermia is defined as a body core temperature below 35.0 °C (95.0 °F) in humans. Symptoms depend on the temperature. In mild hypothermia, there is shivering and mental confusion. In moderate hypothermia, shivering stops and confusion increases. In severe hypothermia, there may be hallucinations and paradoxical undressing, the victim's self-removal of their own clothing, as well as an increased risk of the heart's stopping.",
+    "url": "https://en.wikipedia.org/wiki/Hypothermia",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Napoleons_retreat_from_Moscow_by_Adolph_Northen.jpg/330px-Napoleons_retreat_from_Moscow_by_Adolph_Northen.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "en:Lean-to": {
+    "lang": "en",
+    "title": "Lean-to",
+    "extract": "A lean-to is a type of simple structure originally added to an existing building with the rafters \"leaning\" against another wall. Free-standing structures open on one or more sides, generally used as shelters, are colloquially referred to as lean-tos in spite of being unattached to anything.",
+    "url": "https://en.wikipedia.org/wiki/Lean-to",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Car_and_Tent.jpg/330px-Car_and_Tent.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "en:Quinzhee": {
+    "lang": "en",
+    "title": "Quinzhee",
+    "extract": "A quinzhee or quinzee is a Canadian snow shelter made from a large pile of loose snow that is shaped, then hollowed. This is in contrast to an igloo, which is built up from blocks of hard snow, and a snow cave, constructed by digging into the snow. The word is of Athabaskan origin and entered the English language by 1984. A quinzhee can be made for winter camping and survival purposes, or for fun.",
+    "url": "https://en.wikipedia.org/wiki/Quinzhee",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Quinzy.jpg/330px-Quinzy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "en:Snow cave": {
+    "lang": "en",
+    "title": "Snow cave",
+    "extract": "A snow cave is a shelter constructed from snow by certain animals in the wild, human mountain climbers, winter recreational enthusiasts, and winter survivalists. It has thermal properties similar to an igloo and is particularly effective at providing protection from wind as well as low temperatures. A properly made snow cave can be 0 °C or warmer inside, even when outside temperatures are −40 °C.",
+    "url": "https://en.wikipedia.org/wiki/Snow_cave",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Snow_Cave_on_Mount_Hood.jpg/330px-Snow_Cave_on_Mount_Hood.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "en:Survival skills": {
+    "lang": "en",
+    "title": "Survival skills",
+    "extract": "Survival skills are techniques used to sustain life in any type of natural environment or built environment. These techniques are meant to provide basic necessities for human life, including water, food, and shelter. Survival skills also support proper knowledge and interactions with animals and plants to promote the sustaining of life over time.",
+    "url": "https://en.wikipedia.org/wiki/Survival_skills",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Astronaut_survival_training_-_GPN-2006-000028.jpg/330px-Astronaut_survival_training_-_GPN-2006-000028.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "en:Tipi": {
+    "lang": "en",
+    "title": "Tipi",
+    "extract": "A tipi or tepee is a conical lodge tent that is distinguished from other conical tents by the smoke flaps at the top of the structure, and historically made of animal hides or pelts or, in more recent generations, of canvas stretched on a framework of wooden poles. The loanword came into English usage from the Dakota and Lakota languages.",
+    "url": "https://en.wikipedia.org/wiki/Tipi",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Oglala_girl_in_front_of_a_tipi2.jpg/330px-Oglala_girl_in_front_of_a_tipi2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "en:Wickiup": {
+    "lang": "en",
+    "title": "Wickiup",
+    "extract": "Wickiup may refer to:Wigwam, a domed native American dwelling; wickiup is commonly used in the southwestern U.S.\nWickiup, annual college yearbook published by Idaho State University, circa 1907–1981\nWickiup Reservoir, second-largest reservoir in the U.S. state of Oregon located southwest of Bend in the Cascade Lakes",
+    "url": "https://en.wikipedia.org/wiki/Wickiup"
+  },
+  "tr:Hipotermi": {
+    "lang": "tr",
+    "title": "Hipotermi",
+    "extract": "Hipotermi, insanlarda merkezî vücut sıcaklığının 35 °C'den aşağı düşmesine denir. Sanılanın aksine hipotermiya bir hastalık değildir. Genellikle yağmur, rüzgâr, kar veya soğuk suya maruz kalma gibi faktörler tarafından tetiklenir. Belirtiler sıcaklığa bağlıdır. Hafif hipotermiyada şiddetli titreme görülürken sıcaklığın daha fazla düşmesi ile orta derecede hipotermiyada titreme durur ve zihinsel karışıklık artar. Şiddetli hipotermiya başlangıcında paradoksal soyunma yaşanabilir, hipotermik kişi bilincini kaybeder ve kalp durması riski artar.",
+    "url": "https://tr.wikipedia.org/wiki/Hipotermi",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Makinali_T%C3%BCfek.jpg/330px-Makinali_T%C3%BCfek.jpg?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   }
 }
