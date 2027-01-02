@@ -3614,12 +3614,10 @@ a.wiki-preview-link {
           </details>` : ""}`
       : "";
 
-    const videosHtml = linkedVideos.length
-      ? `<div id="linkedVideosSection">
+    const videosHtml = `<div id="linkedVideosSection"${linkedVideos.length ? "" : ' style="display:none"'}>
            <div class="section-title"><h2>🎬 İlgili Videolar (${linkedVideos.length})</h2></div>
            <div id="linkedVideosGridMount"></div>
-         </div>`
-      : "";
+         </div>`;
 
     const hlNotice = state.highlightQuery
       ? `<div class="search-summary">
@@ -3640,7 +3638,7 @@ a.wiki-preview-link {
           <span>⏱ ~${d.readMin} dk okuma</span>
           <span>📝 ${d.words.toLocaleString("tr-TR")} kelime</span>
           ${d.imageCount ? `<span>🖼 ${d.imageCount} görsel</span>` : ""}
-          ${linkedVideos.length ? `<span>🎬 ${linkedVideos.length} video</span>` : ""}
+          <span id="docMetaVideoCount"${linkedVideos.length ? "" : ' style="display:none"'}>${linkedVideos.length ? `🎬 ${linkedVideos.length} video` : ""}</span>
         </div>
         <div class="doc-tags" style="margin-top:8px">
           ${d.tags.map(t => `<button class="mini-tag" style="cursor:pointer" data-jump-tag="${escapeHtml(t)}">#${escapeHtml(t)}</button>`).join("")}
@@ -3705,79 +3703,156 @@ a.wiki-preview-link {
       });
     }
 
-    // Hızlı Saha Özeti & Quiz kartlarını rehber içindeki "İlgili Videolar" başlığının üstüne taşı
-    const docBodyForCards = document.getElementById("docBody");
-    const studyMount = document.getElementById("studyCardsMount");
-    if (docBodyForCards && studyMount && studyMount.innerHTML.trim()) {
-      const headings = Array.from(docBodyForCards.querySelectorAll("h2, h3, h4"));
-      const vidHeading = headings.find(h => {
-        const t = (h.textContent || "").toLocaleLowerCase("tr-TR");
-        return t.includes("ilgili videolar") || t.includes("kaynak video") || t.includes("uygulamalı kaynak videolar");
-      });
-      if (vidHeading) {
-        vidHeading.parentNode.insertBefore(studyMount, vidHeading);
-      }
-    }
-
-    // Rehber içindeki YouTube <a> linklerini ortak 3'lü ızgara video kartlarına (çevrimdışı PWA uyumlu) çevir
+    // Tüm YouTube videolarını (DOC_META videoIds + #docBody içindeki YouTube <a> linkleri) tek bir
+    // birleşik ve tekilleştirilmiş (youtubeId bazlı, sıra koruyarak) 3'lü ızgarada topla.
     const docBodyEl = document.getElementById("docBody");
     const vidByYtId = {};
     DATA.videos.forEach(v => { if (v.youtubeId) vidByYtId[v.youtubeId] = v; });
-    const inlineYtIds = new Set();
-    const inlineVids = [];
+
+    const seenYtKeys = new Set();
+    const unifiedVideos = [];
+    const addUnifiedVideo = (v) => {
+      if (!v) return;
+      const key = v.youtubeId || v.id;
+      if (!key || seenYtKeys.has(key)) return;
+      seenYtKeys.add(key);
+      unifiedVideos.push(v);
+    };
+
+    // 1) DOC_META'dan gelen videoları ekle
+    linkedVideos.forEach(addUnifiedVideo);
+
+    const isBulletOrEmpty = (el) => {
+      if (!el) return true;
+      const txt = (el.textContent || "").replace(/\u00a0/g, " ").trim();
+      return /^[\s•·\-–—,:;().]*$/.test(txt);
+    };
+    const isYtHref = (href) => /youtube\.com\/watch|youtu\.be\/|youtube\.com\/shorts\//i.test(href || "");
+    const hasNonYtLink = (el) => {
+      if (!el) return false;
+      return Array.from(el.querySelectorAll("a[href]")).some(link => !isYtHref(link.getAttribute("href")));
+    };
+    const isVideoSectionHeading = (el) => {
+      if (!el || !/^H[2-4]$/.test(el.tagName)) return false;
+      const t = (el.textContent || "").toLocaleLowerCase("tr-TR");
+      return t.includes("ilgili videolar") || t.includes("kaynak video") || t.includes("uygulamalı kaynak videolar");
+    };
+
     if (docBodyEl) {
+      // Varsa gömülü eski inline video grid sarmalayıcılarını kaldır
+      docBodyEl.querySelectorAll(".doc-inline-video-grid").forEach(el => el.remove());
+
+      // 2) #docBody içindeki "İlgili Videolar" / "Kaynak Video" / "Uygulamalı Kaynak Videolar" başlıklarını bul
+      const vidHeadings = Array.from(docBodyEl.querySelectorAll("h2, h3, h4")).filter(isVideoSectionHeading);
+      const vidSectionEls = new Set();
+      vidHeadings.forEach(h => {
+        let sib = h.nextElementSibling;
+        while (sib && !/^H[2-4]$/.test(sib.tagName)) {
+          vidSectionEls.add(sib);
+          sib = sib.nextElementSibling;
+        }
+      });
+
+      // 3) #docBody içindeki tüm YouTube <a> linklerini çıkar, birleşik listeye ekle ve temizle
       const ytLinks = Array.from(docBodyEl.querySelectorAll('a[href*="youtube.com/watch"], a[href*="youtu.be/"], a[href*="youtube.com/shorts/"]'));
       const affectedLists = new Set();
-      let gridMountAnchor = null;
+      const affectedPs = new Set();
+
       ytLinks.forEach(a => {
         const href = a.getAttribute("href") || "";
         const m = href.match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/);
-        if (!m) return;
-        const v = vidByYtId[m[1]];
-        if (!v) return;
-        if (!inlineYtIds.has(v.youtubeId)) {
-          inlineYtIds.add(v.youtubeId);
-          inlineVids.push(v);
+        if (m && vidByYtId[m[1]]) {
+          addUnifiedVideo(vidByYtId[m[1]]);
         }
         const parentLi = a.closest("li");
-        const parentUl = parentLi ? parentLi.closest("ul") : null;
-        if (!gridMountAnchor) {
-          gridMountAnchor = parentUl || parentLi || a.closest("p") || a;
-        }
-        if (parentLi && parentLi.querySelectorAll("a").length === 1) {
-          parentLi.remove();
+        const parentUl = parentLi ? parentLi.closest("ul, ol") : null;
+        if (parentLi) {
           if (parentUl) affectedLists.add(parentUl);
-        } else {
-          const pWrap = a.closest("p");
-          if (pWrap && pWrap.querySelectorAll("a").length === 1 && pWrap.textContent.trim() === a.textContent.trim()) {
+          if (!hasNonYtLink(parentLi)) {
+            parentLi.remove();
+          } else {
+            a.remove();
+          }
+          return;
+        }
+        const pWrap = a.closest("p");
+        if (pWrap) {
+          affectedPs.add(pWrap);
+          if (!hasNonYtLink(pWrap) && vidSectionEls.has(pWrap)) {
             pWrap.remove();
           } else {
             a.remove();
           }
+          return;
+        }
+        a.remove();
+      });
+
+      // Boşalan veya yalnızca "•" / noktalama bırakan <p> ve <ul>/<ol>/<li> öğelerini temizle
+      affectedPs.forEach(p => {
+        if (!p.isConnected) return;
+        if (!hasNonYtLink(p) && isBulletOrEmpty(p)) {
+          p.remove();
         }
       });
-      if (inlineVids.length && gridMountAnchor && gridMountAnchor.parentNode) {
-        const docGridWrap = document.createElement("div");
-        docGridWrap.className = "doc-inline-video-grid";
-        gridMountAnchor.parentNode.insertBefore(docGridWrap, gridMountAnchor);
-        mountVideoGrid(docGridWrap, inlineVids);
-      }
-      affectedLists.forEach(ul => {
-        if (!ul.querySelector("li")) ul.remove();
+      affectedLists.forEach(listEl => {
+        if (!listEl.isConnected) return;
+        Array.from(listEl.querySelectorAll("li")).forEach(li => {
+          if (!hasNonYtLink(li) && isBulletOrEmpty(li)) {
+            li.remove();
+          }
+        });
+        if (!listEl.querySelector("li")) {
+          listEl.remove();
+        }
+      });
+
+      // 4) Duplicate video başlıklarını ve altlarında kalan boş/bullet-only kardeş öğeleri kaldır
+      //    (Wikipedia gibi YouTube dışı link içeren hiçbir öğeye dokunulmaz.)
+      vidHeadings.forEach(h => {
+        if (!h.isConnected) return;
+        let sib = h.nextElementSibling;
+        while (sib && !/^H[2-4]$/.test(sib.tagName)) {
+          const next = sib.nextElementSibling;
+          if (!hasNonYtLink(sib)) {
+            const tag = sib.tagName;
+            if ((tag === "UL" || tag === "OL") && (!sib.querySelector("li") || Array.from(sib.querySelectorAll("li")).every(isBulletOrEmpty))) {
+              sib.remove();
+            } else if ((tag === "P" || tag === "DIV") && isBulletOrEmpty(sib)) {
+              sib.remove();
+            } else {
+              break;
+            }
+          } else {
+            break;
+          }
+          sib = next;
+        }
+        h.remove();
       });
     }
 
-    // Alt "İlgili Videolar" bölümünü de ortak 3'lü küçük ızgaraya al ve zaten yukarıda gösterilenleri tekrarlama
+    // 5) studyCardsMount (⚡ Hızlı Saha Özeti + 🧠 Kendini Test Et) DOM'da zaten #linkedVideosSection'ın
+    //    hemen üstündedir; burada tek birleşik 🎬 İlgili Videolar (N) 3'lü ızgarayı oluştur veya gizle.
     const linkedSec = document.getElementById("linkedVideosSection");
     const linkedMount = document.getElementById("linkedVideosGridMount");
+    const metaVidEl = document.getElementById("docMetaVideoCount");
+    if (metaVidEl) {
+      if (unifiedVideos.length) {
+        metaVidEl.textContent = `🎬 ${unifiedVideos.length} video`;
+        metaVidEl.style.display = "";
+      } else {
+        metaVidEl.style.display = "none";
+      }
+    }
     if (linkedSec && linkedMount) {
-      const remainingVids = linkedVideos.filter(v => !inlineYtIds.has(v.youtubeId));
-      if (!remainingVids.length) {
+      if (!unifiedVideos.length) {
         linkedSec.remove();
       } else {
+        linkedSec.style.display = "";
         const h2 = linkedSec.querySelector("h2");
-        if (h2) h2.textContent = `🎬 İlgili Videolar (${remainingVids.length})`;
-        mountVideoGrid(linkedMount, remainingVids);
+        if (h2) h2.textContent = `🎬 İlgili Videolar (${unifiedVideos.length})`;
+        mountVideoGrid(linkedMount, unifiedVideos);
       }
     }
 
