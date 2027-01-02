@@ -1324,9 +1324,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 .video-search-input:focus { border-color: var(--accent); }
 .video-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   margin-top: 14px;
+}
+@media (max-width: 900px) {
+  .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .video-grid { grid-template-columns: 1fr; }
 }
 .vcard-compact {
   background: var(--bg-card);
@@ -3711,35 +3717,51 @@ a.wiki-preview-link {
       }
     }
 
-    // Rehber içindeki YouTube <a> linklerini gömülü video kartlarına (çevrimdışı PWA uyumlu) çevir
+    // Rehber içindeki YouTube <a> linklerini ortak 3'lü ızgara video kartlarına (çevrimdışı PWA uyumlu) çevir
     const docBodyEl = document.getElementById("docBody");
     const vidByYtId = {};
     DATA.videos.forEach(v => { if (v.youtubeId) vidByYtId[v.youtubeId] = v; });
     const inlineYtIds = new Set();
+    const inlineVids = [];
     if (docBodyEl) {
       const ytLinks = Array.from(docBodyEl.querySelectorAll('a[href*="youtube.com/watch"], a[href*="youtu.be/"], a[href*="youtube.com/shorts/"]'));
+      const affectedLists = new Set();
+      let gridMountAnchor = null;
       ytLinks.forEach(a => {
         const href = a.getAttribute("href") || "";
         const m = href.match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/);
         if (!m) return;
         const v = vidByYtId[m[1]];
         if (!v) return;
-        if (inlineYtIds.has(v.youtubeId)) {
-          const parentLi = a.closest("li");
-          if (parentLi && parentLi.textContent.trim() === a.textContent.trim()) parentLi.remove();
-          return;
+        if (!inlineYtIds.has(v.youtubeId)) {
+          inlineYtIds.add(v.youtubeId);
+          inlineVids.push(v);
         }
-        inlineYtIds.add(v.youtubeId);
-        const cardWrap = document.createElement("div");
-        cardWrap.className = "video-panel inline-video-card";
-        cardWrap.style.margin = "12px 0";
-        cardWrap.innerHTML = renderVideoCard(v, "");
         const parentLi = a.closest("li");
-        if (parentLi && parentLi.querySelectorAll("a").length === 1) {
-          parentLi.replaceWith(cardWrap);
-        } else {
-          a.replaceWith(cardWrap);
+        const parentUl = parentLi ? parentLi.closest("ul") : null;
+        if (!gridMountAnchor) {
+          gridMountAnchor = parentUl || parentLi || a.closest("p") || a;
         }
+        if (parentLi && parentLi.querySelectorAll("a").length === 1) {
+          parentLi.remove();
+          if (parentUl) affectedLists.add(parentUl);
+        } else {
+          const pWrap = a.closest("p");
+          if (pWrap && pWrap.querySelectorAll("a").length === 1 && pWrap.textContent.trim() === a.textContent.trim()) {
+            pWrap.remove();
+          } else {
+            a.remove();
+          }
+        }
+      });
+      if (inlineVids.length && gridMountAnchor && gridMountAnchor.parentNode) {
+        const docGridWrap = document.createElement("div");
+        docGridWrap.className = "doc-inline-video-grid";
+        gridMountAnchor.parentNode.insertBefore(docGridWrap, gridMountAnchor);
+        mountVideoGrid(docGridWrap, inlineVids);
+      }
+      affectedLists.forEach(ul => {
+        if (!ul.querySelector("li")) ul.remove();
       });
     }
 
@@ -3780,8 +3802,72 @@ a.wiki-preview-link {
     }
   }
 
+  function renderCompactVideoCard(v) {
+    const cat = catMap[v.category];
+    const durStr = v.duration ? formatDuration(v.duration) : "";
+    const hasTr = v.transcripts && v.transcripts.length > 0;
+    return `<article class="vcard-compact" data-compact-vid="${v.id}">
+      <div class="vcard-thumb" data-expand-vid="${v.id}" role="button" tabindex="0" aria-label="${escapeHtml(v.title)}">
+        <img src="https://i.ytimg.com/vi/${escapeHtml(v.youtubeId)}/hqdefault.jpg" alt="${escapeHtml(v.title)}" loading="lazy" decoding="async">
+        <div class="vcard-play-badge"><span>▶</span></div>
+        ${cat ? `<span class="vcard-cat-pill">${cat.icon} ${escapeHtml(cat.name)}</span>` : ""}
+        ${durStr ? `<span class="vcard-dur">${escapeHtml(durStr)}</span>` : ""}
+      </div>
+      <div class="vcard-body">
+        <h3 class="vcard-title">${escapeHtml(v.title)}</h3>
+        <div class="vcard-actions">
+          <button type="button" class="btn-sm primary" data-expand-vid="${v.id}">▶ Oynat</button>
+          ${hasTr ? `<button type="button" class="btn-sm" data-expand-tr="${v.id}">📝 Transkript</button>` : ""}
+          <a class="btn-sm" href="https://www.youtube.com/watch?v=${escapeHtml(v.youtubeId)}" target="_blank" rel="noopener" title="YouTube'da Aç">↗ YouTube</a>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function renderExpandedVideoCard(v) {
+    return `<div class="video-expanded-wrap" data-expanded-vid="${v.id}">
+      <div class="video-expanded-head">
+        <button type="button" class="btn" data-close-vid="${v.id}">✕ Küçült</button>
+      </div>
+      <div class="video-panel">${renderVideoCard(v, "")}</div>
+    </div>`;
+  }
+
+  function mountVideoGrid(containerEl, vids) {
+    let localExpandedId = null;
+    const draw = (openTranscript) => {
+      destroyAllPlayers();
+      const cardsHtml = vids.map(v => localExpandedId === v.id ? renderExpandedVideoCard(v) : renderCompactVideoCard(v)).join("");
+      containerEl.innerHTML = `<div class="video-grid">${cardsHtml}</div>`;
+      containerEl.querySelectorAll("[data-expand-vid]").forEach(el => {
+        el.onclick = () => {
+          localExpandedId = el.dataset.expandVid;
+          draw(false);
+          const target = containerEl.querySelector(`[data-expanded-vid="${localExpandedId}"]`);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        };
+      });
+      containerEl.querySelectorAll("[data-expand-tr]").forEach(el => {
+        el.onclick = () => {
+          localExpandedId = el.dataset.expandTr;
+          draw(true);
+          const target = containerEl.querySelector(`[data-expanded-vid="${localExpandedId}"]`);
+          if (target) {
+            const det = target.querySelector("details");
+            if (det) det.open = true;
+            target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        };
+      });
+      containerEl.querySelectorAll("[data-close-vid]").forEach(el => {
+        el.onclick = () => { localExpandedId = null; draw(false); };
+      });
+      bindVideoPlayers(containerEl);
+    };
+    draw(false);
+  }
+
   let videoFilterQuery = "";
-  let expandedVideoId = null;
 
   function renderVideos() {
     destroyAllPlayers();
@@ -3791,36 +3877,6 @@ a.wiki-preview-link {
       const qn = normTR(videoFilterQuery.trim());
       vids = vids.filter(v => normTR(v.title || "").includes(qn) || normTR(catMap[v.category]?.name || "").includes(qn));
     }
-
-    const cardsHtml = vids.map(v => {
-      if (expandedVideoId === v.id) {
-        return `<div class="video-expanded-wrap" data-expanded-vid="${v.id}">
-          <div class="video-expanded-head">
-            <button type="button" class="btn" data-close-vid="${v.id}">✕ Küçült</button>
-          </div>
-          <div class="video-panel">${renderVideoCard(v, "")}</div>
-        </div>`;
-      }
-      const cat = catMap[v.category];
-      const durStr = v.duration ? formatDuration(v.duration) : "";
-      const hasTr = v.transcripts && v.transcripts.length > 0;
-      return `<article class="vcard-compact" data-compact-vid="${v.id}">
-        <div class="vcard-thumb" data-expand-vid="${v.id}" role="button" tabindex="0" aria-label="${escapeHtml(v.title)}">
-          <img src="https://i.ytimg.com/vi/${escapeHtml(v.youtubeId)}/hqdefault.jpg" alt="${escapeHtml(v.title)}" loading="lazy" decoding="async">
-          <div class="vcard-play-badge"><span>▶</span></div>
-          ${cat ? `<span class="vcard-cat-pill">${cat.icon} ${escapeHtml(cat.name)}</span>` : ""}
-          ${durStr ? `<span class="vcard-dur">${escapeHtml(durStr)}</span>` : ""}
-        </div>
-        <div class="vcard-body">
-          <h3 class="vcard-title">${escapeHtml(v.title)}</h3>
-          <div class="vcard-actions">
-            <button type="button" class="btn-sm primary" data-expand-vid="${v.id}">▶ Oynat</button>
-            ${hasTr ? `<button type="button" class="btn-sm" data-expand-tr="${v.id}">📝 Transkript</button>` : ""}
-            <a class="btn-sm" href="https://www.youtube.com/watch?v=${escapeHtml(v.youtubeId)}" target="_blank" rel="noopener" title="YouTube'da Aç">↗ YouTube</a>
-          </div>
-        </div>
-      </article>`;
-    }).join("");
 
     mainEl.innerHTML = `
       <div class="hero" style="padding:18px 20px">
@@ -3837,46 +3893,24 @@ a.wiki-preview-link {
           <input type="search" class="video-search-input" id="videoSearchInput" value="${escapeHtml(videoFilterQuery)}" placeholder="Video başlığında ara (${vids.length} sonuç)...">
         </div>
       </div>
-      ${vids.length ? `<div class="video-grid">${cardsHtml}</div>` : `<div class="empty-state">Aramanızla eşleşen video bulunamadı.</div>`}
+      ${vids.length ? `<div id="videoGridMount"></div>` : `<div class="empty-state">Aramanızla eşleşen video bulunamadı.</div>`}
     `;
 
+    const gridMount = document.getElementById("videoGridMount");
+    if (gridMount && vids.length) mountVideoGrid(gridMount, vids);
+
     mainEl.querySelectorAll("[data-vcat]").forEach(btn => {
-      btn.onclick = () => { state.activeCategory = btn.dataset.vcat || null; expandedVideoId = null; renderVideos(); };
+      btn.onclick = () => { state.activeCategory = btn.dataset.vcat || null; renderVideos(); };
     });
     const vsInput = document.getElementById("videoSearchInput");
     if (vsInput) {
       vsInput.oninput = (e) => {
         videoFilterQuery = e.target.value;
-        expandedVideoId = null;
         renderVideos();
         const ni = document.getElementById("videoSearchInput");
         if (ni) { ni.focus(); ni.setSelectionRange(ni.value.length, ni.value.length); }
       };
     }
-    mainEl.querySelectorAll("[data-expand-vid]").forEach(el => {
-      el.onclick = () => {
-        expandedVideoId = el.dataset.expandVid;
-        renderVideos();
-        const target = mainEl.querySelector(`[data-expanded-vid="${expandedVideoId}"]`);
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      };
-    });
-    mainEl.querySelectorAll("[data-expand-tr]").forEach(el => {
-      el.onclick = () => {
-        expandedVideoId = el.dataset.expandTr;
-        renderVideos();
-        const target = mainEl.querySelector(`[data-expanded-vid="${expandedVideoId}"]`);
-        if (target) {
-          const det = target.querySelector("details");
-          if (det) det.open = true;
-          target.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
-      };
-    });
-    mainEl.querySelectorAll("[data-close-vid]").forEach(el => {
-      el.onclick = () => { expandedVideoId = null; renderVideos(); };
-    });
-    bindVideoPlayers(mainEl);
   }
 
   function renderFavorites() {
