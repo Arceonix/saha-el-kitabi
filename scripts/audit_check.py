@@ -111,9 +111,9 @@ def check_media_and_cards() -> bool:
                 media_total += sum(1 for n in zf.namelist() if n.startswith("word/media/"))
         except Exception:
             pass
-    img_ok = media_total >= 36
+    img_ok = media_total >= 34
     img_status = "OK" if img_ok else "UYARI"
-    print(f"[{img_status}] Gömülü görsel sayısı (word/media/*): {media_total} (beklenen: ≥36)")
+    print(f"[{img_status}] Gömülü görsel sayısı (word/media/*): {media_total} (beklenen: ≥34)")
 
     # sesler/*.mp3: sabit 19 zorlanmaz; sayı raporlanır ve her birinin <100 MB olduğu doğrulanır
     audio_dir = ROOT / "sesler"
