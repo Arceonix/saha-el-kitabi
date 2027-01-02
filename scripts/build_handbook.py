@@ -3650,7 +3650,7 @@ a.wiki-preview-link {
 
       <article class="doc-body" id="docBody">${d.html}</article>
 
-      ${studyCardsHtml}
+      <div id="studyCardsMount">${studyCardsHtml}</div>
       ${videosHtml}
 
       <div class="doc-nav-footer">
@@ -3695,6 +3695,20 @@ a.wiki-preview-link {
           mainEl.querySelectorAll("[data-audio-rate]").forEach(b => b.classList.toggle("active", b === btn));
         };
       });
+    }
+
+    // Hızlı Saha Özeti & Quiz kartlarını rehber içindeki "İlgili Videolar" başlığının üstüne taşı
+    const docBodyForCards = document.getElementById("docBody");
+    const studyMount = document.getElementById("studyCardsMount");
+    if (docBodyForCards && studyMount && studyMount.innerHTML.trim()) {
+      const headings = Array.from(docBodyForCards.querySelectorAll("h2, h3, h4"));
+      const vidHeading = headings.find(h => {
+        const t = (h.textContent || "").toLocaleLowerCase("tr-TR");
+        return t.includes("ilgili videolar") || t.includes("kaynak video") || t.includes("uygulamalı kaynak videolar");
+      });
+      if (vidHeading) {
+        vidHeading.parentNode.insertBefore(studyMount, vidHeading);
+      }
     }
 
     // Rehber içindeki YouTube <a> linklerini gömülü video kartlarına (çevrimdışı PWA uyumlu) çevir
