@@ -3615,8 +3615,10 @@ a.wiki-preview-link {
       : "";
 
     const videosHtml = linkedVideos.length
-      ? `<div class="section-title"><h2>🎬 İlgili Videolar (${linkedVideos.length})</h2></div>
-         <div class="video-panel">${linkedVideos.map(v => renderVideoCard(v, "")).join("")}</div>`
+      ? `<div id="linkedVideosSection">
+           <div class="section-title"><h2>🎬 İlgili Videolar (${linkedVideos.length})</h2></div>
+           <div id="linkedVideosGridMount"></div>
+         </div>`
       : "";
 
     const hlNotice = state.highlightQuery
@@ -3763,6 +3765,20 @@ a.wiki-preview-link {
       affectedLists.forEach(ul => {
         if (!ul.querySelector("li")) ul.remove();
       });
+    }
+
+    // Alt "İlgili Videolar" bölümünü de ortak 3'lü küçük ızgaraya al ve zaten yukarıda gösterilenleri tekrarlama
+    const linkedSec = document.getElementById("linkedVideosSection");
+    const linkedMount = document.getElementById("linkedVideosGridMount");
+    if (linkedSec && linkedMount) {
+      const remainingVids = linkedVideos.filter(v => !inlineYtIds.has(v.youtubeId));
+      if (!remainingVids.length) {
+        linkedSec.remove();
+      } else {
+        const h2 = linkedSec.querySelector("h2");
+        if (h2) h2.textContent = `🎬 İlgili Videolar (${remainingVids.length})`;
+        mountVideoGrid(linkedMount, remainingVids);
+      }
     }
 
     mainEl.querySelectorAll("[data-jump-tag]").forEach(btn => {
